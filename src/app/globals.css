@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-ink: #162136;
+  --color-muted: #2b3a57;
+  --color-brand: #00e05c;
+  --color-brand-dark: #00b84d;
+  --color-brand-bright: #00e05c;
+  --color-announce: #00e05c;
+  --color-navy: #162136;
+  --color-line: #d5dbe7;
+  --color-pale: #f2f5fa;
+  --color-link: #0073d3;
+  --color-lime: #c8ff3d;
+
+  --font-sans:
+    var(--font-el-messiri), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --animate-float-card: float-card 7s ease-in-out infinite;
+  --animate-float-small: float-small 6s ease-in-out infinite;
+  --animate-breathe: breathe 7s ease-in-out infinite;
+  --animate-word-drift: word-drift 10s ease-in-out infinite alternate;
+
+  @keyframes float-card {
+    0%,
+    100% {
+      transform: rotate(-2deg) translateY(0);
+    }
+    50% {
+      transform: rotate(-1deg) translateY(-12px);
+    }
+  }
+
+  @keyframes float-small {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -10px;
+    }
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      scale: 1;
+      opacity: 0.9;
+    }
+    50% {
+      scale: 1.06;
+      opacity: 1;
+    }
+  }
+
+  @keyframes word-drift {
+    from {
+      transform: skew(-8deg) translateX(-1%);
+    }
+    to {
+      transform: skew(-8deg) translateX(1%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
