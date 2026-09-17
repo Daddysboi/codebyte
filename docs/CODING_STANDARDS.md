@@ -39,9 +39,11 @@ Conventions used throughout this repository.
 - **Tailwind utilities only.** Do not add bespoke CSS classes; `globals.css`
   holds the Tailwind import, the `@theme` tokens, the base layer and keyframes —
   nothing else.
-- **Prefer tokens.** Use `text-ink`, `text-muted`, `text-brand`, `text-brand-dark`,
-  `bg-navy`, `border-line`, `bg-pale`, `text-lime`, and `font-sans` instead of
-  repeating the underlying hex values. Arbitrary values (`text-[10px]`,
+- **Prefer tokens.** Use `bg-canvas`, `bg-surface`, `text-ink`, `text-muted`,
+  `text-faint`, `border-line`, `text-accent`, `bg-deep`, `text-on-deep`,
+  `rounded-card`, `rounded-btn`, `shadow-card`, and `font-sans` instead of
+  repeating the underlying hex values. The palette swaps per direction/mode, so
+  hard-coded hex defeats the system. Arbitrary values (`text-[10px]`,
   `tracking-[-4.8px]`) are expected for the design's precise metrics.
 - **Responsive breakpoints** mirror the source design: `max-[900px]`,
   `max-[650px]`, `max-[420px]`. Keep them consistent.

@@ -1,53 +1,202 @@
 import { Arrow } from '@/components/ui/arrow'
-import { featureCards } from '@/lib/data/content'
+import { featureCards, type FeatureCard } from '@/lib/data/content'
+import { type Direction, directionMeta } from '@/lib/design/directions'
 import { cn } from '@/lib/utils'
 
-export function IntroSection() {
+function Head({
+  direction,
+  align,
+  eyebrow,
+  title,
+  body,
+}: {
+  direction: Direction
+  align: 'left' | 'center'
+  eyebrow: string
+  title: string
+  body: string
+}) {
+  const meta = directionMeta(direction)
   return (
-    <section className="bg-white pt-[112px] pb-[112px] max-[650px]:pt-[72px] max-[650px]:pb-[72px]">
-      <div className="mx-auto max-w-[1260px] px-5 text-center">
-        <p className="mb-4 text-[13px] font-semibold tracking-[0.12em] text-muted uppercase">
-          One platform. Endless possibilities.
-        </p>
-        <h2 className="mb-6 text-[48px] font-semibold leading-[1.1] text-ink max-[650px]:text-[32px]">
-          Do 10x more. Burn out less.
-        </h2>
-        <p className="mx-auto mb-12 max-w-[720px] text-[18px] leading-[1.4] text-muted">
-          Bring your people, projects, and AI agents together in one flexible
-          platform built for how work really gets done.
-        </p>
+    <div className={cn(align === 'center' && 'mx-auto max-w-[760px] text-center')}>
+      <p className="mb-4 font-mono text-[11px] tracking-[0.2em] text-faint uppercase">
+        {eyebrow}
+      </p>
+      <h2
+        className={cn(
+          'text-[clamp(32px,3.4vw,48px)] leading-[1.06] text-ink',
+          meta.headingClass,
+        )}
+      >
+        {title}
+      </h2>
+      <p
+        className={cn(
+          'mt-5 text-[17px] leading-[1.6] text-muted',
+          align === 'center' && 'mx-auto max-w-[600px]',
+        )}
+      >
+        {body}
+      </p>
+    </div>
+  )
+}
 
-        <div className="grid grid-cols-3 gap-4 text-left max-[900px]:grid-cols-2 max-[650px]:grid-cols-1">
-          {featureCards.map((card) => (
-            <article
-              key={card.title}
-              className={cn(
-                'flex flex-col justify-between overflow-hidden rounded-lg border border-line bg-pale p-6 transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(22,33,54,0.1)]',
-                card.wide ? 'min-h-[220px]' : 'min-h-[200px]',
-              )}
+function EditorialList() {
+  return (
+    <div className="mt-16 grid grid-cols-2 gap-x-16 max-[900px]:grid-cols-1">
+      {featureCards.map((card, index) => (
+        <article
+          key={card.title}
+          className="flex gap-6 border-t border-line py-8"
+        >
+          <span className="pt-1 font-mono text-[12px] text-faint">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <div>
+            <h3 className="text-[22px] leading-tight font-medium tracking-[-0.02em] text-ink">
+              {card.title}
+            </h3>
+            <p className="mt-2.5 max-w-[460px] text-[15px] leading-[1.6] text-muted">
+              {card.body}
+            </p>
+            <a
+              href={card.href}
+              className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-link"
             >
-              <div>
-                <h3 className="mb-2 text-[24px] font-semibold leading-[1.2] text-ink">
-                  {card.title}
-                </h3>
-                <p className="mb-4 max-w-[280px] text-[16px] leading-[1.5] text-muted">
-                  {card.body}
-                </p>
-                <a href={card.href} className="text-[16px] font-semibold text-link">
-                  {card.link} <Arrow />
-                </a>
-              </div>
-              <div
-                className="mt-5 -mx-6 -mb-6 h-[120px] bg-cover bg-center"
-                style={{ backgroundImage: `url(${card.image})` }}
-              />
-            </article>
-          ))}
-        </div>
+              {card.link} <Arrow />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
 
-        <a href="#features" className="mt-10 inline-block text-[16px] font-semibold text-link">
-          See all Wrike features <Arrow />
-        </a>
+function HairlineCards() {
+  return (
+    <div className="mt-14 grid grid-cols-3 gap-px overflow-hidden rounded-card border border-line bg-line max-[900px]:grid-cols-2 max-[650px]:grid-cols-1">
+      {featureCards.map((card) => (
+        <article
+          key={card.title}
+          className="flex min-h-[280px] flex-col bg-surface p-7"
+        >
+          <h3 className="text-[20px] leading-tight font-semibold tracking-[-0.02em] text-ink">
+            {card.title}
+          </h3>
+          <p className="mt-3 text-[15px] leading-[1.6] text-muted">{card.body}</p>
+          <a
+            href={card.href}
+            className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-link"
+          >
+            {card.link} <Arrow />
+          </a>
+          <div
+            className="mt-auto -mx-7 -mb-7 mt-7 h-[110px] bg-cover bg-center opacity-90"
+            style={{ backgroundImage: `url(${card.image})` }}
+          />
+        </article>
+      ))}
+    </div>
+  )
+}
+
+function BentoGrid() {
+  const spans = [
+    'col-span-3 max-[900px]:col-span-2',
+    'col-span-3 max-[900px]:col-span-2',
+    'col-span-2 max-[900px]:col-span-2',
+    'col-span-2 max-[900px]:col-span-2',
+    'col-span-2 max-[900px]:col-span-2',
+  ]
+  return (
+    <div className="mt-16 grid grid-cols-6 gap-4 max-[900px]:grid-cols-2">
+      {featureCards.map((card: FeatureCard, index: number) => (
+        <article
+          key={card.title}
+          className={cn(
+            'group/tile flex min-h-[240px] flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card transition-shadow duration-300 hover:shadow-pop',
+            spans[index],
+          )}
+        >
+          <div className="flex flex-1 flex-col p-6">
+            <h3 className="text-[20px] leading-tight font-semibold tracking-[-0.02em] text-ink">
+              {card.title}
+            </h3>
+            <p className="mt-2.5 max-w-[420px] text-[15px] leading-[1.6] text-muted">
+              {card.body}
+            </p>
+            <a
+              href={card.href}
+              className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-link"
+            >
+              {card.link} <Arrow />
+            </a>
+          </div>
+          <div
+            className="h-[130px] w-full bg-cover bg-center transition-transform duration-500 group-hover/tile:scale-[1.03]"
+            style={{ backgroundImage: `url(${card.image})` }}
+          />
+        </article>
+      ))}
+    </div>
+  )
+}
+
+function GlassCards() {
+  return (
+    <div className="mt-14 grid grid-cols-3 gap-5 max-[900px]:grid-cols-2 max-[650px]:grid-cols-1">
+      {featureCards.map((card) => (
+        <article
+          key={card.title}
+          className="relative overflow-hidden rounded-card border border-line bg-surface p-6 shadow-card"
+        >
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,var(--c-accent),var(--c-accent-2),var(--c-accent-3))]"
+          />
+          <h3 className="mt-3 text-[20px] leading-tight font-semibold tracking-[-0.02em] text-ink">
+            {card.title}
+          </h3>
+          <p className="mt-3 text-[15px] leading-[1.6] text-muted">{card.body}</p>
+          <a
+            href={card.href}
+            className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-link"
+          >
+            {card.link} <Arrow />
+          </a>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+export function IntroSection({ direction }: { direction: Direction }) {
+  const meta = directionMeta(direction)
+
+  const header = (
+    <Head
+      direction={direction}
+      align={meta.features === 'editorial' ? 'center' : 'center'}
+      eyebrow="What we build"
+      title="One team, from first decision to production."
+      body="CodeByte builds the software that clinical and education teams depend on — designed, engineered, integrated, and supported by the same senior people."
+    />
+  )
+
+  return (
+    <section className="section-y bg-canvas">
+      <div className="mx-auto max-w-[1260px] px-5">
+        {header}
+        {meta.features === 'editorial' ? (
+          <EditorialList />
+        ) : meta.features === 'bento' ? (
+          <BentoGrid />
+        ) : meta.features === 'glass' ? (
+          <GlassCards />
+        ) : (
+          <HairlineCards />
+        )}
       </div>
     </section>
   )

@@ -1,50 +1,114 @@
 import { Arrow } from '@/components/ui/arrow'
 import { teamCards } from '@/lib/data/content'
+import { type Direction, directionMeta } from '@/lib/design/directions'
+import { cn } from '@/lib/utils'
 
-export function TeamsSection() {
+function EditorialTeams() {
   return (
-    <section className="bg-white pb-[112px] max-[650px]:pb-[72px]">
-      <div className="mx-auto max-w-[1260px] px-5 text-center">
-        <p className="mb-4 text-[13px] font-semibold tracking-[0.12em] text-muted uppercase">
-          Built for every team
-        </p>
-        <h2 className="mb-6 text-[48px] font-semibold leading-[1.1] text-ink max-[650px]:text-[32px]">
-          Every team has work that
-          <br />
-          can handle agents
-        </h2>
-        <p className="mx-auto mb-12 max-w-[720px] text-[18px] leading-[1.4] text-muted">
-          Connect your organization with workflows that adapt to the way your teams
-          work.
-        </p>
-
-        <div className="grid grid-cols-5 gap-4 text-left max-[900px]:grid-cols-3 max-[900px]:[&>article:nth-child(4)]:hidden max-[900px]:[&>article:nth-child(5)]:hidden max-[650px]:grid-cols-2 max-[650px]:[&>article:nth-child(3)]:hidden max-[420px]:grid-cols-1 max-[420px]:[&>article:nth-child(2)]:hidden">
-          {teamCards.map((card) => (
-            <article
-              key={card.title}
-              className="flex min-h-[240px] flex-col overflow-hidden rounded-lg border border-line bg-white p-5 transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(22,33,54,0.1)]"
-            >
-              <h3 className="mb-2 text-[24px] font-semibold leading-[1.2] text-ink">
-                {card.title}
+    <div className="mt-16 grid grid-cols-2 gap-x-16 max-[900px]:grid-cols-1">
+      {teamCards.map((team, index) => (
+        <article
+          key={team.title}
+          className="flex items-baseline justify-between gap-6 border-t border-line py-7"
+        >
+          <div className="flex items-baseline gap-6">
+            <span className="font-mono text-[12px] text-faint">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 className="text-[22px] leading-tight font-medium tracking-[-0.02em] text-ink">
+                {team.title}
               </h3>
-              <p className="mb-4 min-h-[48px] text-[16px] leading-[1.5] text-muted">
-                {card.body}
+              <p className="mt-2 max-w-[380px] text-[15px] leading-[1.6] text-muted">
+                {team.body}
               </p>
-              <a href="#solutions" className="text-[16px] font-semibold text-link">
-                Explore solution <Arrow />
-              </a>
-              <img
-                src={card.image}
-                alt="Team collaborating at work"
-                className="mt-auto -mx-5 -mb-5 h-[130px] w-[calc(100%+40px)] object-cover"
-              />
-            </article>
-          ))}
+            </div>
+          </div>
+          <Arrow className="shrink-0 text-faint" />
+        </article>
+      ))}
+    </div>
+  )
+}
+
+function TeamTiles({ bento }: { bento: boolean }) {
+  const spans = bento
+    ? [
+        'col-span-3 max-[900px]:col-span-2',
+        'col-span-3 max-[900px]:col-span-2',
+        'col-span-2 max-[900px]:col-span-2',
+        'col-span-2 max-[900px]:col-span-2',
+        'col-span-2 max-[900px]:col-span-2',
+      ]
+    : undefined
+
+  return (
+    <div
+      className={cn(
+        'mt-14',
+        bento
+          ? 'grid grid-cols-6 gap-4 max-[900px]:grid-cols-2'
+          : 'grid grid-cols-5 gap-4 max-[900px]:grid-cols-2 max-[650px]:grid-cols-1',
+      )}
+    >
+      {teamCards.map((team, index) => (
+        <article
+          key={team.title}
+          className={cn(
+            'group/tile flex flex-col overflow-hidden rounded-card border border-line bg-surface',
+            bento ? cn('shadow-card', spans?.[index]) : '',
+          )}
+        >
+          <div
+            className="h-[180px] w-full bg-cover bg-center transition-transform duration-500 group-hover/tile:scale-[1.04]"
+            style={{ backgroundImage: `url(${team.image})` }}
+          />
+          <div className="flex flex-1 flex-col p-5">
+            <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
+              {team.title}
+            </h3>
+            <p className="mt-2 text-[14px] leading-[1.55] text-muted">
+              {team.body}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  )
+}
+
+export function TeamsSection({ direction }: { direction: Direction }) {
+  const meta = directionMeta(direction)
+  const editorial = meta.features === 'editorial'
+  const bento = meta.features === 'bento'
+
+  return (
+    <section id="solutions" className="section-y bg-canvas">
+      <div className="mx-auto max-w-[1260px] px-5">
+        <div className={cn(editorial && 'mx-auto max-w-[900px] text-center')}>
+          <p className="mb-4 font-mono text-[11px] tracking-[0.2em] text-faint uppercase">
+            Who we build for
+          </p>
+          <h2
+            className={cn(
+              'text-[clamp(32px,3.4vw,48px)] leading-[1.06] text-ink',
+              meta.headingClass,
+            )}
+          >
+            Built for the people who carry the risk.
+          </h2>
+          <p
+            className={cn(
+              'mt-5 text-[17px] leading-[1.6] text-muted',
+              editorial && 'mx-auto max-w-[600px]',
+            )}
+          >
+            From single-site clinics to national health systems, CodeByte adapts
+            to the constraints you actually work under.
+          </p>
         </div>
 
-        <a href="#solutions" className="mt-10 inline-block text-[16px] font-semibold text-link">
-          See all solutions <Arrow />
-        </a>
+        {editorial ? <EditorialTeams /> : <TeamTiles bento={bento} />}
       </div>
     </section>
   )

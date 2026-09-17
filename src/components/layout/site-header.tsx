@@ -5,39 +5,73 @@ import { useState } from 'react'
 import { BrandMark } from '@/components/brand/brand-mark'
 import { ButtonLink } from '@/components/ui/button-link'
 import { navItems } from '@/lib/data/content'
+import { type Direction, directionMeta } from '@/lib/design/directions'
 import { cn } from '@/lib/utils'
 
-export function SiteHeader() {
+export function SiteHeader({ direction }: { direction: Direction }) {
+  const meta = directionMeta(direction)
   const [menuOpen, setMenuOpen] = useState(false)
   const [showBanner, setShowBanner] = useState(true)
 
+  const floating = meta.header === 'floating'
+  const blurred = meta.header === 'blur'
+  const instrument = direction === 'signal'
+
   return (
     <>
-      {showBanner && (
-        <div className="relative flex min-h-11 items-center justify-center gap-3 bg-announce px-[52px] text-[14px] font-semibold text-ink max-[650px]:py-2 max-[650px]:pr-10 max-[650px]:pl-4 max-[650px]:text-center max-[650px]:text-[12px] max-[650px]:leading-[1.3]">
-          <span>Wrike&apos;s collaborative work management platform is here.</span>
-          <a href="#ai" className="underline">
-            Learn more
+      {showBanner ? (
+        <div className="relative flex min-h-10 items-center justify-center gap-3 bg-deep px-12 text-[13px] text-on-deep max-[650px]:px-10 max-[650px]:py-2 max-[650px]:text-[11.5px]">
+          <span className="inline-flex items-center gap-2">
+            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
+            Now scheduling Q1 2026 engagements.
+          </span>
+          <a
+            href="#contact"
+            className="font-semibold text-accent underline decoration-accent/40 underline-offset-2"
+          >
+            Talk to us
           </a>
           <button
             type="button"
             aria-label="Dismiss announcement"
             onClick={() => setShowBanner(false)}
-            className="absolute right-5 border-0 bg-transparent text-[20px] leading-none text-ink"
+            className="absolute right-4 border-0 bg-transparent text-[18px] leading-none text-on-deep-muted transition-colors hover:text-on-deep"
           >
             ×
           </button>
         </div>
-      )}
-      <header className="sticky top-0 z-50 border-b border-line bg-white">
-        <div className="mx-auto flex h-[72px] max-w-[1260px] items-center justify-between px-5 max-[650px]:h-16">
-          <a href="#top">
+      ) : null}
+
+      <header
+        className={cn(
+          'sticky top-0 z-50',
+          floating
+            ? 'pt-3'
+            : blurred
+              ? 'border-b border-line/70 bg-canvas/60 backdrop-blur-xl'
+              : 'border-b border-line bg-canvas/85 backdrop-blur',
+        )}
+      >
+        <div
+          className={cn(
+            'mx-auto flex w-full items-center justify-between',
+            floating
+              ? 'max-w-[1220px] rounded-btn border border-line bg-surface px-4 shadow-card'
+              : 'max-w-[1260px] px-5',
+            instrument ? 'h-16' : 'h-[72px]',
+            floating && 'h-14',
+          )}
+        >
+          <a href="#top" aria-label="CodeByte home">
             <BrandMark />
           </a>
+
           <nav
             aria-label="Main navigation"
             className={cn(
-              'ml-auto mr-8 flex items-center gap-7 text-[16px] max-[900px]:mr-4 max-[900px]:gap-4 max-[650px]:absolute max-[650px]:inset-x-0 max-[650px]:top-16 max-[650px]:m-0 max-[650px]:flex-col max-[650px]:items-stretch max-[650px]:gap-0 max-[650px]:border-b max-[650px]:border-line max-[650px]:bg-white max-[650px]:px-5 max-[650px]:pt-2 max-[650px]:pb-4 max-[650px]:shadow-[0_12px_22px_#1621361a]',
+              'ml-auto mr-8 flex items-center text-[15px] max-[900px]:mr-4',
+              instrument ? 'gap-7 font-mono text-[12px] tracking-[0.08em]' : 'gap-7',
+              'max-[650px]:absolute max-[650px]:inset-x-0 max-[650px]:top-16 max-[650px]:m-0 max-[650px]:flex-col max-[650px]:items-stretch max-[650px]:gap-0 max-[650px]:border-b max-[650px]:border-line max-[650px]:bg-surface max-[650px]:px-5 max-[650px]:pt-2 max-[650px]:pb-4 max-[650px]:text-[15px] max-[650px]:tracking-normal',
               menuOpen ? 'max-[650px]:flex' : 'max-[650px]:hidden',
             )}
           >
@@ -45,25 +79,31 @@ export function SiteHeader() {
               <a
                 key={item.label}
                 href={item.href}
-                className="transition-colors hover:text-link max-[650px]:border-b max-[650px]:border-line max-[650px]:py-3"
+                className={cn(
+                  'text-muted transition-colors hover:text-ink max-[650px]:border-b max-[650px]:border-line max-[650px]:py-3',
+                  instrument && 'uppercase',
+                )}
               >
                 {item.label}
-                {item.chevron && <span className="pl-1 text-muted">⌄</span>}
               </a>
             ))}
-            <a href="#login" className="hidden max-[650px]:block max-[650px]:py-3">
-              Log in
-            </a>
-          </nav>
-          <div className="flex items-center gap-5 text-[16px] max-[650px]:gap-2">
             <a
               href="#login"
-              className="transition-colors hover:text-link max-[650px]:hidden"
+              className="hidden max-[650px]:block max-[650px]:py-3 max-[650px]:text-muted"
             >
-              Log in
+              Sign in
             </a>
-            <ButtonLink href="#trial" variant="small">
-              Get started
+          </nav>
+
+          <div className="flex items-center gap-4 max-[650px]:gap-2">
+            <a
+              href="#login"
+              className="text-[15px] text-muted transition-colors hover:text-ink max-[650px]:hidden"
+            >
+              Sign in
+            </a>
+            <ButtonLink href="#contact" size="sm" className="max-[650px]:px-3">
+              Start a project
             </ButtonLink>
             <button
               type="button"

@@ -4,28 +4,43 @@ import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 
 const buttonLinkVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-lg border-2 border-transparent text-[16px] font-semibold leading-5 transition-colors duration-200',
+  'inline-flex items-center justify-center gap-2 rounded-btn border font-semibold leading-none transition-[background-color,border-color,color,opacity,transform] duration-200 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
   {
     variants: {
       variant: {
         primary:
-          'bg-brand-bright px-[14px] py-2 text-ink hover:bg-[#00c853]',
-        small:
-          'bg-brand-bright px-[14px] py-2 text-ink hover:bg-[#00c853] max-[650px]:px-3 max-[650px]:py-[6px] max-[650px]:text-[13px] max-[420px]:hidden',
+          'border-transparent bg-accent text-accent-ink hover:opacity-90 active:translate-y-[1px]',
         secondary:
-          'border-ink bg-transparent px-[14px] py-2 text-ink hover:bg-ink hover:text-white',
+          'border-line-strong bg-transparent text-ink hover:border-ink hover:bg-surface-2 active:translate-y-[1px]',
         light:
-          'mt-2 bg-white px-[14px] py-2 text-ink',
+          'border-transparent bg-surface text-ink hover:bg-surface-2 active:translate-y-[1px]',
+        ghost:
+          'border-transparent bg-transparent px-0 text-link hover:opacity-80',
+      },
+      size: {
+        md: 'px-[18px] py-[11px] text-[15px]',
+        sm: 'px-[14px] py-[8px] text-[14px]',
+        lg: 'px-[24px] py-[14px] text-[16px]',
+        none: 'p-0',
       },
     },
     defaultVariants: {
       variant: 'primary',
+      size: 'md',
     },
   },
 )
 
-type ButtonLinkProps = ComponentProps<'a'> & VariantProps<typeof buttonLinkVariants>
+type ButtonLinkProps = ComponentProps<'a'> &
+  VariantProps<typeof buttonLinkVariants>
 
-export function ButtonLink({ className, variant, ...props }: ButtonLinkProps) {
-  return <a className={cn(buttonLinkVariants({ variant }), className)} {...props} />
+export function ButtonLink({
+  className,
+  variant,
+  size,
+  ...props
+}: ButtonLinkProps) {
+  return (
+    <a className={cn(buttonLinkVariants({ variant, size }), className)} {...props} />
+  )
 }

@@ -11,9 +11,9 @@ const elMessiri = El_Messiri({
 })
 
 export const metadata: Metadata = {
-  title: 'CodeByte | Powerful engines, simple surfaces',
+  title: 'CodeByte | Software that carries the work',
   description:
-    'CodeByte is a software company building products and engineering projects across healthcare and education — from encounter-centric EMRs to healthcare claims middleware.',
+    'CodeByte designs and builds clinical and education platforms — encounter-centric EMRs, claims middleware, and the interoperability that connects them.',
   icons: {
     icon: [
       {

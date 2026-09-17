@@ -1,44 +1,76 @@
 import { Arrow } from '@/components/ui/arrow'
 import { trustCards } from '@/lib/data/content'
+import { type Direction, directionMeta } from '@/lib/design/directions'
+import { cn } from '@/lib/utils'
 
-export function TrustSection() {
+export function TrustSection({ direction }: { direction: Direction }) {
+  const meta = directionMeta(direction)
+  const editorial = meta.features === 'editorial'
+
   return (
-    <section className="bg-white pb-[112px] max-[650px]:pb-[72px]">
-      <div className="mx-auto max-w-[1260px] px-5 text-center">
-        <p className="mb-4 text-[13px] font-semibold tracking-[0.12em] text-muted uppercase">
-          The trusted platform for people and AI
-        </p>
-        <h2 className="mb-6 text-[48px] font-semibold leading-[1.1] text-ink max-[650px]:text-[32px]">
-          The trusted platform for people
-          <br />
-          and AI
-        </h2>
-        <p className="mx-auto mb-12 max-w-[720px] text-[18px] leading-[1.4] text-muted">
-          With robust security, privacy, and governance controls, Wrike helps your
-          organization innovate confidently.
-        </p>
-        <div className="grid grid-cols-2 gap-4 text-left max-[650px]:grid-cols-1">
-          {trustCards.map((card) => (
+    <section id="security" className="section-y border-y border-line bg-surface-2/50">
+      <div className="mx-auto max-w-[1260px] px-5">
+        <div className={cn(editorial && 'mx-auto max-w-[900px] text-center')}>
+          <p className="mb-4 font-mono text-[11px] tracking-[0.2em] text-faint uppercase">
+            Why teams choose us
+          </p>
+          <h2
+            className={cn(
+              'text-[clamp(32px,3.4vw,48px)] leading-[1.06] text-ink',
+              meta.headingClass,
+            )}
+          >
+            Trust is engineered, not promised.
+          </h2>
+        </div>
+
+        <div
+          className={cn(
+            'mt-14 grid gap-6',
+            editorial ? 'grid-cols-1' : 'grid-cols-2 max-[900px]:grid-cols-1',
+          )}
+        >
+          {trustCards.map((card, index) => (
             <article
               key={card.title}
-              className="grid min-h-[220px] grid-cols-2 overflow-hidden rounded-lg border border-line bg-pale transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(22,33,54,0.1)]"
+              className={cn(
+                'overflow-hidden rounded-card border border-line bg-surface',
+                !editorial && 'shadow-card',
+                editorial && index > 0 && 'border-t border-x-0 border-b-0 rounded-none pt-8',
+              )}
             >
-              <div className="flex flex-col p-6">
-                <h3 className="mb-3 text-[24px] font-semibold leading-[1.2] text-ink">
-                  {card.title}
-                </h3>
-                <p className="mb-4 text-[16px] leading-[1.5] text-muted">{card.body}</p>
-                <a
-                  href={card.href}
-                  className="mt-auto text-[16px] font-semibold text-link"
-                >
-                  {card.link} <Arrow />
-                </a>
-              </div>
               <div
-                className="min-h-[180px] bg-cover bg-center"
-                style={{ backgroundImage: `url(${card.image})` }}
-              />
+                className={cn(
+                  'grid gap-8',
+                  editorial
+                    ? 'grid-cols-[80px_1fr_200px] items-center max-[900px]:grid-cols-1'
+                    : 'grid-cols-1',
+                )}
+              >
+                <div
+                  className={cn(
+                    'bg-cover bg-center',
+                    editorial
+                      ? 'h-[180px] w-full rounded-card max-[900px]:order-2'
+                      : 'h-[220px] w-full',
+                  )}
+                  style={{ backgroundImage: `url(${card.image})` }}
+                />
+                <div className={cn(editorial ? 'py-8' : 'p-7')}>
+                  <h3 className="text-[22px] leading-tight font-semibold tracking-[-0.02em] text-ink">
+                    {card.title}
+                  </h3>
+                  <p className="mt-3 max-w-[460px] text-[15px] leading-[1.6] text-muted">
+                    {card.body}
+                  </p>
+                  <a
+                    href={card.href}
+                    className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-link"
+                  >
+                    {card.link} <Arrow />
+                  </a>
+                </div>
+              </div>
             </article>
           ))}
         </div>

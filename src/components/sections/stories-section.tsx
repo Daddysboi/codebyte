@@ -1,42 +1,76 @@
 import { stories } from '@/lib/data/content'
+import { type Direction, directionMeta } from '@/lib/design/directions'
+import { cn } from '@/lib/utils'
 
-export function StoriesSection() {
+const photoUrl = (photo: string, width = 600) =>
+  `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=${width}&q=80`
+
+export function StoriesSection({ direction }: { direction: Direction }) {
+  const meta = directionMeta(direction)
+  const editorial = meta.features === 'editorial'
+
   return (
-    <section className="bg-white pb-[112px] max-[650px]:pb-[72px]">
-      <div className="mx-auto max-w-[1260px] px-5 text-center">
-        <p className="mb-4 text-[13px] font-semibold tracking-[0.12em] text-muted uppercase">
-          Your work, delivered
-        </p>
-        <h2 className="mb-6 text-[48px] font-semibold leading-[1.1] text-ink max-[650px]:text-[32px]">
-          20,000+ teams over.
-        </h2>
-        <p className="mx-auto mb-12 max-w-[720px] text-[18px] leading-[1.4] text-muted">
-          See how teams around the world are transforming the way they work with
-          Wrike.
-        </p>
-        <div className="grid grid-cols-5 gap-4 max-[900px]:grid-cols-3 max-[900px]:[&>article:nth-child(4)]:hidden max-[900px]:[&>article:nth-child(5)]:hidden max-[650px]:grid-cols-1 max-[650px]:[&>article:nth-child(2)]:hidden max-[650px]:[&>article:nth-child(3)]:hidden max-[650px]:[&>article:nth-child(4)]:hidden max-[650px]:[&>article:nth-child(5)]:hidden">
-          {stories.map((story) => (
-            <article
-              key={story.photo}
-              className="relative flex min-h-[220px] flex-col justify-between overflow-hidden rounded-lg bg-cover bg-center p-5 text-left text-white"
-              style={{
-                backgroundImage: `url(https://images.unsplash.com/${story.photo}?auto=format&fit=crop&w=400&q=80)`,
-              }}
+    <section id="work" className="section-y bg-canvas">
+      <div className="mx-auto max-w-[1260px] px-5">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="mb-4 font-mono text-[11px] tracking-[0.2em] text-faint uppercase">
+              Outcomes
+            </p>
+            <h2
+              className={cn(
+                'max-w-[560px] text-[clamp(32px,3.4vw,48px)] leading-[1.06] text-ink',
+                meta.headingClass,
+              )}
             >
-              <div className="absolute inset-0 bg-[linear-gradient(transparent_35%,#162136cc)]" />
-              <button
-                type="button"
-                aria-label="Play customer story"
-                className="relative z-[1] h-8 w-8 rounded-full border-0 bg-brand text-[12px] text-ink"
-              >
-                ▶
-              </button>
-              <p className="relative z-[1] m-0 text-[20px] font-semibold leading-[1.3]">
-                {story.quote}
-              </p>
-            </article>
-          ))}
+              Results our clients can measure.
+            </h2>
+          </div>
+          <p className="max-w-[380px] text-[15px] leading-[1.6] text-muted">
+            A selection of outcomes from clinical and education platforms we
+            have delivered.
+          </p>
         </div>
+
+        {editorial ? (
+          <div className="mt-16 grid grid-cols-2 gap-x-16 max-[900px]:grid-cols-1">
+            {stories.map((story) => (
+              <figure
+                key={story.quote}
+                className="flex gap-5 border-t border-line py-8"
+              >
+                <img
+                  src={photoUrl(story.photo, 200)}
+                  alt=""
+                  loading="lazy"
+                  className="h-12 w-12 shrink-0 rounded-full object-cover"
+                />
+                <blockquote className="text-[22px] leading-[1.35] font-medium tracking-[-0.02em] text-ink">
+                  {story.quote}
+                </blockquote>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-14 grid grid-cols-5 gap-4 max-[900px]:grid-cols-2 max-[650px]:grid-cols-1">
+            {stories.map((story) => (
+              <figure
+                key={story.quote}
+                className="group/tile flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card"
+              >
+                <img
+                  src={photoUrl(story.photo, 400)}
+                  alt=""
+                  loading="lazy"
+                  className="h-[150px] w-full object-cover transition-transform duration-500 group-hover/tile:scale-[1.04]"
+                />
+                <blockquote className="flex-1 p-5 text-[15px] leading-[1.5] font-medium tracking-[-0.01em] text-ink">
+                  {story.quote}
+                </blockquote>
+              </figure>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )

@@ -27,9 +27,11 @@ src/
     brand/brand-mark.tsx    # Identity primitive (the wordmark)
     layout/                 # Site chrome: header (client) + footer
     sections/               # The home page sections
+    theme/                  # DirectionSwitcher (client) — design/mode preview
     ui/                     # Reusable primitives (arrow, button-link, button)
   lib/
     data/content.ts         # Typed marketing content (nav, cards, links, …)
+    design/directions.ts    # Design directions, modes, and their metadata
     utils.ts                # cn() and small shared helpers
 ```
 
@@ -66,27 +68,44 @@ stable.
 ### Presentation (`src/components`)
 
 - `ui/` — low-level primitives (`Arrow`, `ButtonLink`, plus the shadcn `Button`).
-- `brand/` — the identity primitive.
+- `brand/` — the identity primitive (`BrandMark`).
 - `layout/` — structural chrome (`SiteHeader`, `SiteFooter`).
 - `sections/` — presentational home-page sections composed from data.
+- `theme/` — the `DirectionSwitcher` for previewing design directions.
 
-### Interaction (`src/components/layout/site-header.tsx`)
+### Interaction (`src/components/layout/site-header.tsx`, `src/components/theme/direction-switcher.tsx`)
 
-The header is the only client component: it owns the mobile menu state and the
-dismissible announcement banner. Everything else is a server component.
+`SiteHeader` owns the mobile menu and the dismissible announcement banner.
+`DirectionSwitcher` owns the direction/mode preview and writes it to the URL
+(`?d=…&m=…`) and `localStorage`. They are the only client components; everything
+else is a server component.
+
+### Directions (`src/lib/design/directions.ts`)
+
+The home page renders four interchangeable design directions — `signal`,
+`editorial`, `bento`, `kinetic` — each with a light and dark palette.
+`page.tsx` reads `?d` / `?m`, resolves them with `resolveDirection` /
+`resolveMode`, and sets `data-direction` / `data-mode` on the page wrapper.
+Sections receive `direction` and branch on `directionMeta(direction)` for their
+structural variant.
 
 ## Design system
 
 Tailwind CSS v4 is configured CSS-first in `src/app/globals.css`:
 
-- **Tokens** are declared in `@theme`: `--color-ink`, `--color-muted`,
-  `--color-brand`, `--color-brand-dark`, `--color-brand-bright`,
-  `--color-announce`, `--color-navy`, `--color-line`, `--color-pale`,
-  `--color-lime`, plus `--font-sans` and four animations (`float-card`,
-  `float-small`, `breathe`, `word-drift`).
-- Components use token utilities (`text-ink`, `text-muted`, `text-brand`,
-  `bg-navy`, `border-line`, `text-lime`) and arbitrary values for the design's
-  precise micro-typography and spacing.
+- **Tokens** are declared in `@theme inline`, mapped to the active palette's
+  semantic variables: `--c-canvas`, `--c-surface`, `--c-ink`, `--c-muted`,
+  `--c-faint`, `--c-line`, `--c-accent`, `--c-accent-ink`, `--c-accent-on-deep`,
+  `--c-deep`, `--c-on-deep`, `--c-link`, plus structural vars (`--r-card`,
+  `--r-btn`, `--sh-card`, `--sec-pad`) and the motion utilities. Eight palette
+  blocks cover every direction × mode; each is selected by
+  `[data-direction][data-mode]`.
+- **The brand gradient stage** (`--c-grad-1/2/3`, `--c-stage`) is
+  direction-independent: the footer uses it to render the woven-gradient wordmark
+  and glow. `editorial` and `kinetic` share this stage.
+- Components use token utilities (`bg-canvas`, `text-ink`, `text-muted`,
+  `border-line`, `text-accent`, `bg-deep`, `text-on-deep`, `rounded-card`,
+  `shadow-card`) and arbitrary values for precise micro-typography and spacing.
 - The design is responsive via Tailwind breakpoints (`max-[900px]`,
   `max-[650px]`, `max-[420px]`) that mirror the original breakpoints.
 - Motion is CSS-only and disabled under `prefers-reduced-motion` in the base
