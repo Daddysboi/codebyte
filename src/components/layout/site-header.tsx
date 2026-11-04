@@ -1,109 +1,86 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { BrandMark } from '@/components/brand/brand-mark'
+import { ProductsMenu } from '@/components/layout/products-menu'
 import { ButtonLink } from '@/components/ui/button-link'
 import { navItems } from '@/lib/data/content'
-import { type Direction, directionMeta } from '@/lib/design/directions'
 import { cn } from '@/lib/utils'
 
-export function SiteHeader({ direction }: { direction: Direction }) {
-  const meta = directionMeta(direction)
+export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [showBanner, setShowBanner] = useState(true)
+  const [scrolled, setScrolled] = useState(false)
 
-  const floating = meta.header === 'floating'
-  const blurred = meta.header === 'blur'
-  const instrument = direction === 'signal'
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 12)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   return (
     <>
-      {showBanner ? (
-        <div className="relative flex min-h-10 items-center justify-center gap-3 bg-deep px-12 text-[13px] text-on-deep max-[650px]:px-10 max-[650px]:py-2 max-[650px]:text-[11.5px]">
-          <span className="inline-flex items-center gap-2">
-            <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
-            Now scheduling Q1 2026 engagements.
-          </span>
-          <a
-            href="#contact"
-            className="font-semibold text-accent underline decoration-accent/40 underline-offset-2"
-          >
-            Talk to us
-          </a>
-          <button
-            type="button"
-            aria-label="Dismiss announcement"
-            onClick={() => setShowBanner(false)}
-            className="absolute right-4 border-0 bg-transparent text-[18px] leading-none text-on-deep-muted transition-colors hover:text-on-deep"
-          >
-            ×
-          </button>
-        </div>
-      ) : null}
-
-      <header
-        className={cn(
-          'sticky top-0 z-50',
-          floating
-            ? 'pt-3'
-            : blurred
-              ? 'border-b border-line/70 bg-canvas/60 backdrop-blur-xl'
-              : 'border-b border-line bg-canvas/85 backdrop-blur',
-        )}
-      >
+      {/* Backdrop blur when menu is open */}
+      {menuOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-white/30 backdrop-blur-sm transition-opacity duration-300"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+      <header className="sticky top-0 z-50 pt-3 pb-1">
         <div
           className={cn(
-            'mx-auto flex w-full items-center justify-between',
-            floating
-              ? 'max-w-[1220px] rounded-btn border border-line bg-surface px-4 shadow-card'
-              : 'max-w-[1260px] px-5',
-            instrument ? 'h-16' : 'h-[72px]',
-            floating && 'h-14',
+            'container-page flex h-[58px] items-center justify-between rounded-lg transition-all duration-300',
+            scrolled || menuOpen
+              ? 'border border-line/80 bg-surface/85 shadow-[0_1px_2px_rgba(10,10,11,0.04),0_10px_30px_-14px_rgba(10,10,11,0.22)] backdrop-blur-xl supports-[backdrop-filter]:bg-surface/70'
+              : 'border-transparent bg-transparent shadow-none',
           )}
         >
-          <a href="#top" aria-label="CodeByte home">
+
+          <a href="/" aria-label="CodeByte home">
             <BrandMark />
           </a>
 
           <nav
             aria-label="Main navigation"
             className={cn(
-              'ml-auto mr-8 flex items-center text-[15px] max-[900px]:mr-4',
-              instrument ? 'gap-7 font-mono text-[12px] tracking-[0.08em]' : 'gap-7',
-              'max-[650px]:absolute max-[650px]:inset-x-0 max-[650px]:top-16 max-[650px]:m-0 max-[650px]:flex-col max-[650px]:items-stretch max-[650px]:gap-0 max-[650px]:border-b max-[650px]:border-line max-[650px]:bg-surface max-[650px]:px-5 max-[650px]:pt-2 max-[650px]:pb-4 max-[650px]:text-[15px] max-[650px]:tracking-normal',
+              'ml-auto mr-8 flex items-center gap-7 text-note max-[900px]:mr-4',
+              'max-[650px]:absolute max-[650px]:inset-x-0 max-[650px]:top-16 max-[650px]:m-0 max-[650px]:flex-col max-[650px]:items-stretch max-[650px]:gap-0 max-[650px]:border-b max-[650px]:border-line max-[650px]:bg-surface max-[650px]:px-5 max-[650px]:pt-2 max-[650px]:pb-4 max-[650px]:text-note max-[650px]:tracking-normal',
               menuOpen ? 'max-[650px]:flex' : 'max-[650px]:hidden',
             )}
           >
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className={cn(
-                  'text-muted transition-colors hover:text-ink max-[650px]:border-b max-[650px]:border-line max-[650px]:py-3',
-                  instrument && 'uppercase',
-                )}
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href="#login"
-              className="hidden max-[650px]:block max-[650px]:py-3 max-[650px]:text-muted"
-            >
-              Sign in
-            </a>
+            {navItems.map((item) =>
+              item.products ? (
+                <ProductsMenu key={item.label} label={item.label} products={item.products} />
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className="relative font-semibold text-ink transition-colors hover:text-ink/60 max-[650px]:border-b max-[650px]:border-line max-[650px]:py-3 [&:hover]:after:scale-x-100 after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:rounded-full after:bg-life after:transition-transform after:duration-200 max-[650px]:after:hidden"
+                >
+                  {item.label}
+                </a>
+              ),
+            )}
+
+            {/* The CTA is duplicated rather than moved: at desktop widths it
+                belongs in the header bar beside the nav, and inside the panel it
+                would be a second amber block competing with the links. Below
+                650px the bar has no room for it — the brand mark plus a
+                full-width button pushed the toggle off the edge — so the header
+                button gives way and the panel carries it instead. */}
+            <ButtonLink href="/contact" className="mt-5 hidden w-full max-[650px]:flex">
+              Book a Free Demo
+            </ButtonLink>
           </nav>
 
           <div className="flex items-center gap-4 max-[650px]:gap-2">
-            <a
-              href="#login"
-              className="text-[15px] text-muted transition-colors hover:text-ink max-[650px]:hidden"
-            >
-              Sign in
-            </a>
-            <ButtonLink href="#contact" size="sm" className="max-[650px]:px-3">
-              Start a project
+            <ButtonLink href="/contact" size="sm" className="max-[650px]:hidden">
+              Book a Free Demo
             </ButtonLink>
             <button
               type="button"

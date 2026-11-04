@@ -3,40 +3,25 @@ import { cn } from '@/lib/utils'
 export function BrandMark({ className }: { className?: string }) {
   return (
     <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <svg
-        viewBox="0 0 32 32"
-        aria-hidden="true"
-        className="h-[26px] w-[26px] shrink-0"
-      >
-        <rect
-          x="1.25"
-          y="1.25"
-          width="29.5"
-          height="29.5"
-          rx="8.5"
-          className="fill-accent"
-        />
-        <path
-          d="M13 10.5 8.5 16 13 21.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-accent-ink"
-        />
-        <path
-          d="M19 10.5 23.5 16 19 21.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-accent-ink"
-          opacity="0.55"
-        />
-      </svg>
-      <span className="text-[19px] font-semibold tracking-[-0.045em] text-ink">
+      {/* Two bulb assets at the same framing: the near-black strokes that read
+          on paper (`brand-bulb-light`) and the white-stroke original for the
+          dark chapters. The wordmark rides the `ink` ramp, so the whole mark
+          inverts with its context rather than one half of it. */}
+      <img
+        src="/brand-bulb-light.png"
+        alt=""
+        width={192}
+        height={192}
+        className="h-[26px] w-[26px] shrink-0 [[data-chapter=dark]_&]:hidden"
+      />
+      <img
+        src="/brand-bulb.png"
+        alt=""
+        width={128}
+        height={128}
+        className="hidden h-[26px] w-[26px] shrink-0 [[data-chapter=dark]_&]:block"
+      />
+      <span className="text-heading font-semibold tracking-tight text-ink">
         codebyte
       </span>
     </span>

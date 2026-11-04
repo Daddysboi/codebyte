@@ -1,3 +1,11 @@
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/quicksand-latin.woff2') format('woff2');
+}
+
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
@@ -5,6 +13,10 @@
 @custom-variant dark (&:is([data-mode='dark'] *));
 
 @theme inline {
+  /* ---- Canvas & surfaces --------------------------------------------------
+     Light-first. The page is warm paper, not clinical white, and panels step up
+     to true white so a card reads as an object lifted off the page rather than
+     a tint of it. */
   --color-canvas: var(--c-canvas);
   --color-surface: var(--c-surface);
   --color-surface-2: var(--c-surface-2);
@@ -15,31 +27,62 @@
   --color-line-strong: var(--c-line-strong);
   --color-accent: var(--c-accent);
   --color-accent-ink: var(--c-accent-ink);
-  --color-accent-soft: var(--c-accent-soft);
   --color-accent-2: var(--c-accent-2);
   --color-accent-3: var(--c-accent-3);
+  --color-amber: var(--c-amber);
+
+  /* ---- Dark chapters ------------------------------------------------------
+     Full-bleed near-black movements (product, proof, the closing CTA) that the
+     light page opens into. Anything sitting on one of these reads from the
+     `on-deep` ramp and never from the light `ink` ramp. */
   --color-deep: var(--c-deep);
   --color-deep-2: var(--c-deep-2);
   --color-on-deep: var(--c-on-deep);
   --color-on-deep-muted: var(--c-on-deep-muted);
   --color-accent-on-deep: var(--c-accent-on-deep);
-  --color-link: var(--c-link);
-  --color-grad-1: var(--c-grad-1);
-  --color-grad-2: var(--c-grad-2);
-  --color-grad-3: var(--c-grad-3);
-  --color-stage: var(--c-stage);
+  --color-line-on-deep: var(--c-line-on-deep);
 
-  --radius-card: var(--r-card);
-  --radius-btn: var(--r-btn);
+  --color-link: var(--c-link);
+  --color-life: var(--c-life);
+  --color-life-ink: var(--c-life-ink);
+  /* Green is the result colour, and only the result colour: a claim approved,
+     an order resolved, a connection healthy. It appears next to a word or a
+     figure that means "this succeeded" — never as a second decorative accent,
+     and never as gradient type. Amber marks the action; green marks the
+     outcome. */
+  --color-green: var(--c-green);
+  /* Danger is reserved for failure states on forms and validation — the one
+     place a red belongs. It is deliberately not a decorative accent. */
+  --color-danger: var(--c-danger);
+
+  /* ---- Geometry -----------------------------------------------------------
+     One radius scale instead of the six ad-hoc values the layout accumulated
+     (12/16/18/26/rounded-lg). Buttons, cards and large frames now pull from the
+     same ladder, which is most of what "put together" means at a glance. */
+  --radius-xs: var(--r-xs);
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-card: var(--r-lg);
+  --radius-btn: var(--r-md);
+
+  /* ---- Elevation ----------------------------------------------------------
+     Real shadows, tuned for a light page. A dark theme cannot use these — it
+     has to fake depth with borders — which is exactly why the old dark build
+     read flat. On paper the shadow is the depth. */
+  --shadow-xs: var(--sh-xs);
   --shadow-card: var(--sh-card);
   --shadow-pop: var(--sh-pop);
+  --shadow-lift: var(--sh-lift);
 
   --font-sans:
-    var(--font-el-messiri), ui-sans-serif, system-ui, -apple-system,
+    var(--font-quicksand), 'Quicksand', var(--font-tt-norms-pro), ui-sans-serif, system-ui, -apple-system,
     BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono:
-    ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Cascadia Mono', Menlo,
-    Consolas, monospace;
+    var(--font-tt-norms-pro-mono), ui-monospace, 'SFMono-Regular',
+    'JetBrains Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --font-quicksand: 'Quicksand', var(--font-sans);
 
   --animate-float-card: float-card 7s ease-in-out infinite;
   --animate-float-small: float-small 6s ease-in-out infinite;
@@ -47,9 +90,15 @@
   --animate-word-drift: word-drift 10s ease-in-out infinite alternate;
   --animate-marquee: marquee 42s linear infinite;
   --animate-marquee-rev: marquee-rev 42s linear infinite;
+  --animate-marquee-item: marquee-item 42s linear infinite;
   --animate-pan: pan 14s ease-in-out infinite alternate;
   --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.8s linear infinite;
+  --animate-slide-fade: slide-fade 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-scan: scan 2.8s ease-in-out infinite;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 34s ease-in-out infinite alternate;
 
   @keyframes float-card {
     0%,
@@ -110,6 +159,18 @@
     }
   }
 
+  /* One copy of the credential list travelling exactly one copy width.
+     `-100%` resolves against the copy's own width, so each copy slides into the
+     slot the next one vacated and the row reads as one continuous belt. */
+  @keyframes marquee-item {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
   @keyframes pan {
     from {
       background-position: 0% 50%;
@@ -117,6 +178,13 @@
     to {
       background-position: 100% 50%;
     }
+  }
+
+  @keyframes scan {
+    0%   { left: -2px; opacity: 0; }
+    5%   { opacity: 1; }
+    95%  { opacity: 1; }
+    100% { left: calc(100% + 2px); opacity: 0; }
   }
 
   @keyframes rise {
@@ -141,307 +209,250 @@
       scale: 0.82;
     }
   }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  @keyframes slide-fade {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slow ambient drift for the aurora blobs behind the hero and the dark
+     chapters. Transform-only, so it stays on the compositor. */
+  @keyframes drift {
+    from {
+      transform: translate3d(-3%, -2%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(4%, 3%, 0) scale(1.12);
+    }
+  }
 }
 
 /* ---------------------------------------------------------------------------
-   Brand gradient stage. Direction-independent: the footer's signature is the
-   same woven gradient everywhere, so it lives here rather than in a palette.
+   Type scale. One disciplined ladder. Display steps are fluid and now genuinely
+   large — the old hero topped out at 74px, which is a section heading, not a
+   statement. Display sizes carry the page's voice; the compact monospace steps
+   carry the record's data (labels, timestamps, codes, figures).
+--------------------------------------------------------------------------- */
+@theme {
+  --text-hero: clamp(2.75rem, 6.2vw, 5.6rem);
+  --text-hero--line-height: 0.98;
+  --text-hero--letter-spacing: -0.04em;
+
+  --text-display: clamp(2rem, 1.1rem + 2.6vw, 3rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+
+  --text-title: clamp(1.75rem, 1.05rem + 2.2vw, 2.75rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.03em;
+
+  --text-section: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.025em;
+
+  --text-figure: clamp(1.9rem, 1.3rem + 2.2vw, 2.75rem);
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.035em;
+
+  --text-numeral: clamp(2.75rem, 1.5rem + 7vw, 5.5rem);
+  --text-numeral--line-height: 1;
+  --text-numeral--letter-spacing: -0.05em;
+
+  --text-watermark: clamp(4rem, 15vw, 14rem);
+  --text-watermark--line-height: 0.8;
+  --text-watermark--letter-spacing: -0.06em;
+
+  --text-subtitle: 1.4375rem;
+  --text-subtitle--line-height: 1.25;
+  --text-subtitle--letter-spacing: -0.02em;
+
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.3;
+  --text-heading--letter-spacing: -0.01em;
+
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-lead--letter-spacing: -0.01em;
+
+  --text-read: 1.0625rem;
+  --text-read--line-height: 1.65;
+
+  --text-note: 0.9375rem;
+  --text-note--line-height: 1.6;
+
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.55;
+
+  --text-fine: 0.8125rem;
+  --text-fine--line-height: 1.5;
+
+  --text-data: 0.75rem;
+  --text-data--line-height: 1.5;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.5;
+  --text-label--letter-spacing: 0.18em;
+
+  --text-tag: 0.625rem;
+  --text-tag--line-height: 1.5;
+  --text-tag--letter-spacing: 0.14em;
+}
+
+/* ---------------------------------------------------------------------------
+   Colour tokens. Every component styles itself from these semantic variables
+   and never from a hard-coded brand colour. Declared on the root so the page
+   background and scroll overscroll match the theme.
+
+   Light first: the marketing page is paper, and the product is the one thing
+   that stays dark and glowing. Amber is the action colour at two weights — a
+   deep amber (`--c-accent`) that is legible as text on paper, and the brand's
+   bright amber (`--c-amber` / `--c-life`) kept for fills and markers where it
+   sits under black type.
 --------------------------------------------------------------------------- */
 
+html,
 :root {
-  --c-grad-1: #a78bfa;
-  --c-grad-2: #22d3ee;
-  --c-grad-3: #bef264;
-  --c-stage: #040407;
-}
-
-/* ---------------------------------------------------------------------------
-   Direction palettes. Each block sets the same semantic variables, so every
-   component styles itself from tokens and never from a hard-coded brand color.
-   The `html:has(...)` twin selector lifts the tokens to the root so the page
-   background and scroll overscroll match the active direction.
---------------------------------------------------------------------------- */
-
-[data-direction='signal'][data-mode='light'],
-html:has([data-direction='signal'][data-mode='light']) {
   color-scheme: light;
-  --c-canvas: #f6f7f9;
+
+  --c-canvas: #f7f6f3;
   --c-surface: #ffffff;
-  --c-surface-2: #eceef2;
-  --c-ink: #0b0d10;
-  --c-muted: #4e5762;
-  --c-faint: #667080;
-  --c-line: #e2e5ea;
-  --c-line-strong: #cfd5dd;
-  --c-accent: #0f766e;
+  --c-surface-2: #efece6;
+  --c-ink: #0a0a0b;
+  --c-muted: #575350;
+  --c-faint: #6e6960;
+  --c-line: rgba(10, 10, 11, 0.1);
+  --c-line-strong: rgba(10, 10, 11, 0.18);
+
+  --c-accent: #b45309;
   --c-accent-ink: #ffffff;
-  --c-accent-soft: #d6f0ec;
-  --c-accent-2: #0f172a;
-  --c-accent-3: #b45309;
-  --c-deep: #0b0d10;
-  --c-deep-2: #16191e;
-  --c-on-deep: #f2f5f7;
-  --c-on-deep-muted: #9ba6b2;
-  --c-link: #0f766e;
-  --c-accent-on-deep: #2dd4bf;
-  --c-glow: rgba(13, 148, 136, 0.14);
-  --c-glow-2: rgba(15, 23, 42, 0.06);
-}
+  --c-accent-2: #2563eb;
+  --c-accent-3: #0d9488;
+  --c-amber: #ffa200;
 
-[data-direction='signal'][data-mode='dark'],
-html:has([data-direction='signal'][data-mode='dark']) {
-  color-scheme: dark;
-  --c-canvas: #0b0d10;
-  --c-surface: #111418;
-  --c-surface-2: #171b21;
-  --c-ink: #f2f5f7;
-  --c-muted: #9ba6b2;
-  --c-faint: #7d8894;
-  --c-line: #1f252c;
-  --c-line-strong: #2c343d;
-  --c-accent: #2dd4bf;
-  --c-accent-ink: #042b26;
-  --c-accent-soft: #0e2b28;
-  --c-accent-2: #e2e8f0;
-  --c-accent-3: #fbbf24;
-  --c-deep: #07090b;
-  --c-deep-2: #101317;
-  --c-on-deep: #f2f5f7;
-  --c-on-deep-muted: #9ba6b2;
-  --c-link: #5eead4;
-  --c-accent-on-deep: #2dd4bf;
-  --c-glow: rgba(45, 212, 191, 0.16);
-  --c-glow-2: rgba(226, 232, 240, 0.06);
-}
+  /* Dark chapters. Near-black with a cool cast so the amber glow reads warm
+     against it, and a dedicated line colour that stays visible on black. */
+  --c-deep: #0b0b0e;
+  --c-deep-2: #141419;
+  --c-on-deep: #f7f6f3;
+  --c-on-deep-muted: #9d9aa2;
+  --c-accent-on-deep: #ffb020;
+  --c-line-on-deep: rgba(255, 255, 255, 0.1);
 
-[data-direction='editorial'][data-mode='light'],
-html:has([data-direction='editorial'][data-mode='light']) {
-  color-scheme: light;
-  --c-canvas: #f5f0e8;
-  --c-surface: #fcf9f4;
-  --c-surface-2: #efe7da;
-  --c-ink: #1a1614;
-  --c-muted: #5c544b;
-  --c-faint: #75695c;
-  --c-line: #e1d7c6;
-  --c-line-strong: #cfc1a9;
-  --c-accent: #c2410c;
-  --c-accent-ink: #fff7ed;
-  --c-accent-soft: #f4e2d6;
-  --c-accent-2: #1f5c4b;
-  --c-accent-3: #b45309;
-  --c-deep: #211c17;
-  --c-deep-2: #2c251d;
-  --c-on-deep: #f5f0e8;
-  --c-on-deep-muted: #c3b6a3;
-  --c-link: #a63a0b;
-  --c-accent-on-deep: #e8703a;
-  --c-glow: rgba(194, 65, 12, 0.1);
-  --c-glow-2: rgba(31, 92, 75, 0.08);
-}
+  --c-link: #b45309;
+  --c-life: #ffa200;
+  /* Text sitting on a `bg-life` fill. Amber, green, lime and pink fills take
+     black; a deep indigo/violet/purple fill needs white to stay legible. */
+  --c-life-ink: #000000;
+  --c-green: #16a34a;
+  --c-danger: #dc2626;
 
-[data-direction='editorial'][data-mode='dark'],
-html:has([data-direction='editorial'][data-mode='dark']) {
-  color-scheme: dark;
-  --c-canvas: #17130f;
-  --c-surface: #1e1913;
-  --c-surface-2: #251f18;
-  --c-ink: #f3ede3;
-  --c-muted: #b8ac9c;
-  --c-faint: #8a7f70;
-  --c-line: #2e271e;
-  --c-line-strong: #3d3428;
-  --c-accent: #e8703a;
-  --c-accent-ink: #1a0f08;
-  --c-accent-soft: #3a2417;
-  --c-accent-2: #74b79e;
-  --c-accent-3: #e0a94a;
-  --c-deep: #100d0a;
-  --c-deep-2: #1b1611;
-  --c-on-deep: #f3ede3;
-  --c-on-deep-muted: #b8ac9c;
-  --c-link: #f0955e;
-  --c-accent-on-deep: #e8703a;
-  --c-glow: rgba(232, 112, 58, 0.14);
-  --c-glow-2: rgba(116, 183, 158, 0.1);
-}
+  /* Geometry. One ladder: 8 / 12 / 16 / 24. */
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
 
-[data-direction='bento'][data-mode='light'],
-html:has([data-direction='bento'][data-mode='light']) {
-  color-scheme: light;
-  --c-canvas: #f4f5f7;
-  --c-surface: #ffffff;
-  --c-surface-2: #eaecf0;
-  --c-ink: #0f1115;
-  --c-muted: #545b66;
-  --c-faint: #666e7c;
-  --c-line: #e3e6eb;
-  --c-line-strong: #d0d5dd;
-  --c-accent: #1d4ed8;
-  --c-accent-ink: #ffffff;
-  --c-accent-soft: #e2eaff;
-  --c-accent-2: #7c3aed;
-  --c-accent-3: #b45309;
-  --c-deep: #0f1115;
-  --c-deep-2: #1b1f27;
-  --c-on-deep: #ffffff;
-  --c-on-deep-muted: #a2aab6;
-  --c-link: #1d4ed8;
-  --c-accent-on-deep: #5b8cff;
-  --c-glow: rgba(47, 107, 255, 0.14);
-  --c-glow-2: rgba(124, 58, 237, 0.1);
-}
+  /* Elevation for a light page. Two shadows per token — a tight contact shadow
+     plus a wide ambient one — which is what makes a card sit on paper instead
+     of floating in a grey haze. */
+  --sh-xs: 0 1px 2px rgba(10, 10, 11, 0.06);
+  --sh-card:
+    0 1px 2px rgba(10, 10, 11, 0.04), 0 14px 34px -16px rgba(10, 10, 11, 0.16);
+  --sh-pop:
+    0 2px 4px rgba(10, 10, 11, 0.04), 0 32px 70px -28px rgba(10, 10, 11, 0.28);
+  --sh-lift:
+    0 1px 2px rgba(10, 10, 11, 0.05), 0 20px 48px -20px rgba(10, 10, 11, 0.22);
 
-[data-direction='bento'][data-mode='dark'],
-html:has([data-direction='bento'][data-mode='dark']) {
-  color-scheme: dark;
-  --c-canvas: #0c0e12;
-  --c-surface: #14171d;
-  --c-surface-2: #1a1e25;
-  --c-ink: #f4f6f9;
-  --c-muted: #a2aab6;
-  --c-faint: #828b99;
-  --c-line: #232833;
-  --c-line-strong: #303743;
-  --c-accent: #5b8cff;
-  --c-accent-ink: #08122b;
-  --c-accent-soft: #16233f;
-  --c-accent-2: #a78bfa;
-  --c-accent-3: #fbbf24;
-  --c-deep: #07090c;
-  --c-deep-2: #12151b;
-  --c-on-deep: #f4f6f9;
-  --c-on-deep-muted: #a2aab6;
-  --c-link: #7fa9ff;
-  --c-accent-on-deep: #5b8cff;
-  --c-glow: rgba(91, 140, 255, 0.18);
-  --c-glow-2: rgba(167, 139, 250, 0.14);
-}
-
-[data-direction='kinetic'][data-mode='light'],
-html:has([data-direction='kinetic'][data-mode='light']) {
-  color-scheme: light;
-  --c-canvas: #fafafc;
-  --c-surface: #ffffff;
-  --c-surface-2: #f1f1f7;
-  --c-ink: #0a0a12;
-  --c-muted: #4a4a5a;
-  --c-faint: #6a6a7c;
-  --c-line: #e6e6f0;
-  --c-line-strong: #d3d3e2;
-  --c-accent: #7c3aed;
-  --c-accent-ink: #ffffff;
-  --c-accent-soft: #f1e9ff;
-  --c-accent-2: #06b6d4;
-  --c-accent-3: #65a30d;
-  --c-deep: #0a0a12;
-  --c-deep-2: #171722;
-  --c-on-deep: #ffffff;
-  --c-on-deep-muted: #a0a0b4;
-  --c-link: #6d28d9;
-  --c-accent-on-deep: #a78bfa;
-  --c-glow: rgba(124, 58, 237, 0.16);
-  --c-glow-2: rgba(6, 182, 212, 0.14);
-}
-
-[data-direction='kinetic'][data-mode='dark'],
-html:has([data-direction='kinetic'][data-mode='dark']) {
-  color-scheme: dark;
-  --c-canvas: #07070a;
-  --c-surface: #101018;
-  --c-surface-2: #17171f;
-  --c-ink: #f5f5fa;
-  --c-muted: #a0a0b4;
-  --c-faint: #818194;
-  --c-line: #21212c;
-  --c-line-strong: #30303e;
-  --c-accent: #a78bfa;
-  --c-accent-ink: #12062a;
-  --c-accent-soft: #1e1633;
-  --c-accent-2: #22d3ee;
-  --c-accent-3: #bef264;
-  --c-deep: #040407;
-  --c-deep-2: #0d0d15;
-  --c-on-deep: #ffffff;
-  --c-on-deep-muted: #a0a0b4;
-  --c-link: #c4b5fd;
-  --c-accent-on-deep: #a78bfa;
-  --c-glow: rgba(167, 139, 250, 0.18);
-  --c-glow-2: rgba(34, 211, 238, 0.16);
-}
-
-/* Structural language: geometry, elevation and rhythm per direction. */
-[data-direction='signal'] {
-  --r-card: 10px;
-  --r-btn: 8px;
-  --sh-card: none;
-  --sh-pop: 0 0 0 1px var(--c-line);
-  --sec-pad: 96px;
-  --sec-pad-sm: 64px;
-}
-
-[data-direction='editorial'] {
-  --r-card: 3px;
-  --r-btn: 3px;
-  --sh-card: none;
-  --sh-pop: 0 1px 0 0 var(--c-line-strong);
-  --sec-pad: 128px;
-  --sec-pad-sm: 76px;
-}
-
-[data-direction='bento'] {
-  --r-card: 16px;
-  --r-btn: 12px;
-  --sh-card: 0 1px 2px rgba(15, 17, 21, 0.05), 0 10px 30px rgba(15, 17, 21, 0.07);
-  --sh-pop: 0 18px 44px rgba(15, 17, 21, 0.12);
-  --sec-pad: 112px;
-  --sec-pad-sm: 68px;
-}
-
-[data-direction='kinetic'] {
-  --r-card: 20px;
-  --r-btn: 9999px;
-  --sh-card: 0 18px 50px rgba(10, 10, 20, 0.1);
-  --sh-pop: 0 26px 60px rgba(10, 10, 20, 0.18);
-  --sec-pad: 120px;
-  --sec-pad-sm: 72px;
+  /* Fluid section rhythm. Two steps let a section sit close to the one it
+     continues and open up when it starts a new movement. */
+  --sec-y: clamp(4.5rem, 3rem + 6vw, 7.5rem);
+  --sec-y-tight: clamp(3rem, 2.25rem + 3.5vw, 5rem);
+  --sec-y-loose: clamp(6rem, 4rem + 8vw, 10rem);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--c-canvas, #f6f7f9);
+    background-color: var(--c-canvas, #f7f6f3);
+  }
+
+  [id] {
+    scroll-margin-top: 90px;
   }
 
   body {
     margin: 0;
-    background: transparent;
-    color: var(--c-ink, #0b0d10);
+    background-color: var(--c-canvas, #f7f6f3);
+    color: var(--c-ink, #0a0a0b);
     font-family: var(--font-sans);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background: var(--c-accent);
-    color: var(--c-accent-ink);
+    background: var(--c-amber);
+    color: var(--c-life-ink, #000000);
   }
 }
 
 @utility container-page {
   margin-inline: auto;
   width: 100%;
-  max-width: 1260px;
-  padding-inline: 20px;
+  max-width: 1240px;
+  padding-inline: clamp(20px, 4vw, 40px);
 }
 
 @utility section-y {
-  padding-block: var(--sec-pad);
+  padding-block: var(--sec-y);
 }
 
-@media (max-width: 650px) {
-  [data-direction] {
-    --sec-pad: var(--sec-pad-sm);
-  }
+@utility section-y-tight {
+  padding-block: var(--sec-y-tight);
+}
+
+@utility section-y-loose {
+  padding-block: var(--sec-y-loose);
+}
+
+/* Fine film grain. Painted on a decorative overlay above a section background
+   to keep large flat fills from banding and to give the dark chapters the
+   texture that separates "cinematic" from "a black rectangle". */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px 140px;
+}
+
+/* Hairline engineering grid for light and dark chapters alike. */
+@utility hairline-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line, rgba(10, 10, 11, 0.05)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line, rgba(10, 10, 11, 0.05)) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
 }
 
 @media (prefers-reduced-motion: reduce) {

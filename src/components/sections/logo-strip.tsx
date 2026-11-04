@@ -1,86 +1,41 @@
-import { logos } from '@/lib/data/content'
-import { type Direction, directionMeta } from '@/lib/design/directions'
-import { cn } from '@/lib/utils'
+'use client'
 
-function Name({
-  name,
-  highlight,
-  className,
-}: {
-  name: string
-  highlight?: boolean
-  className?: string
-}) {
+import Image from 'next/image'
+
+/**
+ * Static trusted-by strip.
+ */
+export function LogoStrip() {
   return (
-    <span
-      className={cn(
-        'whitespace-nowrap tracking-[-0.01em]',
-        highlight ? 'text-ink' : 'text-muted',
-        className,
-      )}
-    >
-      {name}
-    </span>
-  )
-}
-
-export function LogoStrip({ direction }: { direction: Direction }) {
-  const meta = directionMeta(direction)
-
-  if (meta.strip === 'minimal') {
-    return (
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-[1040px] px-5 py-14 text-center">
-          <p className="mb-7 font-mono text-[11px] tracking-[0.2em] text-faint uppercase">
-            Built on the systems you already trust
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-            {logos.map((logo) => (
-              <Name
-                key={logo.name}
-                name={logo.name}
-                highlight={logo.highlight}
-                className="text-[17px] font-medium"
-              />
-            ))}
+    <section className="relative bg-white py-6">
+      <div className="container-page flex flex-col items-center gap-4">
+        <p className="font-mono text-tag font-medium uppercase tracking-[0.2em] text-faint">
+          Trusted by
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-10 sm:gap-14">
+          <div className="flex items-center gap-3">
+            <Image
+              src="/southward-logo.png"
+              alt="Southward Hospital"
+              width={160}
+              height={48}
+              className="h-6 w-auto object-contain sm:h-7"
+              priority={false}
+            />
+            <span className="text-base font-medium tracking-tight text-ink/90 sm:text-lg">Southward Hospital</span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Image
+              src="/dace-logo.svg"
+              alt="D-Ace Academy"
+              width={160}
+              height={48}
+              className="h-8 w-auto object-contain sm:h-9"
+              priority={false}
+            />
+            <span className="text-base font-medium tracking-tight text-ink/90 sm:text-lg">D-Ace Academy</span>
           </div>
         </div>
-      </section>
-    )
-  }
-
-  if (meta.strip === 'marquee') {
-    const row = [...logos, ...logos]
-    return (
-      <section className="overflow-hidden border-y border-line bg-surface-2/50 py-6">
-        <div className="flex w-max animate-marquee items-center gap-14">
-          {row.map((logo, index) => (
-            <Name
-              key={`${logo.name}-${index}`}
-              name={logo.name}
-              highlight={logo.highlight}
-              className="text-[18px] font-semibold opacity-70"
-            />
-          ))}
-        </div>
-      </section>
-    )
-  }
-
-  return (
-    <section className="border-b border-line">
-      <div className="mx-auto flex max-w-[1260px] flex-wrap items-center gap-x-10 gap-y-4 px-5 py-7">
-        <span className="font-mono text-[11px] tracking-[0.18em] text-faint uppercase">
-          Built on
-        </span>
-        {logos.map((logo) => (
-          <Name
-            key={logo.name}
-            name={logo.name}
-            highlight={logo.highlight}
-            className="text-[15px] font-medium"
-          />
-        ))}
       </div>
     </section>
   )

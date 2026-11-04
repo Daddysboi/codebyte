@@ -33,3 +33,29 @@ pnpm-debug.log*
 
 # Misc
 !.env.example
+
+# --- Unshipped font sources -------------------------------------------------
+# next/font/local loads exactly two files: src/fonts/TTNormsProVariable.woff2 and
+# src/fonts/TTNormsProMonoVariable.woff2. Everything else is the vendor's
+# delivery, not the site's, and totals ~67 MB.
+#
+# public/TT Norms Pro v3.300/  206 OTF/TTF files, 65 MB, referenced by nothing.
+# public/TT_norms_pro.zip      the same delivery still zipped.
+# src/fonts/*.ttf, *.subset.woff2   superseded by the two .woff2 above.
+#
+# Kept on disk, never committed. Uncomment if the brand ever needs a static or
+# expanded cut, and add the one file you generate rather than the whole tree.
+/public/TT Norms Pro v3.300/
+/public/TT_norms_pro.zip
+/src/fonts/*.ttf
+/src/fonts/*.subset.woff2
+
+# Stray archives and Next/editor scratch files. `temp.tar.gz` was a 78 MB copy
+# of the tree that had no business sitting inside it.
+*.tar.gz
+/tmp/
+_tmp_*
+
+# public/avatars/ is deliberately NOT ignored. scripts/generate-avatars.mjs can
+# rebuild it, but it is not wired into `pnpm build`, so ignoring it would ship a
+# /demo with 24 broken portrait URLs. It is 0.1 MB — commit it.

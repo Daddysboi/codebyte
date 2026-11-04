@@ -1,0 +1,405 @@
+'use client'
+
+import { useEffect, useMemo, useRef, useState } from 'react'
+import {
+  Activity,
+  Bell,
+  Calendar,
+  ChevronDown,
+  CreditCard,
+  Eye,
+  FileText,
+  LayoutDashboard,
+  Menu,
+  Pill,
+  Shield,
+  Stethoscope,
+  TestTube,
+  UserPlus,
+  X,
+  type LucideIcon,
+} from 'lucide-react'
+import {
+  encounters,
+  facility,
+  notifications,
+  patientById,
+  patients,
+  type ScreenId,
+} from '@/lib/data/demo'
+import { AppSidebar } from '@/components/emr/app-sidebar'
+import { MessagingFab } from '@/components/encounter-frame'
+import { prod } from '@/components/demo/ui'
+import {
+  DashboardScreen,
+  EncounterScreen,
+  EncountersScreen,
+  PatientScreen,
+} from '@/components/demo/screens/clinical'
+import { PatientsScreen } from '@/components/demo/screens/patients'
+import { AppointmentsScreen } from '@/components/demo/screens/appointments'
+import { PharmacyScreen } from '@/components/demo/screens/pharmacy'
+import { LaboratoryScreen, RadiologyScreen } from '@/components/demo/screens/orders'
+import { LabResultScreen } from '@/components/demo/screens/lab-result'
+import {
+  AuditScreen,
+  BillingScreen,
+  OutsidePreviewScreen,
+  RegistrationScreen,
+} from '@/components/demo/screens/modules'
+
+type Route = { screen: ScreenId; id?: string; label?: string }
+
+const TITLES: Record<ScreenId, string> = {
+  dashboard: 'Hospital Dashboard',
+  encounters: 'Encounters Management',
+  encounter: 'Encounter',
+  patients: 'Patients',
+  patient: 'Patient',
+  appointments: 'Appointments',
+  laboratory: 'Laboratory Management',
+  pharmacy: 'Pharmacy Management',
+  radiology: 'Radiology Management',
+  billing: 'Billing',
+  registration: 'Patient Management',
+  audit: 'Audit trail',
+  'lab-result': 'Laboratory Report',
+  'outside-preview': 'Module',
+}
+
+const SUBTITLES: Partial<Record<ScreenId, string>> = {
+  dashboard: "Welcome back! Here's what's happening today.",
+  registration: "Manage patient records",
+  appointments: 'Manage patient schedules and appointment requests.',
+  encounters: 'Manage patient encounters and clinical workflows.',
+  laboratory: 'Monitor live orders and perform diagnostic tests.',
+  'lab-result': 'Official verified diagnostic report and clinical parameters.',
+  radiology: 'Track radiology orders, perform scans, and write clinical reports.',
+  pharmacy:
+    'Manage dispensing queue for prescriptions and hospital procedure materials.',
+}
+
+/* The shipped EMR's mobile dock, reduced to the screens /demo can actually show.
+   `screens` is the group a dock item stands for rather than one route, so
+   Appointments — which the rail files under Patient Management, not Encounters —
+   still lights the Patients item instead of leaving the dock with nothing lit.
+   Menu is last because it is not a destination: it opens the full drawer. */
+const DOCK: {
+  label: string
+  target?: ScreenId
+  screens: ScreenId[]
+  icon: LucideIcon
+}[] = [
+  { label: 'Home', target: 'dashboard', screens: ['dashboard'], icon: LayoutDashboard },
+  {
+    label: 'Patients',
+    target: 'registration',
+    screens: ['registration', 'appointments'],
+    icon: UserPlus,
+  },
+  {
+    label: 'Encounters',
+    target: 'encounters',
+    screens: ['encounters', 'encounter'],
+    icon: Stethoscope,
+  },
+  { label: 'Menu', screens: [], icon: Menu },
+]
+
+/* The preview is a fixture-backed state machine: every control below either
+   changes what is on screen or says plainly that it is outside the preview.
+   Nothing here writes anywhere, which is the honest claim for a static build. */
+
+export default function DemoApp() {
+  const [route, setRoute] = useState<Route>({ screen: 'dashboard' })
+  const [readIds, setReadIds] = useState<string[]>(
+    notifications.filter((item) => !item.unread).map((item) => item.id),
+  )
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [navOpen, setNavOpen] = useState<string[]>([])
+  const [bellOpen, setBellOpen] = useState(false)
+  const bellRef = useRef<HTMLDivElement>(null)
+
+  const unread = notifications.filter((item) => !readIds.includes(item.id))
+
+  useEffect(() => {
+    const close = (event: MouseEvent) => {
+      if (bellRef.current && !bellRef.current.contains(event.target as Node)) {
+        setBellOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', close)
+    return () => document.removeEventListener('mousedown', close)
+  }, [])
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setSidebarOpen(false)
+      setBellOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [])
+
+  const nav = (screen: string, id?: string, label?: string) => {
+    const target = screen as ScreenId
+    setRoute({ screen: target, id, label })
+    setSidebarOpen(false)
+    setBellOpen(false)
+  }
+
+  const screen = () => {
+    switch (route.screen) {
+      case 'dashboard':
+        return <DashboardScreen nav={nav} />
+      case 'encounters':
+        return <EncountersScreen nav={nav} />
+      case 'encounter': {
+        const encounter = encounters.find((entry) => entry.id === route.id)
+        return encounter ? (
+          <EncounterScreen encounter={encounter} nav={nav} />
+        ) : (
+          <EncounterScreen encounter={encounters[0]} nav={nav} />
+        )
+      }
+      case 'patients':
+        return <PatientsScreen />
+      case 'patient': {
+        const patient = patientById[route.id ?? '']
+        return patient ? (
+          <PatientScreen patient={patient} nav={nav} />
+        ) : (
+          <PatientsScreen />
+        )
+      }
+      case 'laboratory':
+        return <LaboratoryScreen nav={nav} />
+      case 'lab-result':
+        return <LabResultScreen orderId={route.id} nav={nav} />
+      case 'pharmacy':
+        return <PharmacyScreen />
+      case 'radiology':
+        return <RadiologyScreen nav={nav} />
+      case 'billing':
+        return <BillingScreen nav={nav} />
+      case 'registration':
+        return <RegistrationScreen />
+      case 'appointments':
+        return <AppointmentsScreen />
+      case 'audit':
+        return <AuditScreen />
+      default:
+        return <OutsidePreviewScreen label={route.label ?? 'Module'} nav={nav} />
+    }
+  }
+
+  return (
+    <div className={`flex min-h-screen bg-gray-50 font-quicksand ${prod.font}`}>
+      {/* The app chrome below used to carry the h1, but its text changes with
+          every nav click, so the page's own heading mutated client-side. This is
+          the static one; the chrome titles are plain text. */}
+      <h1 className="sr-only">Click through the CodeByte EMR</h1>
+
+      <AppSidebar
+        activeScreen={route.screen}
+        openLabels={navOpen}
+        persistentFrom="md"
+        onNavigate={(screen) => nav(screen as ScreenId)}
+        onToggle={(label) =>
+          setNavOpen((prev) =>
+            prev.includes(label)
+              ? prev.filter((l) => l !== label)
+              : [...prev, label],
+          )
+        }
+      />
+
+      {/* Mobile rail. The dock's Menu item is the only thing that opens it: the
+          header has no hamburger, so a phone has one navigation mechanism. */}
+      {sidebarOpen ? (
+        <div className="fixed inset-0 z-[60] md:hidden">
+          <button
+            type="button"
+            aria-label="Close navigation"
+            onClick={() => setSidebarOpen(false)}
+            className="absolute inset-0 bg-[#0f172a]/50"
+          />
+          
+          <AppSidebar
+            className="relative flex h-full w-[264px] shrink-0 flex-col"
+            activeScreen={route.screen}
+            openLabels={navOpen}
+            onClose={() => setSidebarOpen(false)}
+            onNavigate={(screen) => {
+              setSidebarOpen(false)
+              nav(screen as ScreenId)
+            }}
+            onToggle={(label) =>
+              setNavOpen((prev) =>
+                prev.includes(label)
+                  ? prev.filter((l) => l !== label)
+                  : [...prev, label],
+              )
+            }
+          />
+        </div>
+      ) : null}
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex min-h-[56px] items-center justify-between gap-1 border-b border-gray-200 bg-white px-2 py-1 lg:h-[64px] lg:px-4 lg:py-2">
+          <div className="flex w-full items-center gap-3">
+            {/* pb-16 hands the fixed dock its own space, so the footer is never
+                parked underneath it. */}
+            <div className="flex min-w-0 flex-1 flex-col pb-16 md:pb-0">
+              <p className="truncate text-[15px] font-bold text-slate-800 lg:text-base">
+                {TITLES[route.screen]}
+                {route.screen === 'outside-preview' && route.label
+                  ? ` · ${route.label}`
+                  : null}
+              </p>
+              {SUBTITLES[route.screen] ? (
+                <p className="hidden truncate text-[11px] font-normal text-slate-500 sm:block">
+                  {SUBTITLES[route.screen]}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="ml-auto flex items-center gap-2">
+              <div className="hidden items-center gap-2 px-4 py-2 sm:flex">
+                <Calendar className="h-4 w-4 text-blue-600" strokeWidth={2} aria-hidden="true" />
+                <span className="text-sm font-medium text-slate-700">Wednesday 12 March 2026</span>
+              </div>
+
+              <div className="relative" ref={bellRef}>
+                <button
+                  type="button"
+                  aria-label={`Notifications, ${unread.length} unread`}
+                  onClick={() => setBellOpen((open) => !open)}
+                  className="relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-slate-50 shadow-sm transition hover:bg-slate-100"
+                >
+                  <Bell className="h-3.5 w-3.5 text-slate-600" strokeWidth={2} aria-hidden="true" />
+                  {unread.length > 0 ? (
+                    <span className="absolute -top-1 -right-1 flex h-4 w-4 animate-pulse items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white shadow-sm ring-2 ring-white">
+                      {unread.length}
+                    </span>
+                  ) : null}
+                </button>
+                {bellOpen ? (
+                  <div className="absolute right-0 z-40 mt-1.5 w-[340px] overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-lg">
+                    <div className="flex items-center justify-between border-b border-[#e2e8f0] px-3.5 py-2.5">
+                      <span className={`text-[12px] font-semibold ${prod.ink}`}>Notifications</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setReadIds(notifications.map((item) => item.id))
+                        }
+                        className={`text-[11px] font-semibold hover:text-[#243062] ${prod.navy}`}
+                      >
+                        Mark all read
+                      </button>
+                    </div>
+                    <ul className="max-h-[360px] divide-y divide-gray-100 overflow-y-auto">
+                      {notifications.map((item) => {
+                        const isRead = readIds.includes(item.id)
+                        return (
+                          <li key={item.id}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setReadIds((prev) => [...prev, item.id])
+                                nav(item.screen, item.encounterId)
+                              }}
+                              className="flex w-full items-start gap-3 px-3.5 py-3 text-left transition-colors hover:bg-[#f8fafc]"
+                            >
+                              <span
+                                className={`mt-[5px] h-1.5 w-1.5 shrink-0 rounded-full ${
+                                  isRead ? 'bg-[#e2e8f0]' : 'bg-[#243062]'
+                                }`}
+                              />
+                              <span className="min-w-0 flex-1">
+                                <span
+                                  className={`block text-[12px] font-semibold ${prod.ink}`}
+                                >
+                                  {item.title}
+                                </span>
+                                <span className={`mt-0.5 block text-[11px] ${prod.body}`}>
+                                  {item.detail}
+                                </span>
+                                <span className={`mt-1 block text-[10px] ${prod.faint}`}>
+                                  {item.module} · {item.at}
+                                </span>
+                              </span>
+                            </button>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
+
+            </div>
+          </div>
+        </header>
+
+<main className="w-full flex-1 bg-white px-4 py-6 max-[900px]:px-3">
+          {screen()}
+        </main>
+
+        <footer
+          className={`border-t border-[#e2e8f0] px-4 py-3 text-[11px] leading-[1.6] ${prod.faint}`}
+        >
+          Synthetic records on a fixed fixture. No facility data, and nothing here
+          is written anywhere.
+        </footer>
+      </div>
+
+      {/* The chat control floats on every screen, so it is mounted here rather
+          than inside one: the product pins it to the viewport, and a screen that
+          happened not to render it would make the preview look like a build
+          without messaging at all. */}
+      <MessagingFab onOpen={() => nav('outside-preview', undefined, 'Messaging')} />
+
+      {/* MOBILE: persistent bottom navigation dock. Same markup, breakpoints and
+          safe-area padding as the shipped EMR's, so the phone experience is the
+          one the product description promises. `md:hidden` hands over to the
+          persistent rail at exactly the width it appears. */}
+      <nav
+        aria-label="Primary"
+        data-testid="bottom-nav"
+        className="fixed right-0 bottom-0 left-0 z-50 border-t border-slate-200 bg-white px-2 pt-0.5 pb-[max(env(safe-area-inset-bottom,0px),4px)] shadow-[0_-6px_20px_-10px_rgba(15,23,42,0.2)] md:hidden"
+      >
+        <div className="flex items-center justify-around">
+          {DOCK.map((item) => {
+            const Icon = item.icon
+            const active = item.screens.includes(route.screen)
+            return (
+              <button
+                key={item.label}
+                type="button"
+                data-testid={`dock-item-${item.label.toLowerCase()}`}
+                onClick={() =>
+                  item.target ? nav(item.target) : setSidebarOpen(true)
+                }
+                aria-current={active ? 'page' : undefined}
+                className="flex h-11 min-w-[44px] flex-col items-center justify-center gap-0.5 transition-transform select-none active:scale-[0.98]"
+              >
+                <Icon
+                  className={`h-4 w-4 ${active ? 'text-slate-900' : 'text-slate-600'}`}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <span
+                  className={`text-[9px] leading-none ${active ? 'font-bold text-slate-900' : 'font-medium text-slate-600'}`}
+                >
+                  {item.label}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      </nav>
+    </div>
+  )
+}

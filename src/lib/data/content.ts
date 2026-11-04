@@ -1,12 +1,41 @@
-export type NavItem = {
-  label: string
-  href: string
-  chevron?: boolean
+/** Icon keys resolved by the header's icon map, so content stays data. */
+export type NavProductIcon = 'Stethoscope' | 'ShieldCheck'
+
+export type NavProduct = {
+  name: string
+  /** Absent on a product that has no destination of its own yet. */
+  href?: string
+  /** One line, rendered under the name in the panel. */
+  description: string
+  icon: NavProductIcon
+  /** Renders the entry inert and labelled, rather than as a link to nowhere. */
+  comingSoon?: boolean
 }
 
-export type Logo = {
+export type NavItem = {
+  label: string
+  /** Absent on a disclosure item, which renders a trigger button instead. */
+  href?: string
+  /** Present on a disclosure item: the trigger opens a panel of these. */
+  products?: NavProduct[]
+}
+
+/**
+ * Marks that resolve to an inline glyph in the trusted-by marquee, so the
+ * client list stays data. Absent on a client whose brand is a wordmark.
+ */
+export type TrustedMark =
+  | 'hospital'
+  | 'cap'
+  | 'airbnb'
+  | 'databricks'
+  | 'cloudflare'
+  | 'microsoft'
+  | 'grammarly'
+
+export type TrustedClient = {
   name: string
-  highlight?: boolean
+  mark?: TrustedMark
 }
 
 export type FeatureCard = {
@@ -14,32 +43,14 @@ export type FeatureCard = {
   body: string
   link: string
   href: string
-  image: string
-  wide?: boolean
-}
-
-export type TeamCard = {
-  title: string
-  body: string
-  image: string
-}
-
-export type TrustCard = {
-  title: string
-  body: string
-  link: string
-  href: string
-  image: string
-}
-
-export type Story = {
-  photo: string
-  quote: string
 }
 
 export type FooterLink = {
   label: string
-  href: string
+  /** Absent on an entry that has no destination of its own yet. */
+  href?: string
+  /** Renders the entry as plain text marked "Coming soon", never as a link. */
+  comingSoon?: boolean
 }
 
 export type FooterGroup = {
@@ -49,23 +60,88 @@ export type FooterGroup = {
 
 export type FooterColumn = FooterGroup[]
 
-export const navItems: NavItem[] = [
-  { label: 'Platform', href: '#platform', chevron: true },
-  { label: 'Products', href: '#products', chevron: true },
-  { label: 'Solutions', href: '#solutions', chevron: true },
-  { label: 'Resources', href: '#resources', chevron: true },
-  { label: 'Company', href: '#company' },
+/**
+ * The two products CodeByte sells, in the order a visitor is choosing between
+ * them: the clinical record first, because that is what a hospital buys, and
+ * the claims pipeline second, because the question it answers ("does this
+ * hospital get paid?") only arises once the record exists.
+ *
+ * The EMR entry is same-tab. It used to open /demo in a new tab, on the
+ * argument that a full application surface should leave the marketing
+ * narrative behind — but a top-level nav item that silently opens a second tab
+ * is a surprise, it broke the back button for the visitor, and it left the
+ * header describing its own destination in screen-reader-only text. One tab,
+ * one history, for every link in the header.
+ *
+ * ClaimsByte ships on its own subdomain, so it carries no href at all rather
+ * than a placeholder route. A link to a page that does not exist is a dead
+ * route (and a crawl-budget leak); the panel marks it "Coming soon" instead,
+ * so the product is visible before it is reachable.
+ */
+export const navProducts: NavProduct[] = [
+  {
+    name: 'Carebyte',
+    href: '/demo',
+    description:
+      'Hospital system for Nigerian hospitals. Register patients, bill correctly, manage pharmacy and stock — all in one place.',
+    icon: 'Stethoscope',
+  },
+  {
+    name: 'ClaimsByte',
+    description:
+      'HMO and NHIA claims: eligibility, coding, submission and tracked adjudication.',
+    icon: 'ShieldCheck',
+    comingSoon: true,
+  },
 ]
 
-export const logos: Logo[] = [
-  { name: 'HL7 FHIR' },
-  { name: 'Microsoft Azure', highlight: true },
-  { name: 'PostgreSQL' },
-  { name: 'Kubernetes' },
-  { name: 'TypeScript' },
-  { name: 'Amazon Web Services' },
-  { name: 'Docker' },
-  { name: 'Redis' },
+/**
+ * Primary navigation. Kept to what a visitor is actually choosing between —
+ * the header is not an index, and not a category label. "Modules" used to sit
+ * here pointing at /solutions, which put the same destination in the header
+ * and the footer under two different names ("Modules" and "All modules") and
+ * made a list of five departments look like a top-level product area. The
+ * modules belong in the footer's Modules column, grouped by the department a
+ * visitor is trying to reach.
+ *
+ * "Products" replaced the bare "EMR" entry that pointed at /demo in a new tab.
+ * A single product name in the header was really a category label for two
+ * products, and the other one had no page of its own to point at.
+ *
+ * "Contact" is in the data rather than hard-coded into the header, which used
+ * to append a second, mobile-only link to the same route — the mobile menu and
+ * the desktop nav disagreed about whether /contact was a nav item at all.
+ */
+export const navItems: NavItem[] = [
+  { label: 'Products', products: navProducts },
+  { label: 'Why us', href: '/why-codebyte' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/contact' },
+]
+
+/**
+ * Who the trusted-by marquee names, in order.
+ *
+ * This band replaced the compliance strip: the four registration and standards
+ * badges it used to carry were repeated eight times across the belt and read as
+ * badge spam rather than proof. The compliance language itself lives in the
+ * prose that has room to carry it — /security, the blog, the page metadata —
+ * not in a ticker.
+ *
+ * Marks are optional because a logo wall is naturally uneven: some brands are
+ * a glyph plus a name, others are a wordmark on their own.
+ */
+export const trustedBy: TrustedClient[] = [
+  { name: 'Dace Academy', mark: 'cap' },
+  { name: 'Airbnb', mark: 'airbnb' },
+  { name: 'Databricks', mark: 'databricks' },
+  { name: 'Cloudflare', mark: 'cloudflare' },
+  { name: 'Scale AI' },
+  { name: 'Microsoft', mark: 'microsoft' },
+  { name: 'Grammarly', mark: 'grammarly' },
+  { name: 'BambooHR' },
+  { name: 'Shutterstock' },
 ]
 
 export const heroTasks = [
@@ -76,229 +152,117 @@ export const heroTasks = [
 ]
 
 export const heroOwners = [
-  'bg-accent/70',
-  'bg-accent-2/60',
-  'bg-accent-3/70',
-  'bg-accent/40',
+  'bg-life/80',
+  'bg-life',
+  'bg-life/50',
+  'bg-life/65',
 ]
 
 export const heroProgress = [
-  'w-[75%] bg-accent/60',
-  'w-[52%] bg-accent-2/50',
-  'w-[84%] bg-accent/45',
-  'w-[40%] bg-accent-3/60',
+  'w-[75%] bg-life/70',
+  'w-[52%] bg-life',
+  'w-[84%] bg-life/50',
+  'w-[40%] bg-life/80',
 ]
 
+export const featureIntro = {
+  title: 'Lab, pharmacy, radiology. One record.',
+  body: 'And the claim that pays for it.',
+}
+
+/**
+ * Four, not five. The NDPA security card used to sit here as a fifth tile, but
+ * it restated the trust section's own copy almost word for word ("least-privilege
+ * access", "tamper-evident audit", "every read and write of a patient record"),
+ * so one of the two was always going to read as filler. Security is now owned
+ * by the trust section, which proves it with specifics instead of a tile.
+ */
+/**
+ * Three, not four. "Encounter-centric EMR" was card 01 and it said the same
+ * thing as the section directly above it — the encounter holds the notes,
+ * orders and results — one screen apart. A card that repeats the headline you
+ * just read is a card that makes the reader doubt they read it right.
+ *
+ * The departmental coverage it took with it (laboratory, pharmacy, radiology,
+ * telemedicine, optometry) moved into the standfirst, which is where a buyer
+ * actually looks for it. Those pages still live under /solutions.
+ *
+ * One line each. The link is the argument.
+ */
 export const featureCards: FeatureCard[] = [
   {
-    title: 'Encounter-centric EMR',
-    body: 'A clinical workspace organised around the encounter, so charting follows care instead of interrupting it.',
-    link: 'Explore the EMR',
-    href: '#emr',
-    image:
-      'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80',
-    wide: true,
-  },
-  {
-    title: 'Claims middleware',
-    body: 'Validate, route, and reconcile claims across payer and provider systems through an auditable pipeline.',
+    title: 'HMO & NHIA claims',
+    body: 'Eligibility checked before treatment, then tracked to approval.',
     link: 'See the claims engine',
-    href: '#claims',
-    image:
-      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80',
-    wide: true,
+    href: '/demo',
   },
   {
-    title: 'Interoperability',
-    body: 'HL7 FHIR R4 APIs and event streams that connect the systems you already run.',
-    link: 'Read the API docs',
-    href: '#fhir',
-    image:
-      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    title: 'Analytics & reporting',
-    body: 'Turn clinical and operational data into decisions your teams can act on.',
-    link: 'Explore analytics',
-    href: '#analytics',
-    image:
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    title: 'Security by design',
-    body: 'HIPAA-aligned architecture, least-privilege access, and audit trails on by default.',
-    link: 'Security overview',
-    href: '#security',
-    image:
-      'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=800&q=80',
+    title: 'HL7 FHIR R4 interoperability',
+    body: 'Your lab, imaging and payer systems connect as they are.',
+    link: 'Read the API guide',
+    href: '/blog/hl7-fhir-interoperability-explained',
   },
 ]
 
-export const ganttRows = [
-  'Discovery & architecture',
-  'Platform build',
-  'Integration & QA',
-  'Launch & support',
-]
+export const trustIntro =
+  'Not a line in a brochure. A property of how the record is built, and something you can test before you sign.'
 
-export const ganttBars = [
-  'w-[80%] bg-accent/55',
-  'w-[58%] bg-accent-2/45',
-  'w-[70%] bg-accent/40',
-  'w-[40%] bg-accent-3/50',
-]
-
-export const teamCards: TeamCard[] = [
-  {
-    title: 'Health systems',
-    body: 'Unify encounters, orders, and billing across every site.',
-    image:
-      'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    title: 'Clinics & practices',
-    body: 'Cut admin load and keep clinicians in the room.',
-    image:
-      'https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    title: 'Payers & plans',
-    body: 'Adjudicate faster with fewer manual touchpoints.',
-    image:
-      'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    title: 'Education',
-    body: 'Student records and learning platforms built to last.',
-    image:
-      'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    title: 'Product teams',
-    body: 'Embed clinical capability into your own product.',
-    image:
-      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80',
-  },
-]
-
-export const integrationNames = [
-  'Epic',
-  'Cerner',
-  'HL7 FHIR',
-  'Microsoft',
-  'Amazon Web Services',
-  'Salesforce',
-  'Okta',
-  'Slack',
-  'Twilio',
-  'Stripe',
-  'PostgreSQL',
-  'Redis',
-  'Docker',
-  'Kubernetes',
-  'Jira',
-  'Zoom',
-]
-
-export const trustCards: TrustCard[] = [
-  {
-    title: 'Audit-ready by default',
-    body: 'Least-privilege access, immutable audit logs, and controls that hold up in review.',
-    link: 'Security overview',
-    href: '#security',
-    image:
-      'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80',
-  },
-  {
-    title: 'Implementation that ships',
-    body: 'Senior engineers embedded with your team, from architecture through handover.',
-    link: 'How we work',
-    href: '#delivery',
-    image:
-      'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
-  },
-]
-
-export const stories: Story[] = [
-  { photo: 'photo-1500648767791-00dcc994a43e', quote: 'Adjudication fell from 8 hours to 12 minutes.' },
-  { photo: 'photo-1494790108377-be9c29b29330', quote: 'Charting time down 41% across 60 clinics.' },
-  { photo: 'photo-1506794778202-cad84cf45f1d', quote: '99.98% uptime through a multi-region rollout.' },
-  { photo: 'photo-1507003211169-0a1dd7228f2d', quote: '4,000 clinicians onboarded in one quarter.' },
-  { photo: 'photo-1534528741775-53994a69daeb', quote: 'Claim denials down 27% in six months.' },
-]
-
+/**
+ * Four columns, one job each, ordered by how a buyer actually evaluates:
+ * what the product is, what it does, what to learn, who they are talking to.
+ * Every entry is a distinct destination — no repeated hrefs in one column,
+ * and no group whose links all land on the same anchor.
+ *
+ * The Company column owns /security outright, so the legal row below it does
+ * not link there as well. It used to, which put "Security & NDPA" in the
+ * column and "Security" in the legal row on the same screen, thirty pixels
+ * apart, for the same page.
+ */
 export const footerColumns: FooterColumn[] = [
   [
     {
-      heading: 'Products',
-      links: [
-        { label: 'Encounter-centric EMR', href: '#emr' },
-        { label: 'Claims middleware', href: '#claims' },
-        { label: 'Interoperability', href: '#fhir' },
-        { label: 'Analytics & reporting', href: '#analytics' },
-      ],
-    },
-    {
       heading: 'Platform',
       links: [
-        { label: 'Architecture', href: '#architecture' },
-        { label: 'Security', href: '#security' },
-        { label: 'Integrations', href: '#integrations' },
-        { label: 'API reference', href: '#api' },
+        { label: 'CodeByte EMR', href: 'https://codebyte.ng/' },
+        { label: 'ClaimsByte', comingSoon: true },
+        { label: 'Watch the walkthrough', href: '/watch' },
+        { label: 'Pricing', href: '/pricing' },
+        { label: 'Contact', href: '/contact' },
       ],
     },
   ],
   [
     {
-      heading: 'Solutions',
+      heading: 'Learn',
       links: [
-        { label: 'Health systems', href: '#health-systems' },
-        { label: 'Clinics & practices', href: '#clinics' },
-        { label: 'Payers & plans', href: '#payers' },
-        { label: 'Education', href: '#education' },
+        { label: 'All articles', href: '/blog' },
+        { label: 'EMR vs EHR vs HMS', href: '/blog/emr-ehr-or-hms-nigeria' },
+        { label: 'HMO claim rejections', href: '/blog/hmo-claims-rejected-nigeria' },
+        { label: 'Offline-first software', href: '/blog/offline-first-hospital-software-nigeria' },
       ],
     },
+  ],
+  [
     {
       heading: 'Company',
       links: [
-        { label: 'About', href: '#about' },
-        { label: 'Careers', href: '#careers' },
-        { label: 'Blog', href: '#blog' },
-        { label: 'Contact', href: '#contact' },
-      ],
-    },
-  ],
-  [
-    {
-      heading: 'Resources',
-      links: [
-        { label: 'Documentation', href: '#docs' },
-        { label: 'Changelog', href: '#changelog' },
-        { label: 'System status', href: '#status' },
-        { label: 'Support', href: '#support' },
-      ],
-    },
-    {
-      heading: 'Legal',
-      links: [
-        { label: 'Privacy', href: '#privacy' },
-        { label: 'Terms', href: '#terms' },
-        { label: 'Data processing', href: '#dpa' },
-        { label: 'Accessibility', href: '#accessibility' },
+        { label: 'About us', href: '/about' },
+        { label: 'Security & NDPA', href: '/security' },
       ],
     },
   ],
 ]
 
-export const footerLegal: FooterLink[] = [
-  { label: 'Privacy policy', href: '#privacy' },
-  { label: 'Terms of service', href: '#terms' },
-  { label: 'Accessibility', href: '#accessibility' },
-  { label: 'Security', href: '#security' },
-]
-
-export const footerSocials: FooterLink[] = [
-  { label: 'LinkedIn', href: '#linkedin' },
-  { label: 'GitHub', href: '#github' },
-  { label: 'X', href: '#x' },
+/**
+ * Deliberately not a terms link, and deliberately not a second link to
+ * /security. There is no terms page, and pointing "Terms" at /contact meant the
+ * footer offered the same destination twice under two different labels — a
+ * visitor looking for terms got a contact form, which is not what they asked
+ * for. "Security" was the same mistake in the legal row: the Company column
+ * already owns that page. What is left is the one link that has no column,
+ * because it is a section of /security rather than the page itself. Publish a
+ * real terms page, then link it here.
+ */
+export const footerLegal: (FooterLink & { href: string })[] = [
+  { label: 'Privacy', href: '/security#processor' },
 ]

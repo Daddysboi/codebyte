@@ -1,253 +1,112 @@
-import { Arrow } from '@/components/ui/arrow'
+'use client'
+
+import { type ReactNode } from 'react'
 import { ButtonLink } from '@/components/ui/button-link'
-import { heroOwners, heroProgress, heroTasks } from '@/lib/data/content'
-import { type Direction, directionMeta } from '@/lib/design/directions'
+import {
+  EncounterFrame,
+  EncounterFrameMobile,
+} from '@/components/encounter-frame'
 import { cn } from '@/lib/utils'
 
-function Pipeline({ tone = 'surface' }: { tone?: 'surface' | 'glass' }) {
+function DeviceFrame({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-card border',
-        tone === 'glass'
-          ? 'border-white/12 bg-white/[0.06] backdrop-blur-xl'
-          : 'border-line bg-surface',
+        'relative flex h-full flex-col overflow-hidden rounded-2xl border border-line-strong/50 bg-white/95 shadow-lift backdrop-blur-xl',
+        className,
       )}
     >
-      <div className="flex items-center justify-between border-b border-line/15 px-5 py-3.5">
-        <span className="text-[13px] font-semibold tracking-[-0.01em] text-ink">
-          Claims pipeline
-        </span>
-        <span className="font-mono text-[11px] text-muted">live</span>
-      </div>
-      <div className="grid grid-cols-[1.5fr_0.6fr_1fr] gap-2 border-b border-line/15 px-5 py-2.5 font-mono text-[10.5px] tracking-[0.12em] text-faint uppercase">
-        <span>Stage</span>
-        <span>Owner</span>
-        <span>Progress</span>
-      </div>
-      {heroTasks.map((task, index) => {
-        const done = index === 1 || index === 3
-        return (
-          <div
-            key={task}
-            className="grid h-[44px] grid-cols-[1.5fr_0.6fr_1fr] items-center gap-2 border-b border-line/10 px-5 text-[13px] text-ink last:border-b-0"
-          >
-            <span className="flex items-center gap-2.5 truncate">
-              <span
-                className={cn(
-                  'grid h-[14px] w-[14px] shrink-0 place-items-center rounded-[4px] border text-[9px] leading-none',
-                  done
-                    ? 'border-accent bg-accent text-accent-ink'
-                    : 'border-line-strong',
-                )}
-              >
-                {done ? '✓' : ''}
-              </span>
-              <span className="truncate">{task}</span>
-            </span>
-            <span
-              className={cn('h-[18px] w-[18px] rounded-full', heroOwners[index])}
-            />
-            <span>
-              <b className={cn('block h-1.5 rounded-full', heroProgress[index])} />
-            </span>
-          </div>
-        )
-      })}
+      {/* Specular hairline highlight along top rim, emulating polished glass hardware */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent"
+      />
+      <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
     </div>
   )
 }
 
-function SignalHero() {
+function EncounterProduct() {
+  return (
+    <>
+      <div className="hidden h-full md:block">
+        <DeviceFrame>
+          <EncounterFrame />
+        </DeviceFrame>
+      </div>
+      <div className="h-full md:hidden">
+        <EncounterFrameMobile />
+      </div>
+    </>
+  )
+}
+
+export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-line"
+      data-chapter="light"
+      className="relative isolate overflow-hidden bg-white pt-20 pb-16 max-[650px]:pt-16"
     >
+      {/* Background image */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:linear-gradient(var(--c-line)_1px,transparent_1px),linear-gradient(90deg,var(--c-line)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(90%_70%_at_60%_0%,#000_0%,transparent_75%)]"
-      />
-      <div className="relative grid grid-cols-2 items-center gap-16 pt-24 pb-28 max-[900px]:grid-cols-1 max-[900px]:gap-10 max-[650px]:pt-16 max-[650px]:pb-20">
-        <div className="mx-auto w-full max-w-[1260px] px-5 max-[900px]:max-w-none">
-          <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-faint uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Healthcare · Education
-          </div>
-          <h1 className="mt-6 text-[clamp(40px,4.6vw,62px)] leading-[1.04] font-semibold tracking-[-0.035em] text-ink">
-            Software that
-            <br />
-            carries the work.
-          </h1>
-          <p className="mt-6 max-w-[440px] text-[17px] leading-[1.55] text-muted">
-            CodeByte designs and builds clinical and education platforms —
-            encounter-centric EMRs, claims middleware, and the systems that
-            connect them.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <ButtonLink href="#contact">Start a project</ButtonLink>
-            <ButtonLink href="#work" variant="secondary">
-              See our work
-            </ButtonLink>
-          </div>
-          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[11px] tracking-[0.1em] text-faint uppercase">
-            <span>HIPAA-aligned</span>
-            <span>HL7 FHIR R4</span>
-            <span>Audit-ready</span>
-          </div>
-        </div>
-        <div className="w-full max-w-[1260px] px-5 max-[900px]:mx-auto max-[900px]:max-w-[620px]">
-          <Pipeline />
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function EditorialHero() {
-  return (
-    <section id="top" className="border-b border-line">
-      <div className="mx-auto max-w-[1040px] px-5 pt-32 pb-24 text-center max-[650px]:pt-20 max-[650px]:pb-16">
-        <div className="mb-8 flex items-center justify-center gap-4">
-          <span className="h-px w-10 bg-line-strong" />
-          <span className="font-mono text-[11px] tracking-[0.24em] text-faint uppercase">
-            CodeByte — Est. for care & learning
-          </span>
-          <span className="h-px w-10 bg-line-strong" />
-        </div>
-        <h1 className="text-[clamp(44px,7.4vw,96px)] leading-[0.98] font-medium tracking-[-0.03em] text-ink">
-          Software that carries
-          <br />
-          the work.
-        </h1>
-        <p className="mx-auto mt-8 max-w-[620px] text-[19px] leading-[1.55] text-muted">
-          We design and build clinical and education platforms for teams that
-          can&apos;t afford to guess — from encounter-centric EMRs to claims
-          middleware.
-        </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <ButtonLink href="#contact">Start a project</ButtonLink>
-          <ButtonLink href="#work" variant="ghost" size="none" className="text-[15px]">
-            See our work →
-          </ButtonLink>
-        </div>
-        <div className="mt-20 grid grid-cols-3 gap-6 border-t border-line pt-8 text-left max-[650px]:grid-cols-1 max-[650px]:gap-8">
-          {[
-            ['12 min', 'Median claim adjudication'],
-            ['41%', 'Less clinician charting time'],
-            ['99.98%', 'Platform uptime'],
-          ].map(([value, label]) => (
-            <div key={label}>
-              <div className="text-[40px] leading-none font-medium tracking-[-0.03em] text-ink">
-                {value}
-              </div>
-              <div className="mt-3 text-[14px] text-muted">{label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function BentoHero() {
-  return (
-    <section id="top" className="pb-28 max-[650px]:pb-20">
-      <div className="mx-auto max-w-[1260px] px-5 pt-24 text-center max-[650px]:pt-16">
-        <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-          Clinical & education platforms
-        </span>
-        <h1 className="mx-auto mt-7 max-w-[900px] text-[clamp(40px,5.4vw,76px)] leading-[1.02] font-semibold tracking-[-0.04em] text-ink">
-          Software that carries the work.
-        </h1>
-        <p className="mx-auto mt-6 max-w-[600px] text-[18px] leading-[1.55] text-muted">
-          One team, end to end — architecture, build, integration, and the
-          support that keeps it running.
-        </p>
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <ButtonLink href="#contact">Start a project</ButtonLink>
-          <ButtonLink href="#platform" variant="secondary">
-            Explore the platform
-          </ButtonLink>
-        </div>
-      </div>
-
-      <div className="mx-auto mt-16 grid max-w-[1260px] grid-cols-6 gap-4 px-5 max-[900px]:grid-cols-2 max-[650px]:grid-cols-1">
-        <div className="col-span-4 max-[900px]:col-span-2">
-          <Pipeline />
-        </div>
-        <div className="col-span-2 flex flex-col gap-4 max-[900px]:col-span-2 max-[900px]:grid max-[900px]:grid-cols-2">
-          <div className="flex flex-1 flex-col justify-between rounded-card border border-line bg-surface p-5 shadow-card">
-            <span className="font-mono text-[11px] tracking-[0.12em] text-faint uppercase">
-              Uptime
-            </span>
-            <div className="mt-6">
-              <div className="text-[38px] leading-none font-semibold tracking-[-0.03em] text-ink">
-                99.98%
-              </div>
-              <div className="mt-2 text-[13px] text-muted">Multi-region</div>
-            </div>
-          </div>
-          <div className="flex flex-1 flex-col justify-between rounded-card border border-line bg-accent-soft p-5 shadow-card">
-            <span className="font-mono text-[11px] tracking-[0.12em] text-accent uppercase">
-              Adjudication
-            </span>
-            <div className="mt-6">
-              <div className="text-[38px] leading-none font-semibold tracking-[-0.03em] text-ink">
-                8h → 12m
-              </div>
-              <div className="mt-2 text-[13px] text-muted">After rollout</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function KineticHero() {
-  return (
-    <section id="top" className="relative overflow-hidden bg-deep text-on-deep">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 animate-pan opacity-[0.55] [background-size:180%_180%]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center"
         style={{
-          backgroundImage:
-            'radial-gradient(120% 120% at 8% 0%, var(--c-accent) 0%, transparent 42%), radial-gradient(110% 110% at 92% 8%, var(--c-accent-2) 0%, transparent 40%), radial-gradient(90% 90% at 60% 100%, var(--c-accent-3) 0%, transparent 45%)',
+          backgroundImage: 'url(/alexandra_koch-wave-7143639_1920.jpg)',
         }}
       />
-      <div className="relative mx-auto max-w-[1260px] px-5 pt-28 pb-24 max-[650px]:pt-20 max-[650px]:pb-16">
-        <div className="grid grid-cols-[1.1fr_0.9fr] items-center gap-14 max-[900px]:grid-cols-1 max-[900px]:gap-12">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 font-mono text-[11px] tracking-[0.16em] text-on-deep uppercase backdrop-blur">
-              <span className="h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
-              Now booking 2026
-            </span>
-            <h1 className="mt-7 text-[clamp(44px,7vw,104px)] leading-[0.94] font-bold tracking-[-0.05em]">
-              Software with
-              <br />
-              <span className="bg-[linear-gradient(100deg,var(--c-accent),var(--c-accent-2),var(--c-accent-3))] bg-clip-text text-transparent">
-                momentum.
+
+      <div className="container-page">
+        {/* Editorial & Technical Header */}
+        <div className="relative mx-auto flex max-w-[1040px] flex-col items-center text-center">
+          {/* Eyebrow Label */}
+          <p className="font-mono text-tag font-medium uppercase tracking-[0.2em] text-faint">
+            Built for Nigerian Hospitals
+          </p>
+
+          {/* Statement Headline */}
+          <div className="relative mt-7 inline-block max-w-[960px]">
+            <h1 className="text-[clamp(2.35rem,5.2vw,4.5rem)] font-extrabold tracking-tight text-ink leading-[1.02] text-balance">
+              <span className="block">One system to run your hospital</span>
+              <span className="block mt-2">
+                and track every{' '}
+                <span className="bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(to right, #f59e0b, #fbbf24, #d97706)' }}>
+                  naira
+                </span>
+                .
               </span>
             </h1>
-            <p className="mt-7 max-w-[480px] text-[18px] leading-[1.55] text-on-deep-muted">
-              Clinical and education platforms built by senior engineers — from
-              first architecture decision to production support.
+            <p className="mt-6 mx-auto max-w-[720px] text-lead text-muted">
+              Register patients, bill them correctly, manage your pharmacy and keep your stock in order, all in one place.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <ButtonLink href="#contact">Start a project</ButtonLink>
-              <ButtonLink
-                href="#work"
-                variant="secondary"
-                className="border-white/20 text-on-deep hover:border-white hover:bg-white/10"
-              >
-                See our work
-              </ButtonLink>
-            </div>
           </div>
-          <div className="max-[900px]:mx-auto max-[900px]:w-full max-[900px]:max-w-[520px]">
-            <Pipeline tone="glass" />
+
+          {/* CTAs */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 max-[520px]:flex-col max-[520px]:items-stretch">
+            <ButtonLink href="/contact" size="lg">
+              Book a Free Demo
+            </ButtonLink>
+            <ButtonLink href="/demo" variant="secondary" size="lg">
+              See how it works
+            </ButtonLink>
+          </div>
+        </div>
+
+        {/* Product Window */}
+        <div className="relative mx-auto mt-16 h-[720px] max-w-[1180px] max-md:mt-10 max-md:h-[420px] max-md:max-w-[320px]">
+          {/* Ambient Lighting Pool under the device */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-[8%] top-[10%] bottom-[-10%] -z-10 rounded-[48px] opacity-70 blur-3xl"
+            style={{
+              background:
+                'radial-gradient(60% 60% at 50% 30%, color-mix(in srgb, var(--c-accent-3) 10%, transparent), transparent 70%)',
+            }}
+          />
+
+          <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,#000_62%,rgba(0,0,0,0.85)_80%,transparent_100%)] max-md:rounded-[26px]">
+            <EncounterProduct />
           </div>
         </div>
       </div>
@@ -255,12 +114,3 @@ function KineticHero() {
   )
 }
 
-export function Hero({ direction }: { direction: Direction }) {
-  const meta = directionMeta(direction)
-  if (meta.hero === 'typographic') return <EditorialHero />
-  if (meta.hero === 'bento') return <BentoHero />
-  if (meta.hero === 'kinetic') return <KineticHero />
-  return <SignalHero />
-}
-
-export { Pipeline }
