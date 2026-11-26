@@ -60,12 +60,17 @@ import { RecruitmentScreen } from '@/components/demo/screens/recruitment'
 import { BillingScreen } from '@/components/demo/screens/billing'
 import { BillDetailScreen } from '@/components/demo/screens/bill-detail'
 import { AccountingScreen } from '@/components/demo/screens/accounting'
+import { ServiceFeesScreen } from '@/components/demo/screens/service-fees'
+import { HmoManagementScreen } from '@/components/demo/screens/hmo-management'
+import { CarePlansScreen } from '@/components/demo/screens/care-plans'
+import { SettingsScreen } from '@/components/demo/screens/settings'
+import { ApprovalsScreen } from '@/components/demo/screens/approvals'
+import { AuditTrailScreen } from '@/components/demo/screens/audit-trail'
 import { payrollRuns } from '@/lib/data/demo-payroll'
 import { storeItems } from '@/lib/data/demo-store'
 import { LaboratoryScreen, RadiologyScreen } from '@/components/demo/screens/orders'
 import { LabResultScreen } from '@/components/demo/screens/lab-result'
 import {
-  AuditScreen,
   OutsidePreviewScreen,
   RegistrationScreen,
 } from '@/components/demo/screens/modules'
@@ -103,8 +108,13 @@ const TITLES: Record<ScreenId, string> = {
   payroll: 'Payroll Management',
   'payroll-run': 'Payroll Run Details',
   recruitment: 'Job Listing Management',
-  audit: 'Audit trail',
+  audit: 'Audit Trail',
   'lab-result': 'Laboratory Report',
+  'service-fees': 'Service Fee Management',
+  'hmo-management': 'Claims & Revenue Hub',
+  'care-plans': 'Payer & Insurance Setup',
+  settings: 'Hospital Settings',
+  approvals: 'Approval Workflow',
   'outside-preview': 'Module',
 }
 
@@ -136,6 +146,14 @@ const SUBTITLES: Partial<Record<ScreenId, string>> = {
   billing: 'View and manage all patient bills.',
   accounting: 'Financial overview and controls',
   'bill-detail': 'Manage payments for this bill.',
+  'service-fees': 'Manage pricing and payer rules for all services.',
+  'hmo-management':
+    'Process insurance claims, track outstanding debt, and reconcile payments.',
+  'care-plans':
+    'Configure payer pricing rules, HMO providers, NHIS, and hospital discount policies.',
+  settings: 'Manage hospital-wide configurations and executive operations.',
+  approvals: 'Manage system-wide approval requests and audit trails.',
+  audit: 'Monitor and review system activity across all modules.',
 }
 
 /* The shipped EMR's mobile dock, reduced to the screens /demo can actually show.
@@ -295,6 +313,16 @@ export default function DemoApp() {
         return <BillDetailScreen id={route.id} nav={nav} />
       case 'accounting':
         return <AccountingScreen />
+      case 'service-fees':
+        return <ServiceFeesScreen />
+      case 'hmo-management':
+        return <HmoManagementScreen nav={nav} />
+      case 'care-plans':
+        return <CarePlansScreen nav={nav} />
+      case 'settings':
+        return <SettingsScreen />
+      case 'approvals':
+        return <ApprovalsScreen />
       case 'registration':
         return <RegistrationScreen />
       case 'employees':
@@ -312,7 +340,7 @@ export default function DemoApp() {
       case 'appointments':
         return <AppointmentsScreen />
       case 'audit':
-        return <AuditScreen />
+        return <AuditTrailScreen />
       default:
         return <OutsidePreviewScreen label={route.label ?? 'Module'} nav={nav} />
     }

@@ -21,7 +21,6 @@ import {
   type RegistrationRecord,
   type RegistrationStatus,
 } from '@/lib/data/demo-registration'
-import { auditTrail } from '@/lib/data/demo'
 import {
   DataTable,
   InitialsAvatar,
@@ -29,14 +28,7 @@ import {
   TablePagination,
   type DataTableColumn,
 } from '@/components/emr/data-table'
-import {
-  Card,
-  prod,
-  ScreenTitle,
-  TableWrap,
-  Td,
-  Th,
-} from '@/components/demo/ui'
+import { Card, prod, ScreenTitle } from '@/components/demo/ui'
 import type { DemoNav } from '@/components/demo/screens/clinical'
 
 /* The register desk. This page is the patient table and nothing else, so it is
@@ -409,47 +401,6 @@ export function RegistrationScreen() {
           ),
         }}
       />
-    </div>
-  )
-}
-
-export function AuditScreen() {
-  return (
-    <div className="space-y-5">
-      <ScreenTitle
-        title="Audit trail"
-        lede="Who touched which record, and from where. Append-only."
-      />
-      <Card>
-        <TableWrap>
-          <thead>
-            <tr>
-              <Th>When</Th>
-              <Th>User</Th>
-              <Th>Action</Th>
-              <Th>Record</Th>
-              <Th>Source</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {auditTrail.map((entry) => (
-              <tr key={`${entry.at}-${entry.action}-${entry.subject}`} className="border-b border-[#f1f5f9] last:border-b-0">
-                <Td className="whitespace-nowrap font-mono text-[11px]">{entry.at}</Td>
-                <Td>
-                  <span className={`block font-semibold ${prod.ink}`}>{entry.user}</span>
-                </Td>
-                <Td>
-                  <span className={`font-mono text-[11px] ${prod.navy}`}>{entry.action}</span>
-                </Td>
-                <Td>
-                  <span className={`font-mono text-[11px] ${prod.ink}`}>{entry.subject}</span>
-                </Td>
-                <Td className="whitespace-nowrap font-mono text-[11px]">{entry.ip}</Td>
-              </tr>
-            ))}
-          </tbody>
-        </TableWrap>
-      </Card>
     </div>
   )
 }

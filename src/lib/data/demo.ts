@@ -48,6 +48,11 @@ export type ScreenId =
   | 'payroll-run'
   | 'recruitment'
   | 'audit'
+  | 'service-fees'
+  | 'hmo-management'
+  | 'care-plans'
+  | 'settings'
+  | 'approvals'
   | 'outside-preview'
 
 export type Vital = {
@@ -238,16 +243,17 @@ export const navGroups: NavGroup[] = [
     children: [
       { label: 'Billing', screen: 'billing' },
       { label: 'Accounting', screen: 'accounting' },
-      { label: 'HMO Management', screen: 'outside-preview' },
-      { label: 'Care Plans', screen: 'outside-preview' },
+      { label: 'Service Fees', screen: 'service-fees' },
+      { label: 'HMO Management', screen: 'hmo-management' },
+      { label: 'Care Plans', screen: 'care-plans' },
     ],
   },
   {
     label: 'Administration',
     icon: 'shield',
     children: [
-      { label: 'Settings', screen: 'outside-preview' },
-      { label: 'Approvals', screen: 'outside-preview' },
+      { label: 'Settings', screen: 'settings' },
+      { label: 'Approvals', screen: 'approvals' },
       { label: 'Audit Trail', screen: 'audit' },
     ],
   },
