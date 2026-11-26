@@ -33,6 +33,7 @@ import {
   LogOut,
   Package,
   Pill,
+  PlusCircle,
   Shield,
   Sparkles,
   TestTube,
@@ -84,6 +85,7 @@ const icons: Record<string, NavIcon> = {
   LayoutDashboard,
   Package,
   Pill,
+  PlusCircle,
   Shield,
   Sparkles,
   TestTube,
@@ -156,7 +158,7 @@ export function AppSidebar({
 
   const renderChild = (child: PreviewNavChild) => {
     const active = interactive
-      ? activeScreen === child.screen
+      ? activeScreen === child.screen || (child.screen === 'billing' && activeScreen === 'bill-detail')
       : Boolean(child.active)
     const Icon = icons[child.icon] ?? Circle
 

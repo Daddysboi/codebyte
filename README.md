@@ -3,7 +3,7 @@
 The marketing website for **CodeByte Technologies** — the company behind
 **ClaimsByte** (healthcare claims middleware) and **CareByte** (an
 encounter-centric mobile EMR), and the team that delivers client software
-projects such as Southward Hospital and D-Ace Academy.
+projects such as Southward Hospital and D-Ace Medical Academy.
 
 The home page is built from a landing-page design and implemented entirely with
 Tailwind CSS utilities. Built with Next.js 16 (App Router), React 19, Tailwind

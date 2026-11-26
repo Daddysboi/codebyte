@@ -7,6 +7,7 @@ import {
   Calendar,
   ChevronDown,
   CreditCard,
+  DollarSign,
   Eye,
   FileText,
   LayoutDashboard,
@@ -39,11 +40,32 @@ import {
 import { PatientsScreen } from '@/components/demo/screens/patients'
 import { AppointmentsScreen } from '@/components/demo/screens/appointments'
 import { PharmacyScreen } from '@/components/demo/screens/pharmacy'
+import { InventoryScreen } from '@/components/demo/screens/inventory'
+import { StoreScreen } from '@/components/demo/screens/store'
+import { StoreDetailScreen } from '@/components/demo/screens/store-detail'
+import { RequisitionsScreen } from '@/components/demo/screens/requisitions'
+import { RequisitionCreateScreen } from '@/components/demo/screens/requisition-create'
+import { ProcurementsScreen } from '@/components/demo/screens/procurements'
+import { ProcurementDetailScreen } from '@/components/demo/screens/procurement-detail'
+import { ProcurementCreateScreen } from '@/components/demo/screens/procurement-create'
+import { SuppliersScreen } from '@/components/demo/screens/suppliers'
+import { WardsScreen } from '@/components/demo/screens/wards'
+import { BedsScreen } from '@/components/demo/screens/beds'
+import { EmployeesScreen } from '@/components/demo/screens/employees'
+import { EmployeeDetailScreen } from '@/components/demo/screens/employee-detail'
+import { LeaveTypesScreen } from '@/components/demo/screens/leave-types'
+import { PayrollScreen } from '@/components/demo/screens/payroll'
+import { PayrollRunScreen } from '@/components/demo/screens/payroll-run'
+import { RecruitmentScreen } from '@/components/demo/screens/recruitment'
+import { BillingScreen } from '@/components/demo/screens/billing'
+import { BillDetailScreen } from '@/components/demo/screens/bill-detail'
+import { AccountingScreen } from '@/components/demo/screens/accounting'
+import { payrollRuns } from '@/lib/data/demo-payroll'
+import { storeItems } from '@/lib/data/demo-store'
 import { LaboratoryScreen, RadiologyScreen } from '@/components/demo/screens/orders'
 import { LabResultScreen } from '@/components/demo/screens/lab-result'
 import {
   AuditScreen,
-  BillingScreen,
   OutsidePreviewScreen,
   RegistrationScreen,
 } from '@/components/demo/screens/modules'
@@ -59,9 +81,28 @@ const TITLES: Record<ScreenId, string> = {
   appointments: 'Appointments',
   laboratory: 'Laboratory Management',
   pharmacy: 'Pharmacy Management',
+  inventory: 'Inventory Management',
+  store: 'Store/Inventory Management',
+  'store-detail': 'Store Item Details',
+  requisitions: 'Requisitions',
+  'requisition-create': 'Create Requisition',
+  procurements: 'Procurement Management',
+  'procurement-detail': 'Procurement Details',
+  'procurement-create': 'Create New Procurement',
+  suppliers: 'Supplier & Supply Management',
+  wards: 'Ward Management',
+  beds: 'Bed Management',
   radiology: 'Radiology Management',
-  billing: 'Billing',
+  billing: 'Billing Management',
+  accounting: 'Accounting Dashboard',
+  'bill-detail': 'Bill Details',
   registration: 'Patient Management',
+  employees: 'Employee Management',
+  employee: 'Employee Details',
+  'leave-types': 'Leave Type Management',
+  payroll: 'Payroll Management',
+  'payroll-run': 'Payroll Run Details',
+  recruitment: 'Job Listing Management',
   audit: 'Audit trail',
   'lab-result': 'Laboratory Report',
   'outside-preview': 'Module',
@@ -77,6 +118,24 @@ const SUBTITLES: Partial<Record<ScreenId, string>> = {
   radiology: 'Track radiology orders, perform scans, and write clinical reports.',
   pharmacy:
     'Manage dispensing queue for prescriptions and hospital procedure materials.',
+  inventory: 'Track central stock by batch and move it to the pharmacy.',
+  store: 'Manage store items and track stock levels',
+  'store-detail': 'Item record and transaction history',
+  requisitions: 'Manage internal requests for hospital supplies.',
+  'requisition-create': 'Initiate a new request for hospital supplies.',
+  procurements: 'Manage the procurement process for drugs and supplies.',
+  'procurement-detail': 'View procurement details and manage fulfillment status.',
+  'procurement-create': 'Initiate a new procurement request for hospital supplies.',
+  suppliers: 'Manage suppliers and supply records',
+  wards: 'Manage hospital wards and bed assignments.',
+  beds: 'Manage hospital beds and their assignments.',
+  employees: 'Manage employee details, statuses, and actions.',
+  employee: 'View employee profile and leave history',
+  payroll: 'Process monthly staff salaries and benefits.',
+  recruitment: 'Manage job openings, deadlines, and applications.',
+  billing: 'View and manage all patient bills.',
+  accounting: 'Financial overview and controls',
+  'bill-detail': 'Manage payments for this bill.',
 }
 
 /* The shipped EMR's mobile dock, reduced to the screens /demo can actually show.
@@ -112,12 +171,26 @@ const DOCK: {
 
 export default function DemoApp() {
   const [route, setRoute] = useState<Route>({ screen: 'dashboard' })
+  const selectedPayrollRun = payrollRuns.find((entry) => entry.id === route.id) ?? payrollRuns[0]
+  const screenTitle =
+    route.screen === 'requisition-create' && route.id
+      ? 'Clone Requisition'
+      : route.screen === 'payroll-run'
+        ? selectedPayrollRun.runTitle
+        : TITLES[route.screen]
+  const screenSubtitle =
+    route.screen === 'requisition-create' && route.id
+      ? 'Create a new requisition based on an existing one.'
+      : route.screen === 'payroll-run'
+        ? `Run status: ${selectedPayrollRun.status} · ${selectedPayrollRun.items.length} staff`
+        : SUBTITLES[route.screen]
   const [readIds, setReadIds] = useState<string[]>(
     notifications.filter((item) => !item.unread).map((item) => item.id),
   )
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [navOpen, setNavOpen] = useState<string[]>([])
   const [bellOpen, setBellOpen] = useState(false)
+  const [billingReconciliationOpen, setBillingReconciliationOpen] = useState(false)
   const bellRef = useRef<HTMLDivElement>(null)
 
   const unread = notifications.filter((item) => !readIds.includes(item.id))
@@ -147,6 +220,7 @@ export default function DemoApp() {
     setRoute({ screen: target, id, label })
     setSidebarOpen(false)
     setBellOpen(false)
+    setBillingReconciliationOpen(false)
   }
 
   const screen = () => {
@@ -179,12 +253,62 @@ export default function DemoApp() {
         return <LabResultScreen orderId={route.id} nav={nav} />
       case 'pharmacy':
         return <PharmacyScreen />
+      case 'inventory':
+        return <InventoryScreen />
+      case 'store':
+        return <StoreScreen nav={nav} />
+      case 'store-detail': {
+        const item = storeItems.find((entry) => entry.id === route.id)
+        return item ? (
+          <StoreDetailScreen item={item} nav={nav} />
+        ) : (
+          <StoreScreen nav={nav} />
+        )
+      }
+      case 'requisitions':
+        return <RequisitionsScreen nav={nav} />
+      case 'requisition-create':
+        return <RequisitionCreateScreen cloneId={route.id} nav={nav} />
+      case 'procurements':
+        return <ProcurementsScreen nav={nav} />
+      case 'procurement-detail':
+        return <ProcurementDetailScreen id={route.id} nav={nav} />
+      case 'procurement-create':
+        return <ProcurementCreateScreen nav={nav} />
+      case 'suppliers':
+        return <SuppliersScreen />
+      case 'wards':
+        return <WardsScreen />
+      case 'beds':
+        return <BedsScreen />
       case 'radiology':
         return <RadiologyScreen nav={nav} />
       case 'billing':
-        return <BillingScreen nav={nav} />
+        return (
+          <BillingScreen
+            nav={nav}
+            reconciliationOpen={billingReconciliationOpen}
+            onReconciliationClose={() => setBillingReconciliationOpen(false)}
+          />
+        )
+      case 'bill-detail':
+        return <BillDetailScreen id={route.id} nav={nav} />
+      case 'accounting':
+        return <AccountingScreen />
       case 'registration':
         return <RegistrationScreen />
+      case 'employees':
+        return <EmployeesScreen nav={nav} />
+      case 'employee':
+        return <EmployeeDetailScreen id={route.id} nav={nav} />
+      case 'leave-types':
+        return <LeaveTypesScreen />
+      case 'payroll':
+        return <PayrollScreen nav={nav} />
+      case 'payroll-run':
+        return <PayrollRunScreen id={route.id} nav={nav} />
+      case 'recruitment':
+        return <RecruitmentScreen />
       case 'appointments':
         return <AppointmentsScreen />
       case 'audit':
@@ -253,19 +377,32 @@ export default function DemoApp() {
                 parked underneath it. */}
             <div className="flex min-w-0 flex-1 flex-col pb-16 md:pb-0">
               <p className="truncate text-[15px] font-bold text-slate-800 lg:text-base">
-                {TITLES[route.screen]}
+                {screenTitle}
                 {route.screen === 'outside-preview' && route.label
                   ? ` · ${route.label}`
                   : null}
               </p>
-              {SUBTITLES[route.screen] ? (
+              {screenSubtitle ? (
                 <p className="hidden truncate text-[11px] font-normal text-slate-500 sm:block">
-                  {SUBTITLES[route.screen]}
+                  {screenSubtitle}
                 </p>
               ) : null}
             </div>
 
             <div className="ml-auto flex items-center gap-2">
+              {route.screen === 'billing' ? (
+                <button
+                  type="button"
+                  onClick={() => setBillingReconciliationOpen(true)}
+                  aria-label="Bill Reconciliation"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-600 transition-all hover:bg-blue-100 sm:px-4"
+                >
+                  <DollarSign className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  <span className="hidden sm:inline">Bill Reconciliation</span>
+                  <span className="sm:hidden">Reconcile</span>
+                </button>
+              ) : null}
+
               <div className="hidden items-center gap-2 px-4 py-2 sm:flex">
                 <Calendar className="h-4 w-4 text-blue-600" strokeWidth={2} aria-hidden="true" />
                 <span className="text-sm font-medium text-slate-700">Wednesday 12 March 2026</span>

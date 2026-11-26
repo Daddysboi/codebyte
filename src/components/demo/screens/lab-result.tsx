@@ -61,9 +61,9 @@ export function LabResultScreen({
   const encounter = matchedEncounter ?? encounters[0]
   const patient: Patient = patientById[encounter.patientId] ?? {
     id: 'p-default',
-    name: 'Marvelous Onimisi',
-    mrn: 'MRN-2026-0402',
-    age: 23,
+    name: 'Miracle Oladipo',
+    mrn: 'MRN-447290',
+    age: 24,
     sex: 'F',
     bloodGroup: 'B+',
     genotype: 'AA',
@@ -202,7 +202,7 @@ export function LabResultScreen({
                 </div>
                 <div>
                   <h1 className="text-lg font-bold tracking-wide text-[#1F2E5F]">
-                    GENERAL HOSPITAL
+                    MERIDIAN GENERAL HOSPITAL
                   </h1>
                   <p className="text-[10px] font-medium tracking-wider text-slate-500 uppercase">
                     Diagnostic & Clinical Centre
@@ -227,7 +227,7 @@ export function LabResultScreen({
                       <circle cx="12" cy="10" r="3" />
                     </svg>
                     <span className="whitespace-normal sm:whitespace-nowrap">
-                      #19, General Avenue, Edumo, off Kabba-Olle Rd, Kogi State
+                      Plot 14, Commercial Avenue, Ikeja, Lagos State
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
@@ -243,7 +243,7 @@ export function LabResultScreen({
                       <circle cx="12" cy="12" r="10" />
                       <line x1="2" y1="12" x2="22" y2="12" />
                     </svg>
-                    <span>www.generalhospital.com</span>
+                    <span>www.meridiangeneral.ng</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <svg
@@ -258,7 +258,7 @@ export function LabResultScreen({
                       <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                       <polyline points="22,6 12,13 2,6" />
                     </svg>
-                    <span>generalhospital@gmail.com</span>
+                    <span>lab@meridiangeneral.ng</span>
                   </div>
                 </address>
               </div>
@@ -412,14 +412,14 @@ export function LabResultScreen({
                 {/* Signature representation */}
                 <div className="flex h-12 items-end justify-start pb-1">
                   <span className="font-serif text-xl italic text-blue-950/70 underline decoration-slate-300">
-                    {order.technician || 'Favour Egene'}
+                    {order.technician || 'K. Adeleke, MLS'}
                   </span>
                 </div>
                 <p className="text-[10px] font-bold text-slate-900 uppercase">
                   {order.technicianRole || 'LAB_TECH Signature'}
                 </p>
                 <p className="text-[9px] tracking-tight text-slate-600 uppercase">
-                  {order.technician || 'Favour Egene'}
+                  {order.technician || 'K. Adeleke, MLS'}
                 </p>
                 <p className="text-[9px] tracking-tight text-slate-400 uppercase">
                   Verified: {order.verifiedAt || currentDate}
@@ -448,7 +448,7 @@ export function LabResultScreen({
           {/* Document Meta Footer */}
           <div className="flex items-center justify-between border-t border-slate-100 px-8 py-3 text-[9px] text-slate-500 sm:px-10">
             <div>
-              <p className="font-bold text-slate-700">GENERAL HOSPITAL SYSTEM</p>
+              <p className="font-bold text-slate-700">MERIDIAN HEALTH SYSTEM</p>
               <p>Document Identifier {order.reportId}</p>
             </div>
             <div className="text-right">

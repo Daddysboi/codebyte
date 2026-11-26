@@ -4,8 +4,7 @@ import type { ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 
 /**
- * Panel chrome copied from the shipped EMR dashboard
- * (southward-hospital/frontend/src/app/dashboard/page.tsx). The marketing
+ * Panel chrome from the EMR dashboard. The marketing
  * preview has to wear the product's surfaces, otherwise the picture on the home
  * page and the thing a visitor clicks through to disagree.
  */

@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import {
   Bed,
   Plus,
@@ -12,14 +12,6 @@ import {
   Users,
   type LucideIcon,
 } from 'lucide-react'
-import {
-  encounters,
-  invoices,
-  naira,
-  patientById,
-  type ClaimStatus,
-  type InvoiceStatus,
-} from '@/lib/data/demo'
 import {
   PAGE_SIZE,
   REGISTRATION_TOTALS,
@@ -39,7 +31,6 @@ import {
 } from '@/components/emr/data-table'
 import {
   Card,
-  Pill,
   prod,
   ScreenTitle,
   TableWrap,
@@ -47,148 +38,6 @@ import {
   Th,
 } from '@/components/demo/ui'
 import type { DemoNav } from '@/components/demo/screens/clinical'
-
-const INVOICE_STATUS: Record<InvoiceStatus, { label: string; tone: 'green' | 'amber' | 'red' }> = {
-  PAID: { label: 'Paid', tone: 'green' },
-  PARTIAL: { label: 'Part paid', tone: 'amber' },
-  UNPAID: { label: 'Unpaid', tone: 'red' },
-}
-
-const CLAIM_STATUS: Record<ClaimStatus, { label: string; tone: 'slate' | 'green' | 'blue' | 'red' }> = {
-  NONE: { label: 'No claim', tone: 'slate' },
-  SUBMITTED: { label: 'Submitted', tone: 'slate' },
-  APPROVED: { label: 'Approved', tone: 'green' },
-  QUERY: { label: 'Query', tone: 'blue' },
-  REJECTED: { label: 'Rejected', tone: 'red' },
-}
-
-export function BillingScreen({ nav }: { nav: DemoNav }) {
-  const [openId, setOpenId] = useState<string | null>('INV-2026-3390')
-  const billed = invoices.reduce(
-    (sum, invoice) => sum + invoice.items.reduce((s, item) => s + item.amount, 0),
-    0,
-  )
-  const collected = invoices
-    .filter((invoice) => invoice.status === 'PAID')
-    .reduce((sum, invoice) => sum + invoice.items.reduce((s, item) => s + item.amount, 0), 0)
-
-  return (
-    <div className="space-y-5">
-      <ScreenTitle
-        title="Billing"
-        lede="What each visit cost, who is paying, and where the claim has stalled."
-      />
-
-      <div className="grid grid-cols-3 gap-4 max-[900px]:grid-cols-1">
-        <Card className="px-4 py-4">
-          <p className={`text-[10px] font-semibold tracking-[0.1em] uppercase ${prod.faint}`}>
-            Billed today
-          </p>
-          <p className={`mt-2 text-[30px] leading-none font-semibold ${prod.ink}`}>
-            {naira(billed)}
-          </p>
-        </Card>
-        <Card className="px-4 py-4">
-          <p className={`text-[10px] font-semibold tracking-[0.1em] uppercase ${prod.faint}`}>
-            Collected
-          </p>
-          <p className={`mt-2 text-[30px] leading-none font-semibold ${prod.ink}`}>
-            {naira(collected)}
-          </p>
-        </Card>
-        <Card className="px-4 py-4">
-          <p className={`text-[10px] font-semibold tracking-[0.1em] uppercase ${prod.faint}`}>
-            Outstanding
-          </p>
-          <p className="mt-2 text-[30px] leading-none font-semibold text-[#b45309]">
-            {naira(billed - collected)}
-          </p>
-        </Card>
-      </div>
-
-      <Card>
-        <TableWrap>
-          <thead>
-            <tr>
-              <Th>Invoice</Th>
-              <Th>Patient</Th>
-              <Th>Payer</Th>
-              <Th>Claim</Th>
-              <Th>Payment</Th>
-              <Th className="text-right">Total</Th>
-            </tr>
-          </thead>
-          <tbody>
-            {invoices.map((invoice) => {
-              const patient = patientById[invoice.patientId]
-              const total = invoice.items.reduce((sum, item) => sum + item.amount, 0)
-              const open = openId === invoice.id
-              const pay = INVOICE_STATUS[invoice.status]
-              const claim = CLAIM_STATUS[invoice.claimStatus]
-              return (
-                <Fragment key={invoice.id}>
-                  <tr
-                    onClick={() => setOpenId(open ? null : invoice.id)}
-                    className="cursor-pointer border-b border-[#f1f5f9] transition-colors hover:bg-[#f8fafc]"
-                  >
-                    <Td>
-                      <span className={`font-mono text-[11px] ${prod.ink}`}>{invoice.id}</span>
-                    </Td>
-                    <Td>
-                      <span className={`block font-semibold ${prod.ink}`}>{patient.name}</span>
-                    </Td>
-                    <Td className="whitespace-nowrap">{invoice.payer}</Td>
-                    <Td>
-                      <Pill tone={claim.tone}>{claim.label}</Pill>
-                    </Td>
-                    <Td>
-                      <Pill tone={pay.tone}>{pay.label}</Pill>
-                    </Td>
-                    <Td className="text-right">
-                      <span className={`font-mono ${prod.ink}`}>{naira(total)}</span>
-                    </Td>
-                  </tr>
-                  {open ? (
-                    <tr key={`${invoice.id}-detail`}>
-                      <td colSpan={6} className="border-b border-[#f1f5f9] bg-[#f8fafc] px-4 py-3">
-                        <ul className="space-y-1.5">
-                          {invoice.items.map((item) => (
-                            <li
-                              key={item.label}
-                              className="flex items-center justify-between text-[12px]"
-                            >
-                              <span className={prod.body}>{item.label}</span>
-                              <span className={`font-mono ${prod.ink}`}>{naira(item.amount)}</span>
-                            </li>
-                          ))}
-                          <li className="mt-2 flex items-center justify-between border-t border-[#e2e8f0] pt-2">
-                            <span className={`text-[11px] font-semibold ${prod.body}`}>
-                              Billed against {invoice.encounterId.replace('e-', 'ENC-')}
-                            </span>
-                            <span className={`font-mono text-[12px] font-semibold ${prod.ink}`}>
-                              {naira(total)}
-                            </span>
-                          </li>
-                        </ul>
-                        <button
-                          type="button"
-                          onClick={() => nav('encounter', invoice.encounterId)}
-                          className={`mt-3 text-[11px] font-semibold hover:text-[#243062] ${prod.navy}`}
-                        >
-                          Open the encounter this was raised on →
-                        </button>
-                      </td>
-                    </tr>
-                  ) : null}
-                </Fragment>
-              )
-            })}
-          </tbody>
-        </TableWrap>
-      </Card>
-    </div>
-  )
-}
 
 /* The register desk. This page is the patient table and nothing else, so it is
    built from the same fixed-grid component every other dense list in the preview

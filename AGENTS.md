@@ -33,12 +33,20 @@ Do not leave the tree with typecheck or build failures.
 3. **Styling is Tailwind utilities only.** No bespoke CSS classes. The design
    tokens live in `src/app/globals.css` under `@theme` (`bg-canvas`,
    `bg-surface`, `text-ink`, `text-muted`, `text-faint`, `border-line`,
-   `text-accent`, `bg-life`, `bg-deep`, `text-on-deep`, `font-sans`, motion). The
-   palette is a single near-black theme — `#0d0d0d` canvas with Audiomack amber
-   `#ffa200` as the identity — declared once on `:root`.
-   There is no light/dark or direction switching. Reach for a token when one
-   exists; arbitrary values are fine for the design's precise typography and
-   spacing.
+   `text-accent`, `bg-life`, `bg-deep`, `text-on-deep`, `font-sans`, motion).
+   The palette is a single near-black theme — `#0d0d0d` canvas with amber
+   `#ffa200` as the identity — declared once on `:root`. The identity is **the
+   chart line**: amber marks the action, green (`text-green`) marks the outcome,
+   `accent-2` (sky) and `accent-3` (teal) are the distinct secondary hues, and
+   `danger` is reserved for form failures. Monospace is the record and sans is
+   the reading. There is no light/dark or direction switching.
+   **Type comes from the ladder, not from raw pixels.** `text-hero`,
+   `text-display`, `text-title`, `text-figure`, `text-numeral`,
+   `text-watermark`, `text-subtitle`, `text-heading`, `text-lead`, `text-read`,
+   `text-note`, `text-caption`, `text-fine`, `text-data`, `text-label`,
+   `text-tag`. Do not write `text-[13px]`; add a named step if none fits.
+   Arbitrary values remain fine for spacing, radii and tracking. Section rhythm
+   is `.section-y` / `.section-y-tight`.
 4. **Server components by default.** `SiteHeader` (mobile menu) and `Hero`
    (mount-triggered progress animation) are the client components. Keep new
    client boundaries at the leaf.

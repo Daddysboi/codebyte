@@ -25,9 +25,28 @@ export type ScreenId =
   | 'laboratory'
   | 'lab-result'
   | 'pharmacy'
+  | 'inventory'
+  | 'store'
+  | 'store-detail'
+  | 'requisitions'
+  | 'requisition-create'
+  | 'procurements'
+  | 'procurement-detail'
+  | 'procurement-create'
+  | 'suppliers'
+  | 'wards'
+  | 'beds'
   | 'radiology'
   | 'billing'
+  | 'accounting'
+  | 'bill-detail'
   | 'registration'
+  | 'employees'
+  | 'employee'
+  | 'leave-types'
+  | 'payroll'
+  | 'payroll-run'
+  | 'recruitment'
   | 'audit'
   | 'outside-preview'
 
@@ -218,7 +237,7 @@ export const navGroups: NavGroup[] = [
     icon: 'creditCard',
     children: [
       { label: 'Billing', screen: 'billing' },
-      { label: 'Accounting', screen: 'outside-preview' },
+      { label: 'Accounting', screen: 'accounting' },
       { label: 'HMO Management', screen: 'outside-preview' },
       { label: 'Care Plans', screen: 'outside-preview' },
     ],
@@ -322,10 +341,10 @@ export const patients: Patient[] = [
   },
   {
     id: 'p-7',
-    name: 'Marvelous Onimisi',
+    name: 'Miracle Oladipo',
     sex: 'F',
-    age: 23,
-    mrn: 'MRN-2026-0402',
+    age: 24,
+    mrn: 'MRN-447290',
     phone: '0812 345 6789',
     bloodGroup: 'B+',
     genotype: 'AA',
@@ -398,7 +417,7 @@ export const encounters: Encounter[] = [
         collectedBy: 'Nurse O. Bello',
         reviewedBy: 'Dr. T. Adeyemi',
         releasedAt: '12 Mar 2026 · 14:02',
-        technician: 'Favour Egene',
+        technician: 'K. Adeleke, MLS',
         technicianRole: 'LAB_TECH',
         verifiedAt: '12/3/2026',
         interpretation: 'Mildly elevated transaminases (ALT 62 U/L) and inflammatory markers (CRP 24.6 mg/L). Correlates with suspected acute cholecystitis. Bilirubin normal.',
@@ -784,7 +803,7 @@ export const encounters: Encounter[] = [
     priority: 'NORMAL',
     visitStatus: 'CLOSED',
     openedAt: '11 Jan 2026 · 10:00',
-    clinician: 'Dr. Oduronbi',
+    clinician: 'Dr. A. Balogun',
     department: 'Haematology Clinic',
     complaint: 'Routine wellness blood check',
     waitMins: 0,
@@ -801,7 +820,7 @@ export const encounters: Encounter[] = [
     notes: [
       {
         at: '11 Jan 2026 · 10:10',
-        author: 'Dr. Oduronbi',
+        author: 'Dr. A. Balogun',
         role: 'Consultant Physician',
         kind: 'CLINICAL_NOTE',
         text: 'Routine health checkup. Ordered Packed Cell Volume (PCV) baseline.',
@@ -816,14 +835,14 @@ export const encounters: Encounter[] = [
         reportId: 'LAB-0869',
         testName: 'Packed Cell Volume',
         testCode: 'PCV',
-        requestedBy: 'Oduronbi',
+        requestedBy: 'Dr. A. Balogun',
         requestedAt: '11 Jan 2026 · 10:15',
         status: 'COMPLETED',
         paid: true,
-        collectedBy: 'Favour Egene',
-        reviewedBy: 'Dr. Oduronbi',
+        collectedBy: 'Nurse O. Bello',
+        reviewedBy: 'Dr. A. Balogun',
         releasedAt: '11 Jan 2026 · 11:30',
-        technician: 'Favour Egene',
+        technician: 'K. Adeleke, MLS',
         technicianRole: 'LAB_TECH',
         verifiedAt: '11/1/2026',
         interpretation: 'PCV 38% is within normal reference limits for adult female (36-48%).',

@@ -50,7 +50,7 @@ import { cn } from '@/lib/utils'
    the item-progress bar and its legend chips, the return status pills, and the
    foot-of-page pagination.
 
-   What Southward gets from the server and this preview cannot have is folded
+   What the production server provides and this preview cannot have is folded
    into the fixture: the queue badge counts, the stock expiry in red, and the
    queue's ready/awaiting split are all read off the rows in
    src/lib/data/demo-pharmacy.ts, so a badge can never disagree with the table.
@@ -58,7 +58,7 @@ import { cn } from '@/lib/utils'
    are held back behind a notice instead of being faked. */
 
 /* The shipped page's own primary. The preview runs a neutral slate palette, so
-   the one accent Southward prints as `primary` is the shell's navy. */
+   the primary accent is the shell's navy. */
 const PRIMARY_TEXT = 'text-[#243062]'
 const PRIMARY_BG = 'bg-[#243062]'
 const PRIMARY_BG_SOFT = 'bg-[#243062]/5 hover:bg-[#243062]/10'

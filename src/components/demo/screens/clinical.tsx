@@ -1173,7 +1173,7 @@ export function EncounterScreen({
         </span>
       </nav>
 
-      <EncounterIdentity />
+      <EncounterIdentity onBack={() => nav('encounters')} />
 
       <ClinicalActivities />
 

@@ -24,14 +24,7 @@ export type NavItem = {
  * Marks that resolve to an inline glyph in the trusted-by marquee, so the
  * client list stays data. Absent on a client whose brand is a wordmark.
  */
-export type TrustedMark =
-  | 'hospital'
-  | 'cap'
-  | 'airbnb'
-  | 'databricks'
-  | 'cloudflare'
-  | 'microsoft'
-  | 'grammarly'
+export type TrustedMark = 'hospital' | 'cap'
 
 export type TrustedClient = {
   name: string
@@ -133,15 +126,8 @@ export const navItems: NavItem[] = [
  * a glyph plus a name, others are a wordmark on their own.
  */
 export const trustedBy: TrustedClient[] = [
-  { name: 'Dace Academy', mark: 'cap' },
-  { name: 'Airbnb', mark: 'airbnb' },
-  { name: 'Databricks', mark: 'databricks' },
-  { name: 'Cloudflare', mark: 'cloudflare' },
-  { name: 'Scale AI' },
-  { name: 'Microsoft', mark: 'microsoft' },
-  { name: 'Grammarly', mark: 'grammarly' },
-  { name: 'BambooHR' },
-  { name: 'Shutterstock' },
+  { name: 'Southward Hospital', mark: 'hospital' },
+  { name: 'D-Ace Medical Academy', mark: 'cap' },
 ]
 
 export const heroTasks = [

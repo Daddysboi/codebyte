@@ -36,8 +36,7 @@ import { prod } from '@/components/demo/ui'
 import type { DemoNav } from '@/components/demo/screens/clinical'
 import { cn } from '@/lib/utils'
 
-/* The laboratory and radiology desks, rebuilt from the shipped Southward order
-   lists: a centred column of order cards rather than a ledger table. Each card
+/* The laboratory and radiology desks: a centred column of order cards rather than a ledger table. Each card
    carries the patient (portrait, name, hospital number, cover), the test or
    scan, when it was ordered and by whom, and a status rail with the one wide
    action the desk can take next.
@@ -705,7 +704,7 @@ export function LaboratoryScreen({ nav }: { nav: DemoNav }) {
           backLabel="Back to Lab Orders"
           onBack={() => setTab('orders')}
         >
-          Diagnostic template matrices and automation rules are managed in Southward’s
+          Diagnostic template matrices and automation rules are managed in the facility’s
           configuration area. Creating or editing templates writes to the facility
           record, so this preview shows the tab and holds the builder back.
         </HeldBackTab>
@@ -939,7 +938,7 @@ export function RadiologyScreen({ nav }: { nav: DemoNav }) {
           backLabel="Back to Orders"
           onBack={() => setTab('orders')}
         >
-          Scan types, their prices and report templates live in Southward’s radiology
+          Scan types, their prices and report templates live in the facility’s radiology
           catalogue. Managing the catalogue writes to the facility record, so this
           preview shows the tab and holds the editor back.
         </HeldBackTab>

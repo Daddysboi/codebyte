@@ -326,14 +326,31 @@ export function EncounterHeaderActions() {
  * over synthetic records. A button here would be a control that opens a dialog
  * admitting it is not connected to anything, which is worse than a static mock.
  */
-export function EncounterIdentity({ hideActions = false }: { hideActions?: boolean }) {
+export function EncounterIdentity({
+  hideActions = false,
+  onBack,
+}: {
+  hideActions?: boolean
+  onBack?: () => void
+}) {
   return (
     <div className="rounded-2xl border border-slate-200/70 bg-white shadow-sm">
       <div className="flex flex-col items-center justify-between gap-3 px-4 py-3.5 lg:flex-row lg:gap-6">
         <div className="flex w-full shrink-0 items-center gap-2.5 lg:w-auto">
-          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-slate-400">
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          </span>
+          {onBack ? (
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="Back to encounters"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+          ) : (
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-slate-400">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            </span>
+          )}
           <div className="relative shrink-0">
             <span className="relative grid h-11 w-11 place-items-center overflow-hidden rounded-full bg-slate-100 ring-4 ring-slate-50">
               <img
