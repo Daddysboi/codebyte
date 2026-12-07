@@ -1,6 +1,6 @@
 /* Job listings for the preview's Recruitment screen. Field names and status
    values follow the shipped Southward Job Listing Management page. Every VALUE
-   is synthetic — no posting or department record belongs to a real facility
+   is synthetic; no posting or department record belongs to a real facility
    (AGENTS.md rule 8, NDPA 2023). */
 
 export type JobListingStatus = 'OPEN' | 'CLOSED' | 'DRAFT'

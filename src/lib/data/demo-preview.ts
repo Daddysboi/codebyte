@@ -6,7 +6,7 @@
 
 export const demoPreview = {
   seoDescription:
-    'Click through a working preview of the CodeByte EMR: clinic queue, patient records, encounter tabs, laboratory, pharmacy, radiology, billing and the audit trail. Synthetic records, nothing written.',
+    'Click through a working preview of CareByte by CodeByte: clinic queue, patient records, encounter tabs, laboratory, pharmacy, radiology, billing and the audit trail. Synthetic records, nothing written.',
   featureList: [
     'Clinic queue by time waited',
     'Patient identity and clinical history',

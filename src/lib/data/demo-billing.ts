@@ -1,6 +1,6 @@
 /* Billing records for the preview's Finance → Billing screens. Field names and
    status values follow the shipped Southward Billing, BillingItem and Payment
-   types. Every VALUE is synthetic — no facility record may appear here
+   types. Every VALUE is synthetic; no facility record may appear here
    (AGENTS.md rule 8, NDPA 2023). */
 
 export type BillingStatus = 'PENDING' | 'PARTIALLY_PAID' | 'PAID' | 'CANCELLED'

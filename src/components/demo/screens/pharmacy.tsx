@@ -769,7 +769,7 @@ export function PharmacyScreen() {
                         setQueuePage(1)
                       }}
                       className={cn(
-                        'min-h-[28px] min-w-[28px] rounded-full border px-2 py-0 text-[10px] font-semibold whitespace-nowrap transition-colors active:scale-[0.98] select-none sm:min-h-[36px] sm:min-w-[36px] sm:px-4 sm:py-1 sm:text-xs',
+                        'rounded-lg border px-2 py-1 text-[10px] font-semibold whitespace-nowrap transition-colors active:scale-[0.98] select-none sm:text-[11px]',
                         queueFilter === option.value
                           ? 'border-slate-900 bg-slate-900 text-white'
                           : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-800',
@@ -857,7 +857,7 @@ export function PharmacyScreen() {
                   type="button"
                   title="Download all stock as Excel"
                   onClick={() => hold('Excel export', 'the stock list')}
-                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-emerald-100 bg-emerald-50 px-2 py-1.5 text-[10px] font-bold tracking-wider whitespace-nowrap text-emerald-700 transition-colors hover:bg-emerald-100 sm:min-h-[44px] sm:px-4 sm:py-2"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-emerald-100 bg-emerald-50 px-2 py-1 text-[10px] font-bold tracking-wider whitespace-nowrap text-emerald-700 transition-colors hover:bg-emerald-100"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2} aria-hidden="true" />
                   Excel
@@ -866,7 +866,7 @@ export function PharmacyScreen() {
                   type="button"
                   title="Download all stock as PDF"
                   onClick={() => hold('PDF export', 'the stock list')}
-                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border border-red-100 bg-red-50 px-2 py-1.5 text-[10px] font-bold tracking-wider whitespace-nowrap text-red-700 transition-colors hover:bg-red-100 sm:min-h-[44px] sm:px-4 sm:py-2"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-red-100 bg-red-50 px-2 py-1 text-[10px] font-bold tracking-wider whitespace-nowrap text-red-700 transition-colors hover:bg-red-100"
                 >
                   <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={2} aria-hidden="true" />
                   PDF
@@ -945,7 +945,7 @@ export function PharmacyScreen() {
                   setReturnPage(1)
                 }}
                 className={cn(
-                  'inline-flex min-h-[32px] shrink-0 items-center rounded-full border px-2 py-1 text-[10px] font-semibold transition-all sm:min-h-[44px] sm:px-4 sm:py-2 sm:text-xs',
+                  'inline-flex shrink-0 items-center rounded-lg border px-2 py-1 text-[10px] font-semibold transition-all sm:text-[11px]',
                   returnFilter === option.value
                     ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
                     : 'border-slate-200 bg-white text-slate-500 hover:bg-slate-50',

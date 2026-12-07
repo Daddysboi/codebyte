@@ -4,7 +4,7 @@
    NDPA 2023). */
 
 export const APPROVAL_HELD =
-  'This is outside this preview — nothing was saved and no approval record changed.'
+  'This is outside this preview. Nothing was saved and no approval record changed.'
 
 export type ApprovalStatus = 'PENDING' | 'APPROVED' | 'REJECTED'
 export type ApproverType = 'USER' | 'ROLE'
@@ -139,7 +139,7 @@ export const approvalWorkflows: ApprovalWorkflow[] = [
     id: 'wf-req-01',
     ref: 'WF-0041',
     entityType: 'REQUISITION',
-    name: 'Requisition Approval — HOD + Admin',
+    name: 'Requisition Approval, HOD + Admin',
     description: 'Department head review followed by stores administration.',
     active: true,
     levels: [
@@ -151,7 +151,7 @@ export const approvalWorkflows: ApprovalWorkflow[] = [
     id: 'wf-req-02',
     ref: 'WF-0042',
     entityType: 'REQUISITION',
-    name: 'Urgent Requisition — Single Sign-off',
+    name: 'Urgent Requisition, Single Sign-off',
     description: 'Legacy path kept for time-sensitive ward requests.',
     active: false,
     levels: [
@@ -162,7 +162,7 @@ export const approvalWorkflows: ApprovalWorkflow[] = [
     id: 'wf-leave-01',
     ref: 'WF-0038',
     entityType: 'LEAVE_REQUEST',
-    name: 'Leave Approval — Line Manager + HR',
+    name: 'Leave Approval, Line Manager + HR',
     description: 'Line manager checks cover, then HR confirms the entitlement.',
     active: true,
     levels: [
@@ -174,7 +174,7 @@ export const approvalWorkflows: ApprovalWorkflow[] = [
     id: 'wf-proc-01',
     ref: 'WF-0051',
     entityType: 'PROCUREMENT',
-    name: 'Procurement Fulfillment — Three Steps',
+    name: 'Procurement Fulfillment, Three Steps',
     description: 'Stores verification, finance check, then receipt authorization.',
     active: true,
     levels: [
@@ -187,7 +187,7 @@ export const approvalWorkflows: ApprovalWorkflow[] = [
     id: 'wf-inv-01',
     ref: 'WF-0033',
     entityType: 'INVENTORY_TRANSFER',
-    name: 'Shipment Receipt — Pharmacy + Store',
+    name: 'Shipment Receipt, Pharmacy + Store',
     description: 'Confirms a transfer before stock is received into the ledger.',
     active: true,
     levels: [
@@ -199,7 +199,7 @@ export const approvalWorkflows: ApprovalWorkflow[] = [
     id: 'wf-supply-01',
     ref: 'WF-0029',
     entityType: 'SUPPLY_RECORD',
-    name: 'Supply Record — Store Officer',
+    name: 'Supply Record, Store Officer',
     description: 'Single store-officer sign-off for consumable movements.',
     active: true,
     levels: [
@@ -210,7 +210,7 @@ export const approvalWorkflows: ApprovalWorkflow[] = [
     id: 'wf-bill-01',
     ref: 'WF-0047',
     entityType: 'BILLING_WAIVER',
-    name: 'Billing Waiver — Accountant + Manager',
+    name: 'Billing Waiver, Accountant + Manager',
     description: 'Reviews the write-off reason before the finance manager signs.',
     active: true,
     levels: [
@@ -222,7 +222,7 @@ export const approvalWorkflows: ApprovalWorkflow[] = [
     id: 'wf-refund-01',
     ref: 'WF-0055',
     entityType: 'WALLET_REFUND',
-    name: 'Wallet Refund — Finance + Director',
+    name: 'Wallet Refund, Finance + Director',
     description: 'Validates the patient ledger entry before releasing the refund.',
     active: true,
     levels: [
@@ -525,7 +525,7 @@ export const approvalRequests: ApprovalRequest[] = [
     ],
     audit: [
       { name: 'Mr. J. Eze', at: '2026-03-08T12:44:00', remarks: 'No supporting authorization on file.', signature: 'Mr. J. Eze' },
-      { name: 'Grace Johnson', at: '2026-03-08T13:10:00', remarks: 'Declined — resubmit with social welfare approval.', signature: 'Grace Johnson', decision: 'REJECTED' },
+      { name: 'Grace Johnson', at: '2026-03-08T13:10:00', remarks: 'Declined. Resubmit with social welfare approval.', signature: 'Grace Johnson', decision: 'REJECTED' },
     ],
   }),
   buildRequest({

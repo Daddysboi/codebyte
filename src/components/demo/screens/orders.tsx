@@ -390,7 +390,7 @@ function StatusFilters({
           type="button"
           onClick={() => onChange(option)}
           className={cn(
-            'min-h-[28px] min-w-[28px] rounded-full border px-2 py-0 text-[10px] font-semibold whitespace-nowrap transition-colors select-none active:scale-[0.98] sm:min-h-[36px] sm:min-w-[36px] sm:px-4 sm:py-1 sm:text-xs',
+            'rounded-lg border px-2 py-1 text-[10px] font-semibold whitespace-nowrap transition-colors select-none active:scale-[0.98] sm:text-[11px]',
             value === option
               ? 'border-slate-900 bg-slate-900 text-white'
               : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-800',
@@ -486,7 +486,7 @@ function WalkInButton({ label, onClick }: { label: string; onClick: () => void }
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl bg-[#243062] px-3 py-2 text-[10px] font-bold tracking-wider whitespace-nowrap text-white uppercase shadow-sm transition-all select-none hover:bg-[#1b2549] active:scale-[0.98] sm:px-4 sm:text-xs"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#243062] px-2.5 py-1 text-[10px] font-bold tracking-wider whitespace-nowrap text-white uppercase transition-all select-none hover:bg-[#1b2549] active:scale-[0.98] sm:text-[11px]"
     >
       <Plus className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
       {label}

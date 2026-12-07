@@ -1,6 +1,6 @@
 /* Ward and bed book for the preview's facility-management screens.
    Field names, enums and occupancy rules follow the shipped Southward pages.
-   Every VALUE is synthetic — no ward, bed number or patient here belongs to a
+   Every VALUE is synthetic; no ward, bed number or patient here belongs to a
    real facility record (AGENTS.md rule 8, NDPA 2023). */
 
 export type WardType = 'GENERAL' | 'PRIVATE' | 'SEMI_PRIVATE' | 'ICU' | 'NICU'

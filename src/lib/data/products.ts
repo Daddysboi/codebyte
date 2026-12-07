@@ -18,7 +18,7 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    name: 'CareByte',
+    name: 'CareByte by CodeByte',
     sector: 'EMR',
     body: 'Charting, orders, results, prescriptions, pharmacy and lab workflow in one workspace. Offline-first.',
     href: '/demo',

@@ -33,7 +33,7 @@ import {
   type SettingsSectionId,
 } from '@/lib/data/demo-settings'
 
-const HELD = 'This is outside this preview — nothing was saved and no hospital setting changed.'
+const HELD = 'This is outside this preview. Nothing was saved and no hospital setting changed.'
 
 const ICONS: Record<SettingsSectionId, LucideIcon> = {
   general: Building,
@@ -172,7 +172,7 @@ function MdsCard({ sending, onSend }: { sending: boolean; onSend: () => void }) 
           type="button"
           onClick={onSend}
           disabled={sending}
-          className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#243062] px-4 text-xs font-bold text-white transition-colors hover:bg-[#1b254c] disabled:cursor-wait disabled:opacity-70"
+          className="flex w-full items-center justify-center rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-[#1b254c] disabled:cursor-wait disabled:opacity-70"
         >
           {sending ? 'Sending...' : mdsReport.cta}
         </button>
@@ -361,7 +361,7 @@ export function SettingsScreen() {
               aria-labelledby="portal-toggle-label"
               onClick={() => patch({ patientPortalEnabled: !draft.patientPortalEnabled })}
               className={cn(
-                'inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl',
+                'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
                 draft.patientPortalEnabled ? 'bg-[#ecfdf5]' : 'bg-slate-100',
               )}
             >
@@ -517,7 +517,7 @@ export function SettingsScreen() {
                     onClick={() => goTo(section.id)}
                     aria-current={active === section.id ? 'true' : undefined}
                     className={cn(
-                      'flex min-h-[44px] w-full items-center gap-2 rounded-xl px-2.5 text-left text-[11px] font-semibold transition-colors',
+                      'flex w-full items-center gap-1.5 rounded-lg px-2.5 py-1 text-left text-[11px] font-semibold transition-colors',
                       active === section.id ? cn(prod.navyBg, 'text-white') : cn('hover:bg-slate-100', prod.body),
                     )}
                   >
@@ -540,7 +540,7 @@ export function SettingsScreen() {
                   onClick={() => goTo(section.id)}
                   aria-current={active === section.id ? 'true' : undefined}
                   className={cn(
-                    'inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 text-[11px] font-bold whitespace-nowrap',
+                    'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-bold whitespace-nowrap',
                     active === section.id
                       ? 'border-[#243062] bg-[#243062] text-white'
                       : cn('border-slate-200 bg-white', prod.body),
@@ -578,7 +578,7 @@ export function SettingsScreen() {
             type="button"
             onClick={saveSettings}
             disabled={saving}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#243062] px-5 text-xs font-bold text-white transition-colors hover:bg-[#1b254c] disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white transition-colors hover:bg-[#1b254c] disabled:cursor-wait disabled:opacity-70 sm:w-auto"
           >
             <Save className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
             {saving ? 'Saving...' : 'Save Settings'}

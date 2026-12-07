@@ -144,7 +144,7 @@ export function leadEmail(input: {
   const phone = input.phone || 'Not given'
 
   return {
-    subject: `Contact form — ${input.facility} (${input.name})`,
+    subject: `Contact form: ${input.facility} (${input.name})`,
     text: [
       `Name: ${input.name}`,
       `Email: ${input.email}`,

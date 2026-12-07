@@ -99,7 +99,7 @@ export const deliveryMessages = {
  * separate block about infrastructure: the guarantee has to be visible where
  * the visitor reads the outcome, so it belongs to the form.
  */
-export const deliveryDisclosure = `This form sends email. If delivery is not switched on, it says so here — it will never report a message as sent when it was not. You can call or text ${contactPhone.value} instead.`
+export const deliveryDisclosure = `This form sends email. If delivery is not switched on, it says so here. It will never report a message as sent when it was not. You can call or text ${contactPhone.value} instead.`
 
 export function contactJsonLd(siteUrl: string) {
   return {

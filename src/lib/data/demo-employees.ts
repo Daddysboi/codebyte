@@ -1,5 +1,5 @@
 /* Employee book for the preview's HR screens. Field names, statuses and enum
-   values follow the shipped Southward pages. Every VALUE is synthetic — no
+   values follow the shipped Southward pages. Every VALUE is synthetic, no
    employee, address or account here belongs to a real facility record
    (AGENTS.md rule 8, NDPA 2023). */
 
@@ -247,7 +247,7 @@ export const recognitions: Recognition[] = RECOGNITION_SEEDS.map(
     reason,
     perks: index % 2 === 0 ? ['Priority parking', 'Certificate'] : ['Gift voucher'],
     active: index < 2,
-    period: '2026-03-01 — 2026-03-07',
+    period: '2026-03-01 to 2026-03-07',
     identifier: `REC-${String(index + 1).padStart(4, '0')}`,
   }),
 )

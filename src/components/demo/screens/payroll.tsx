@@ -60,7 +60,7 @@ function StatusBadge({ status, mobile = false }: { status: PayrollRunStatus; mob
 export function PayrollNotice({ text, onDismiss }: { text: string; onDismiss: () => void }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
-      <span>{text} This is outside this preview — nothing was saved and no payroll record changed.</span>
+      <span>{text} This is outside this preview. Nothing was saved and no payroll record changed.</span>
       <button type="button" onClick={onDismiss} className="shrink-0 font-semibold text-[#243062]">Dismiss</button>
     </div>
   )
@@ -98,7 +98,7 @@ export function PayrollScreen({ nav }: { nav: DemoNav }) {
             title="Toggle payroll controls"
             aria-label="Toggle payroll controls"
             aria-expanded={showControls}
-            className="ml-auto inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gray-200 sm:hidden"
+            className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 sm:hidden"
           >
             <Settings2 className={cn('h-4 w-4', showControls ? 'text-blue-600' : 'text-gray-400')} strokeWidth={2} aria-hidden="true" />
           </button>
@@ -131,7 +131,7 @@ export function PayrollScreen({ nav }: { nav: DemoNav }) {
           <button
             type="button"
             onClick={() => setNotice('Payroll generated successfully')}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-2xl bg-gray-900 px-6 text-[10px] font-black tracking-widest text-white uppercase shadow-xl shadow-gray-200 hover:bg-black sm:w-auto sm:px-8"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-gray-900 px-3 py-1.5 text-[10px] font-black tracking-widest text-white uppercase hover:bg-black sm:w-auto"
           >
             <PlusCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> Run Monthly Payroll
           </button>
@@ -254,7 +254,7 @@ export function PayrollScreen({ nav }: { nav: DemoNav }) {
             </div>
             <div className="flex justify-between border-t border-gray-100 pt-2">
               <span className="text-[11px] font-bold tracking-wider text-gray-400 uppercase">Period</span>
-              <span className="text-xs font-bold text-gray-900">{shortDate(run.payPeriodStart)} — {shortDate(run.payPeriodEnd)}</span>
+              <span className="text-xs font-bold text-gray-900">{shortDate(run.payPeriodStart)} to {shortDate(run.payPeriodEnd)}</span>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-gray-50/70 px-3 py-2">
@@ -270,7 +270,7 @@ export function PayrollScreen({ nav }: { nav: DemoNav }) {
               <button
                 type="button"
                 onClick={() => nav('payroll-run', run.id)}
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-gray-900 text-xs font-bold text-white"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gray-900 px-2.5 py-1 text-[11px] font-bold text-white"
               >
                 <Eye className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> View
               </button>
@@ -278,7 +278,7 @@ export function PayrollScreen({ nav }: { nav: DemoNav }) {
                 <button
                   type="button"
                   onClick={() => setVoidRun(run)}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-red-50 text-xs font-bold text-red-600 hover:bg-red-100"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-red-50 px-2.5 py-1 text-[11px] font-bold text-red-600 hover:bg-red-100"
                 >
                   <Trash2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Void
                 </button>
@@ -315,14 +315,14 @@ export function PayrollScreen({ nav }: { nav: DemoNav }) {
             </div>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">Are you sure you want to void this payroll run? This action cannot be undone.</p>
             <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setVoidRun(null)} className="min-h-[44px] rounded-md bg-gray-300 px-4 text-sm font-bold text-gray-700">Cancel</button>
+              <button type="button" onClick={() => setVoidRun(null)} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-700">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
                   setNotice('Payroll run has been voided successfully.')
                   setVoidRun(null)
                 }}
-                className="min-h-[44px] rounded-md bg-red-600 px-4 text-sm font-bold text-white"
+                className="rounded-lg bg-red-600 px-3 py-1.5 text-[11px] font-bold text-white"
               >
                 Void Payroll Run
               </button>

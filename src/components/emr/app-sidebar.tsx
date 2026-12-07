@@ -118,6 +118,8 @@ type Props = {
   className?: string
   /** Rail starts icon-only and widens on hover. Off when a className is given. */
   collapsible?: boolean
+  /** Pins the rail icon-only with no hover or click expansion, for static mocks. */
+  staticCollapsed?: boolean
   /**
    * Width at which the persistent rail takes over from the mobile nav. The
    * shipped EMR hands over at `md`, so /demo does too and the bottom dock's
@@ -143,13 +145,14 @@ export function AppSidebar({
   onClose,
   className,
   collapsible,
+  staticCollapsed = false,
   persistentFrom = 'lg',
 }: Props) {
   const interactive = Boolean(onNavigate)
   const [hovered, setHovered] = useState(false)
   const [pinned, setPinned] = useState(false)
-  const rail = collapsible ?? !className
-  const expanded = !rail || pinned || hovered
+  const rail = staticCollapsed ? false : (collapsible ?? !className)
+  const expanded = staticCollapsed ? false : (!rail || pinned || hovered)
   /* Written out in full rather than interpolated, so both variants are literal
      candidates for Tailwind to generate. */
   const persistence = persistentFrom === 'md' ? 'hidden md:flex' : 'hidden lg:flex'

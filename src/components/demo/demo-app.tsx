@@ -3,12 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   Activity,
+  ArrowLeft,
   Bell,
   Calendar,
   ChevronDown,
   CreditCard,
   DollarSign,
   Eye,
+  ExternalLink,
   FileText,
   LayoutDashboard,
   Menu,
@@ -30,6 +32,8 @@ import {
 } from '@/lib/data/demo'
 import { AppSidebar } from '@/components/emr/app-sidebar'
 import { MessagingFab } from '@/components/encounter-frame'
+import { MessagingChatbox } from '@/components/demo/screens/messaging-chatbox'
+import { messagingUnread } from '@/lib/data/demo-messaging'
 import { prod } from '@/components/demo/ui'
 import {
   DashboardScreen,
@@ -66,6 +70,8 @@ import { CarePlansScreen } from '@/components/demo/screens/care-plans'
 import { SettingsScreen } from '@/components/demo/screens/settings'
 import { ApprovalsScreen } from '@/components/demo/screens/approvals'
 import { AuditTrailScreen } from '@/components/demo/screens/audit-trail'
+import { MyProfileScreen } from '@/components/demo/screens/my-profile'
+import { AiAgentScreen } from '@/components/demo/screens/ai-agent'
 import { payrollRuns } from '@/lib/data/demo-payroll'
 import { storeItems } from '@/lib/data/demo-store'
 import { LaboratoryScreen, RadiologyScreen } from '@/components/demo/screens/orders'
@@ -115,6 +121,8 @@ const TITLES: Record<ScreenId, string> = {
   'care-plans': 'Payer & Insurance Setup',
   settings: 'Hospital Settings',
   approvals: 'Approval Workflow',
+  'my-profile': 'My Profile',
+  'ai-agent': 'AI Agent',
   'outside-preview': 'Module',
 }
 
@@ -154,11 +162,12 @@ const SUBTITLES: Partial<Record<ScreenId, string>> = {
   settings: 'Manage hospital-wide configurations and executive operations.',
   approvals: 'Manage system-wide approval requests and audit trails.',
   audit: 'Monitor and review system activity across all modules.',
+  'my-profile': 'View and update your professional profile and personal preferences.',
 }
 
 /* The shipped EMR's mobile dock, reduced to the screens /demo can actually show.
    `screens` is the group a dock item stands for rather than one route, so
-   Appointments — which the rail files under Patient Management, not Encounters —
+   Appointments, which the rail files under Patient Management, not Encounters —
    still lights the Patients item instead of leaving the dock with nothing lit.
    Menu is last because it is not a destination: it opens the full drawer. */
 const DOCK: {
@@ -209,7 +218,10 @@ export default function DemoApp() {
   const [navOpen, setNavOpen] = useState<string[]>([])
   const [bellOpen, setBellOpen] = useState(false)
   const [billingReconciliationOpen, setBillingReconciliationOpen] = useState(false)
+  const [chatOpen, setChatOpen] = useState(false)
+  const [chatReadRooms, setChatReadRooms] = useState<string[]>([])
   const bellRef = useRef<HTMLDivElement>(null)
+  const chatUnread = messagingUnread(chatReadRooms)
 
   const unread = notifications.filter((item) => !readIds.includes(item.id))
 
@@ -228,6 +240,7 @@ export default function DemoApp() {
       if (event.key !== 'Escape') return
       setSidebarOpen(false)
       setBellOpen(false)
+      setChatOpen(false)
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
@@ -316,13 +329,17 @@ export default function DemoApp() {
       case 'service-fees':
         return <ServiceFeesScreen />
       case 'hmo-management':
-        return <HmoManagementScreen nav={nav} />
+        return <HmoManagementScreen />
       case 'care-plans':
-        return <CarePlansScreen nav={nav} />
+        return <CarePlansScreen />
       case 'settings':
         return <SettingsScreen />
       case 'approvals':
         return <ApprovalsScreen />
+      case 'my-profile':
+        return <MyProfileScreen />
+      case 'ai-agent':
+        return <AiAgentScreen />
       case 'registration':
         return <RegistrationScreen />
       case 'employees':
@@ -351,7 +368,7 @@ export default function DemoApp() {
       {/* The app chrome below used to carry the h1, but its text changes with
           every nav click, so the page's own heading mutated client-side. This is
           the static one; the chrome titles are plain text. */}
-      <h1 className="sr-only">Click through the CodeByte EMR</h1>
+      <h1 className="sr-only">Click through CareByte by CodeByte</h1>
 
       <AppSidebar
         activeScreen={route.screen}
@@ -423,11 +440,33 @@ export default function DemoApp() {
                   type="button"
                   onClick={() => setBillingReconciliationOpen(true)}
                   aria-label="Bill Reconciliation"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-blue-100 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-600 transition-all hover:bg-blue-100 sm:px-4"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-blue-100 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-600 transition-all hover:bg-blue-100"
                 >
                   <DollarSign className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   <span className="hidden sm:inline">Bill Reconciliation</span>
                   <span className="sm:hidden">Reconcile</span>
+                </button>
+              ) : null}
+
+              {route.screen === 'care-plans' ? (
+                <button
+                  type="button"
+                  onClick={() => nav('hmo-management')}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-100/80 bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-indigo-600 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all hover:bg-indigo-100"
+                >
+                  <ExternalLink className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  Go to Claims Hub
+                </button>
+              ) : null}
+
+              {route.screen === 'hmo-management' ? (
+                <button
+                  type="button"
+                  onClick={() => nav('billing')}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-gray-100/80 bg-gray-50 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-gray-600 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-colors hover:bg-gray-100"
+                >
+                  <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  Back to Billing
                 </button>
               ) : null}
 
@@ -441,7 +480,7 @@ export default function DemoApp() {
                   type="button"
                   aria-label={`Notifications, ${unread.length} unread`}
                   onClick={() => setBellOpen((open) => !open)}
-                  className="relative flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-slate-50 shadow-sm transition hover:bg-slate-100"
+                  className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 shadow-sm transition hover:bg-slate-100"
                 >
                   <Bell className="h-3.5 w-3.5 text-slate-600" strokeWidth={2} aria-hidden="true" />
                   {unread.length > 0 ? (
@@ -524,7 +563,17 @@ export default function DemoApp() {
           than inside one: the product pins it to the viewport, and a screen that
           happened not to render it would make the preview look like a build
           without messaging at all. */}
-      <MessagingFab onOpen={() => nav('outside-preview', undefined, 'Messaging')} />
+      {chatOpen ? (
+        <MessagingChatbox
+          readRooms={chatReadRooms}
+          onReadRoom={(roomId) => setChatReadRooms((current) => (
+            current.includes(roomId) ? current : [...current, roomId]
+          ))}
+          onClose={() => setChatOpen(false)}
+        />
+      ) : (
+        <MessagingFab unread={chatUnread} onOpen={() => setChatOpen(true)} />
+      )}
 
       {/* MOBILE: persistent bottom navigation dock. Same markup, breakpoints and
           safe-area padding as the shipped EMR's, so the phone experience is the

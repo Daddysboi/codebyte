@@ -416,7 +416,7 @@ const OUTSIDE_COPY: Record<
   },
   Optometry: {
     title: 'Optometry',
-    body: 'Optometry carries its own chart format — acuity, refraction, retinal findings — rather than reusing the general encounter layout.',
+    body: 'Optometry carries its own chart format (acuity, refraction, retinal findings) rather than reusing the general encounter layout.',
     listed: ['Snellen and acuity charting', 'Refraction and dispensing orders', 'Retinal imaging attached to the encounter'],
   },
   Accounting: {
@@ -436,7 +436,7 @@ const OUTSIDE_COPY: Record<
   },
   Settings: {
     title: 'Settings',
-    body: 'Facility configuration — departments, tariffs, user roles, integrations — is per-deployment.',
+    body: 'Facility configuration (departments, tariffs, user roles, integrations) is per-deployment.',
     listed: ['Departments, tariffs and service codes', 'Role-based permissions', 'Facility branding and letterheads'],
   },
   Approvals: {
@@ -446,7 +446,7 @@ const OUTSIDE_COPY: Record<
   },
   Messaging: {
     title: 'Messaging',
-    body: 'In-chat needs a websocket, a signed-in clinician and a real counterpart to talk to. None of that is in a static preview, so the floating control on every screen says so rather than staging a conversation — nothing here is sent, and nobody is waiting on the other end.',
+    body: 'The floating control opens a static in-chat preview with department and direct rooms, unread counts, canned replies and a fixture attachment. It uses fixed records only. Nothing here is sent, and no message is written anywhere.',
     listed: ['Department and direct rooms', 'Unread counts per room', 'File attachments against the encounter'],
   },
 }

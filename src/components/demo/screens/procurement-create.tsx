@@ -131,7 +131,7 @@ export function ProcurementCreateScreen({ nav }: { nav: DemoNav }) {
         ) : null}
         {notice ? (
           <div className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
-            <span>{notice} is outside this preview — nothing was saved and no facility record changed.</span>
+            <span>{notice} is outside this preview. Nothing was saved and no facility record changed.</span>
             <button
               type="button"
               onClick={() => setNotice(null)}

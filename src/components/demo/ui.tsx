@@ -6,7 +6,7 @@ import type { ClaimsStatus, OrderStatus, VisitPriority, VisitStatus } from '@/li
 
 /* The preview wears the shipped product's skin: white surfaces, navy #243062,
    rounded-2xl geometry. A buyer should recognise the screen their nurses log
-   into on Monday. Quicksand is not loaded — a second webfont would break the
+   into on Monday. Quicksand is not loaded, a second webfont would break the
    local-fonts guarantee in ARCHITECTURE.md and cost real KB on the connection
    this page has to survive. */
 

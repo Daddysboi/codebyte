@@ -12,7 +12,7 @@ export const faqs: Faq[] = [
   {
     question: 'How does EMR software handle HMO and NHIA claims?',
     answer:
-      'A mature claims workflow checks eligibility and benefit limits before the patient is treated, captures the encounter coding needed for adjudication, submits the claim to the payer, tracks its state through approval or query or rejection, and reconciles the settled amount against the original bill. The parts that matter operationally are the query loop — getting a reason-for-rejection back to the clinician who can fix it — and the reconciliation report at month end. Without that loop, automation only moves the backlog somewhere else.',
+      'A mature claims workflow checks eligibility and benefit limits before the patient is treated, captures the encounter coding needed for adjudication, submits the claim to the payer, tracks its state through approval or query or rejection, and reconciles the settled amount against the original bill. The parts that matter operationally are the query loop (getting a reason-for-rejection back to the clinician who can fix it) and the reconciliation report at month end. Without that loop, automation only moves the backlog somewhere else.',
   },
   {
     question: 'What happens to our data if we leave?',

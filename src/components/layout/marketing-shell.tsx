@@ -22,7 +22,10 @@ export function MarketingShell({
   topGlow?: boolean
 }) {
   return (
-    <div className="relative min-h-screen bg-white font-sans text-ink antialiased">
+    <div
+      data-surface="marketing"
+      className="relative min-h-screen bg-white font-sans text-ink antialiased"
+    >
       {topGlow ? (
         <div
           aria-hidden="true"

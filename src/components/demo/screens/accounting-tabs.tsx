@@ -187,7 +187,7 @@ function FilterButton({ show, onClick }: { show: boolean; onClick: () => void })
       title="Toggle filters"
       aria-label="Toggle filters"
       aria-expanded={show}
-      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-200 bg-white lg:hidden"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white lg:hidden"
     >
       <Settings2 className="h-4 w-4 text-gray-500" strokeWidth={2} aria-hidden="true" />
     </button>
@@ -265,7 +265,7 @@ export function TransactionsTab({ accountId, onNotice }: { accountId: string; on
                   key={entry.id}
                   type="button"
                   onClick={() => setFlow(entry.id)}
-                  className={cn('inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold', flow === entry.id ? entry.active : 'text-slate-500 hover:text-slate-800')}
+                  className={cn('inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold', flow === entry.id ? entry.active : 'text-slate-500 hover:text-slate-800')}
                 >
                   <Icon className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> {entry.label}
                 </button>
@@ -280,13 +280,13 @@ export function TransactionsTab({ accountId, onNotice }: { accountId: string; on
           <button
             type="button"
             onClick={() => { setFrom(''); setTo('') }}
-            title="Clear dates — show all transactions"
-            className="min-h-[40px] rounded-full border border-slate-200 bg-white px-3 text-[11px] font-semibold text-slate-500"
+            title="Clear dates, show all transactions"
+            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500"
           >
             All time
           </button>
           <FilterButton show={showFilters} onClick={() => setShowFilters((open) => !open)} />
-          <button type="button" onClick={() => onNotice('Transactions PDF downloaded.')} title="Download PDF" aria-label="Download PDF" className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500">
+          <button type="button" onClick={() => onNotice('Transactions PDF downloaded.')} title="Download PDF" aria-label="Download PDF" className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500">
             <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           </button>
         </div>
@@ -368,7 +368,7 @@ export function TransactionsTab({ accountId, onNotice }: { accountId: string; on
                           <div>
                             <p className="mb-2 text-[10px] font-bold tracking-wider text-gray-500 uppercase">Full Description</p>
                             <p className="text-[11px] leading-relaxed text-slate-600">{row.description || 'No additional narrative provided for this record.'}</p>
-                            <button type="button" onClick={() => onNotice('Voucher prepared for printing.')} className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[10px] font-bold text-slate-600">
+                            <button type="button" onClick={() => onNotice('Voucher prepared for printing.')} className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-600">
                               <Printer className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Print Voucher
                             </button>
                           </div>
@@ -407,7 +407,7 @@ export function TransactionsTab({ accountId, onNotice }: { accountId: string; on
                 <div className="rounded-xl bg-emerald-50/60 p-2"><p className="text-[10px] font-bold tracking-wider text-emerald-700 uppercase">Inflow</p><p className="mt-0.5 text-xs font-bold text-emerald-700">{inflow ? formatMoney(row.amount) : '—'}</p></div>
                 <div className="rounded-xl bg-rose-50/60 p-2"><p className="text-[10px] font-bold tracking-wider text-rose-700 uppercase">Outflow</p><p className="mt-0.5 text-xs font-bold text-rose-700">{!inflow ? formatMoney(row.amount) : '—'}</p></div>
               </div>
-              <button type="button" onClick={() => setExpandedId(expanded ? '' : row.id)} className="inline-flex min-h-[44px] w-full items-center justify-between rounded-xl border border-slate-200 px-3 text-[11px] font-bold text-slate-600">
+              <button type="button" onClick={() => setExpandedId(expanded ? '' : row.id)} className="inline-flex w-full items-center justify-between rounded-lg border border-slate-200 px-2.5 py-1.5 text-[11px] font-bold text-slate-600">
                 View Details <ChevronDown className={cn('h-4 w-4 transition-transform', expanded && 'rotate-180')} aria-hidden="true" />
               </button>
               {expanded ? (
@@ -416,7 +416,7 @@ export function TransactionsTab({ accountId, onNotice }: { accountId: string; on
                   <div className="flex justify-between gap-3"><span className="text-gray-400">Category</span><CategoryBadge category={row.category} /></div>
                   <div className="flex justify-between gap-3"><span className="text-gray-400">Reference</span><span className="font-mono text-gray-700">{row.identifier}</span></div>
                   <p className="pt-1 italic text-gray-500">{row.description || 'No additional narrative provided.'}</p>
-                  <button type="button" onClick={() => onNotice('Voucher prepared for printing.')} className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 text-[11px] font-bold text-slate-600"><Printer className="h-3.5 w-3.5" aria-hidden="true" /> Print Voucher</button>
+                  <button type="button" onClick={() => onNotice('Voucher prepared for printing.')} className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-600"><Printer className="h-3.5 w-3.5" aria-hidden="true" /> Print Voucher</button>
                 </div>
               ) : null}
             </div>
@@ -502,16 +502,16 @@ export function PayablesTab({ onNotice }: { onNotice: Notice }) {
                 key={entry.label}
                 type="button"
                 onClick={() => { setFilter(entry.value); setPage(1) }}
-                className={cn('min-h-[36px] rounded-full px-3 text-[11px] font-semibold', filter === entry.value ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800')}
+                className={cn('rounded-lg px-2.5 py-1 text-[11px] font-semibold', filter === entry.value ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800')}
               >
                 {entry.label}
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => setCodesOpen(true)} className="inline-flex min-h-[44px] items-center rounded-full border border-slate-200 bg-white px-3 text-[11px] font-bold text-slate-600 sm:min-h-[38px]">
+          <button type="button" onClick={() => setCodesOpen(true)} className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600">
             <span className="hidden sm:inline">Expense Codes</span><span className="sm:hidden">Codes</span>
           </button>
-          <button type="button" onClick={() => setCreateOpen(true)} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#243062] px-3 text-[11px] font-bold text-white sm:min-h-[38px]">
+          <button type="button" onClick={() => setCreateOpen(true)} className="inline-flex items-center gap-1.5 rounded-lg bg-[#243062] px-2.5 py-1 text-[11px] font-bold text-white">
             <Plus className="h-3.5 w-3.5" aria-hidden="true" /><span className="hidden sm:inline">New Liability</span><span className="sm:hidden">New</span>
           </button>
           <FilterButton show={showFilters} onClick={() => setShowFilters((open) => !open)} />
@@ -585,8 +585,8 @@ export function PayablesTab({ onNotice }: { onNotice: Notice }) {
                 <div><p className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">Total Amount</p><p className="text-xs font-semibold text-gray-800">{formatMoney(row.totalAmount)}</p></div>
                 {row.status === 'CANCELLED' ? <span className="text-[10px] font-semibold text-gray-400">Cancelled</span> : row.balanceDue <= 0 ? <span className="text-[10px] font-semibold text-emerald-600">Settled</span> : (
                   <div className="flex gap-2">
-                    <button type="button" onClick={() => pay(row)} className="min-h-[44px] rounded-xl bg-[#243062] px-4 text-xs font-bold text-white">Pay</button>
-                    <button type="button" onClick={() => setCancelTarget(row)} className="min-h-[44px] min-w-[44px] rounded-xl border border-slate-200 text-rose-600"><X className="mx-auto h-4 w-4" aria-hidden="true" /></button>
+                    <button type="button" onClick={() => pay(row)} className="rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white">Pay</button>
+                    <button type="button" onClick={() => setCancelTarget(row)} className="h-8 w-8 rounded-lg border border-slate-200 text-rose-600"><X className="mx-auto h-4 w-4" aria-hidden="true" /></button>
                   </div>
                 )}
               </div>
@@ -669,10 +669,10 @@ export function DailyAuditTab({ onNotice }: { onNotice: Notice }) {
             <BareDate value={from} onChange={setFrom} label="Audit start date" />
             <ArrowRight className="h-3.5 w-3.5 text-gray-300" aria-hidden="true" />
             <BareDate value={to} onChange={setTo} label="Audit end date" />
-            <button type="button" onClick={() => { setFrom(ACCOUNTING_TODAY); setTo(ACCOUNTING_TODAY) }} title="Refresh audit" aria-label="Refresh audit" className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl bg-[#243062] text-white"><RefreshCw className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
+            <button type="button" onClick={() => { setFrom(ACCOUNTING_TODAY); setTo(ACCOUNTING_TODAY) }} title="Refresh audit" aria-label="Refresh audit" className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#243062] text-white"><RefreshCw className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
           </div>
           <FilterButton show={showFilters} onClick={() => setShowFilters((open) => !open)} />
-          <button type="button" onClick={() => onNotice('Audit PDF report downloaded.')} title="Download PDF Report" aria-label="Download PDF Report" className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500"><Printer className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
+          <button type="button" onClick={() => onNotice('Audit PDF report downloaded.')} title="Download PDF Report" aria-label="Download PDF Report" className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500"><Printer className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
         </div>
       </div>
 
@@ -724,7 +724,7 @@ export function DailyAuditTab({ onNotice }: { onNotice: Notice }) {
 
       <div className="rounded-2xl border border-amber-100 bg-amber-50/70 p-4">
         <h4 className="mb-2 flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-amber-700 uppercase"><WalletCards className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Non-Cash Settlements</h4>
-        <p className="text-[11px] leading-relaxed text-amber-800">Bills settled from wallet balance or payroll — no new cash received. Excluded from Cash Collected.</p>
+        <p className="text-[11px] leading-relaxed text-amber-800">Bills settled from wallet balance or payroll, with no new cash received. Excluded from Cash Collected.</p>
         {nonCash.length ? (
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {nonCash.map((row) => (
@@ -835,7 +835,7 @@ export function AgingTab({ onNotice }: { onNotice: Notice }) {
               key={entry}
               type="button"
               onClick={() => { setKind(entry); setShowAll(false) }}
-              className={cn('min-h-[36px] rounded-full px-4 text-[11px] font-semibold', kind === entry ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800')}
+              className={cn('rounded-lg px-2.5 py-1 text-[11px] font-semibold', kind === entry ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800')}
             >
               {entry === 'ar' ? 'Receivables' : 'Payables'}
             </button>
@@ -844,8 +844,8 @@ export function AgingTab({ onNotice }: { onNotice: Notice }) {
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-gray-500"><CalendarClock className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> as of {formatAccountingDate(asOf || ACCOUNTING_TODAY)}</span>
           <BareDate value={asOf} onChange={setAsOf} label="As of date" />
-          {asOf ? <button type="button" onClick={() => setAsOf('')} className="min-h-[40px] rounded-full border border-slate-200 bg-white px-3 text-[11px] font-semibold text-slate-500">Clear</button> : null}
-          <button type="button" onClick={() => onNotice('Aging report refreshed.')} title="Refresh aging report" aria-label="Refresh aging report" className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500"><RefreshCw className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
+          {asOf ? <button type="button" onClick={() => setAsOf('')} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500">Clear</button> : null}
+          <button type="button" onClick={() => onNotice('Aging report refreshed.')} title="Refresh aging report" aria-label="Refresh aging report" className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500"><RefreshCw className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
         </div>
       </div>
 
@@ -888,7 +888,7 @@ export function AgingTab({ onNotice }: { onNotice: Notice }) {
                   <td className="px-3 py-3"><AgingStatusPill status={row.status} /></td>
                   <td className="px-3 py-3 text-right text-[11px] font-bold text-gray-900 tabular-nums">{formatMoney(row.balance)}</td>
                 </tr>
-              )) : <tr><td colSpan={7} className="px-3 py-12 text-center text-xs text-gray-400">{kind === 'ar' ? 'No open receivables — everything is current.' : 'No open payables — everything is current.'}</td></tr>}
+              )) : <tr><td colSpan={7} className="px-3 py-12 text-center text-xs text-gray-400">{kind === 'ar' ? 'No open receivables. Everything is current.' : 'No open payables. Everything is current.'}</td></tr>}
             </tbody>
           </table>
         </div>
@@ -899,11 +899,11 @@ export function AgingTab({ onNotice }: { onNotice: Notice }) {
               <div className="mt-2 flex flex-wrap items-center gap-2"><span className={cn('rounded-full px-2 py-0.5 text-[10px] font-semibold', agingReportData[kind].buckets.find((bucket) => bucket.key === row.bucket)?.pill)}>{BUCKET_LABEL[row.bucket]} · {row.age}d</span><AgingStatusPill status={row.status} /></div>
               <p className="mt-1 text-[10px] text-gray-400">{formatAccountingDate(row.date)}</p>
             </div>
-          )) : <p className="py-10 text-center text-xs text-gray-400">{kind === 'ar' ? 'No open receivables — everything is current.' : 'No open payables — everything is current.'}</p>}
+          )) : <p className="py-10 text-center text-xs text-gray-400">{kind === 'ar' ? 'No open receivables. Everything is current.' : 'No open payables. Everything is current.'}</p>}
         </div>
         {report.details.length > 6 ? (
           <div className="border-t border-gray-100 p-3 text-center">
-            <button type="button" onClick={() => setShowAll((value) => !value)} className="min-h-[44px] rounded-full border border-slate-200 bg-white px-4 text-[11px] font-bold text-slate-600">
+            <button type="button" onClick={() => setShowAll((value) => !value)} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600">
               {showAll ? 'Show fewer' : `Show all ${report.details.length} rows`}
             </button>
           </div>
@@ -943,7 +943,7 @@ export function BankReconTab({ onNotice }: { onNotice: Notice }) {
       onNotice('Select an account and a CSV file.')
       return
     }
-    onNotice(`Statement STMT-2026-0313 uploaded — 0 auto-matched.`)
+    onNotice(`Statement STMT-2026-0313 uploaded: 0 auto-matched.`)
     setFileName('')
     setBankName('')
     setAccountNumber('')
@@ -991,7 +991,7 @@ export function BankReconTab({ onNotice }: { onNotice: Notice }) {
             <input value={bankName} onChange={(event) => setBankName(event.target.value)} placeholder="Bank name (optional)" aria-label="Bank name" className={fieldClass} />
             <input value={accountNumber} onChange={(event) => setAccountNumber(event.target.value)} placeholder="Account number" aria-label="Account number" className={fieldClass} />
             <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="PDF password (if locked)" aria-label="PDF password" className={fieldClass} />
-            <button type="submit" className="min-h-[44px] w-full rounded-xl bg-[#243062] text-[11px] font-bold text-white">Upload &amp; Auto-Match</button>
+            <button type="submit" className="w-full rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white">Upload &amp; Auto-Match</button>
           </form>
         </div>
         <div className={cn(card, 'p-4')}>
@@ -1033,8 +1033,8 @@ export function BankReconTab({ onNotice }: { onNotice: Notice }) {
                   <p className="mt-1 text-[10px] text-gray-500">{findInternalAccount(selected.internalAccountId)?.name} · {selected.bankName} · {selected.accountNumber} · {formatAccountingShortDate(selected.periodStart)} → {formatAccountingShortDate(selected.periodEnd)}</p>
                 </div>
                 <div className="flex gap-2">
-                  <button type="button" onClick={autoMatch} disabled={!unmatchedCount} className="min-h-[44px] rounded-xl border border-slate-200 bg-white px-3 text-[11px] font-bold text-slate-600 disabled:opacity-40">Auto-Match</button>
-                  <button type="button" onClick={() => onNotice('Statement confirmed and reconciliation posted.')} disabled={!balanced} title={!balanced ? 'Statement does not balance — resolve the lines before confirming.' : undefined} className="min-h-[44px] rounded-xl bg-[#243062] px-3 text-[11px] font-bold text-white disabled:opacity-40">Confirm</button>
+                  <button type="button" onClick={autoMatch} disabled={!unmatchedCount} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 disabled:opacity-40">Auto-Match</button>
+                  <button type="button" onClick={() => onNotice('Statement confirmed and reconciliation posted.')} disabled={!balanced} title={!balanced ? 'Statement does not balance. Resolve the lines before confirming.' : undefined} className="rounded-lg bg-[#243062] px-2.5 py-1 text-[11px] font-bold text-white disabled:opacity-40">Confirm</button>
                 </div>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -1051,8 +1051,8 @@ export function BankReconTab({ onNotice }: { onNotice: Notice }) {
                 ))}
               </div>
               <div className="mt-3 space-y-1 text-[11px]">
-                {balanced ? <p className="text-emerald-700">Statement balances — closing {formatMoney(selected.closingBalance)} equals opening + inflows − outflows.</p> : <p className="text-rose-600">Does not balance — variance {formatMoney(Math.abs(selected.openingBalance + selected.totalIn - selected.totalOut - selected.closingBalance))}. Confirm stays locked until the lines are fixed.</p>}
-                {unmatchedCount ? <p className="text-amber-700">{unmatchedCount} unmatched line(s) — charges and interest are journaled on Confirm.</p> : <p className="text-gray-500">{matched}/{selected.lines.length} lines matched — statement has no outstanding lines.</p>}
+                {balanced ? <p className="text-emerald-700">Statement balances: closing {formatMoney(selected.closingBalance)} equals opening + inflows − outflows.</p> : <p className="text-rose-600">Does not balance: variance {formatMoney(Math.abs(selected.openingBalance + selected.totalIn - selected.totalOut - selected.closingBalance))}. Confirm stays locked until the lines are fixed.</p>}
+                {unmatchedCount ? <p className="text-amber-700">{unmatchedCount} unmatched line(s), so charges and interest are journaled on Confirm.</p> : <p className="text-gray-500">{matched}/{selected.lines.length} lines matched, and the statement has no outstanding lines.</p>}
                 <p className="text-gray-500">{matched}/{selected.lines.length} lines matched {unmatchedCount ? 'so far.' : ''}</p>
               </div>
             </div>
@@ -1100,7 +1100,7 @@ export function BankReconTab({ onNotice }: { onNotice: Notice }) {
                     </div>
                   </div>
                 )) : <p className="py-10 text-center text-xs text-gray-400">No statement lines.</p>}
-                {!bankPayments.length ? <p className="text-[10px] text-gray-400">No settled payments found for {findInternalAccount(selected.internalAccountId)?.name} — manual matching needs at least one payment.</p> : null}
+                {!bankPayments.length ? <p className="text-[10px] text-gray-400">No settled payments found for {findInternalAccount(selected.internalAccountId)?.name}, and manual matching needs at least one payment.</p> : null}
               </div>
             </div>
           </>
@@ -1139,7 +1139,7 @@ function JournalCard({ entry, expanded, onToggle }: { entry: LedgerEntry; expand
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><Layers className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></span>
           <span className="min-w-0">
             <span className="block truncate font-mono text-[11px] font-bold text-gray-900">{entry.identifier || entry.id.slice(0, 8)} · {entry.postingType.replace(/_/g, ' ')}</span>
-            <span className="block truncate text-[10px] text-gray-400">{formatAccountingDate(entry.entryDate)} — {entry.sourceType}{entry.memo ? ` — ${entry.memo}` : ''}</span>
+            <span className="block truncate text-[10px] text-gray-400">{formatAccountingDate(entry.entryDate)}, {entry.sourceType}{entry.memo ? `, ${entry.memo}` : ''}</span>
           </span>
         </span>
         <span className="shrink-0 text-right"><span className="block text-xs font-bold text-gray-900 tabular-nums">{formatMoney(debit)}</span><span className="block text-[10px] text-gray-400">{entry.lines.length} lines</span></span>
@@ -1200,10 +1200,10 @@ export function GeneralLedgerTab({ onNotice }: { onNotice: Notice }) {
             <>
               <span className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">As of</span>
               <BareDate value={asOf} onChange={setAsOf} label="Trial balance as of" />
-              {asOf ? <button type="button" onClick={() => setAsOf('')} className="min-h-[40px] rounded-full border border-slate-200 bg-white px-3 text-[11px] font-semibold text-slate-500">Clear</button> : null}
+              {asOf ? <button type="button" onClick={() => setAsOf('')} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-500">Clear</button> : null}
             </>
           ) : null}
-          <button type="button" onClick={() => onNotice('General ledger refreshed.')} title="Refresh ledger" aria-label="Refresh ledger" className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500"><RefreshCw className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
+          <button type="button" onClick={() => onNotice('General ledger refreshed.')} title="Refresh ledger" aria-label="Refresh ledger" className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500"><RefreshCw className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
         </div>
       </div>
 
@@ -1212,7 +1212,7 @@ export function GeneralLedgerTab({ onNotice }: { onNotice: Notice }) {
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-gray-100 px-4 py-3">
             <div>
               <h3 className="text-sm font-bold text-gray-900">Trial Balance</h3>
-              <p className="mt-1 max-w-[70ch] text-[10px] leading-relaxed text-gray-500">Summary of all GL accounts — Debit and Credit columns show absolute amounts. Balance is type-aware: positive = normal for the account type, negative (red) = abnormal.</p>
+              <p className="mt-1 max-w-[70ch] text-[10px] leading-relaxed text-gray-500">Summary of all GL accounts. Debit and Credit columns show absolute amounts. Balance is type-aware: positive = normal for the account type, negative (red) = abnormal.</p>
             </div>
             <BalanceBadge balanced={ledgerTrial.balanced} />
           </div>
@@ -1232,7 +1232,7 @@ export function GeneralLedgerTab({ onNotice }: { onNotice: Notice }) {
                       <td className="px-3 py-3 text-right text-[11px] font-bold text-blue-700 tabular-nums">{row.balance < 0 ? '-' : '+'}{formatMoney(Math.abs(row.balance))} {abnormal ? <span className="ml-1 rounded bg-rose-50 px-1 text-[9px] font-semibold text-rose-600">Abnormal</span> : null}</td>
                     </tr>
                   )
-                }) : <tr><td colSpan={6} className="px-3 py-12 text-center text-xs text-gray-400">No entries yet — journal entries appear here once money movements post.</td></tr>}
+                }) : <tr><td colSpan={6} className="px-3 py-12 text-center text-xs text-gray-400">No entries yet. Journal entries appear here once money movements post.</td></tr>}
                 {ledgerTrial.rows.length ? <tr className="bg-slate-900"><td colSpan={3} className="px-3 py-3 text-[11px] font-bold text-white">Totals</td><td className="px-3 py-3 text-right text-[11px] font-bold text-white tabular-nums">{formatMoney(totals.debit)}</td><td className="px-3 py-3 text-right text-[11px] font-bold text-white tabular-nums">{formatMoney(totals.credit)}</td><td className="px-3 py-3 text-right text-[11px] font-bold text-white tabular-nums">{formatMoney(totals.balance)}</td></tr> : null}
               </tbody>
             </table>
@@ -1254,7 +1254,7 @@ export function GeneralLedgerTab({ onNotice }: { onNotice: Notice }) {
         <div className={cn(card, 'p-4')}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div><h3 className="text-sm font-bold text-gray-900">Journal Entries</h3><p className="mt-0.5 text-[10px] text-gray-400">{ledgerEntries.length} total</p></div>
-            <button type="button" onClick={() => setNewEntryOpen(true)} className="min-h-[44px] rounded-xl bg-[#243062] px-3 text-[11px] font-bold text-white">New Entry</button>
+            <button type="button" onClick={() => setNewEntryOpen(true)} className="rounded-lg bg-[#243062] px-2.5 py-1 text-[11px] font-bold text-white">New Entry</button>
           </div>
           <div className="mt-4 space-y-2">
             {visibleEntries.length ? visibleEntries.map((entry) => <JournalCard key={entry.id} entry={entry} expanded={expandedId === entry.id} onToggle={() => setExpandedId(expandedId === entry.id ? '' : entry.id)} />) : <p className="py-12 text-center text-xs text-gray-400">No journal entries yet.</p>}
@@ -1272,14 +1272,14 @@ export function GeneralLedgerTab({ onNotice }: { onNotice: Notice }) {
       {view === 'assertion' ? (
         <div className={cn(card, 'p-4')}>
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div><h3 className="text-sm font-bold text-gray-900">Ledger Assertion — ledger vs bills</h3><p className="mt-0.5 text-[10px] text-gray-400">Glance check across the ledger and the billing register.</p></div>
+            <div><h3 className="text-sm font-bold text-gray-900">Ledger Assertion: ledger vs bills</h3><p className="mt-0.5 text-[10px] text-gray-400">Glance check across the ledger and the billing register.</p></div>
             <BalanceBadge balanced={ledgerAssertion.balanced} />
           </div>
           <div className="mt-4 grid gap-3 md:grid-cols-2">
             <div className="rounded-xl border border-gray-100 p-3"><p className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">GL Balance Check</p><div className="mt-2 space-y-1 text-[11px]"><p className="flex justify-between"><span className="text-gray-500">Total Debits <span className="text-gray-400">· {ledgerAssertion.entryCount} entries</span></span><span className="font-bold text-gray-900">{formatMoney(ledgerAssertion.totalDebits)}</span></p><p className="flex justify-between"><span className="text-gray-500">Total Credits <span className="text-gray-400">· must equal debits</span></span><span className="font-bold text-gray-900">{formatMoney(ledgerAssertion.totalCredits)}</span></p></div></div>
-            <div className="rounded-xl border border-gray-100 p-3"><p className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">Revenue &amp; Cash</p><div className="mt-2 space-y-1 text-[11px]"><p className="flex justify-between"><span className="text-gray-500">Revenue in Ledger <span className="text-gray-400">· Patient + Insurance Revenue</span></span><span className="font-bold text-gray-900">{formatMoney(ledgerAssertion.revenueInLedger)}</span></p><p className="flex justify-between"><span className="text-gray-500">Cash Collected (Bills) <span className="text-gray-400">· PAID billing items total</span></span><span className="font-bold text-gray-900">{formatMoney(ledgerAssertion.cashCollected)}</span></p><p className="flex justify-between"><span className="text-gray-500">Waivers (Contra-Revenue) <span className="text-gray-400">· DR 4300 — reduces revenue</span></span><span className="font-bold text-rose-600">-{formatMoney(ledgerAssertion.waivers)}</span></p></div></div>
+            <div className="rounded-xl border border-gray-100 p-3"><p className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">Revenue &amp; Cash</p><div className="mt-2 space-y-1 text-[11px]"><p className="flex justify-between"><span className="text-gray-500">Revenue in Ledger <span className="text-gray-400">· Patient + Insurance Revenue</span></span><span className="font-bold text-gray-900">{formatMoney(ledgerAssertion.revenueInLedger)}</span></p><p className="flex justify-between"><span className="text-gray-500">Cash Collected (Bills) <span className="text-gray-400">· PAID billing items total</span></span><span className="font-bold text-gray-900">{formatMoney(ledgerAssertion.cashCollected)}</span></p><p className="flex justify-between"><span className="text-gray-500">Waivers (Contra-Revenue) <span className="text-gray-400">· DR 4300, reduces revenue</span></span><span className="font-bold text-rose-600">-{formatMoney(ledgerAssertion.waivers)}</span></p></div></div>
             <div className="rounded-xl border border-gray-100 p-3"><p className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">Liabilities</p><div className="mt-2 space-y-1 text-[11px]"><p className="flex justify-between"><span className="text-gray-500">Trade Payables (AP 2000) <span className="text-gray-400">· Supplier invoices, procurement</span></span><span className="font-bold text-gray-900">{formatMoney(ledgerAssertion.tradePayables)}</span></p><p className="flex justify-between"><span className="text-gray-500">Payroll Liabilities (2100) <span className="text-gray-400">· Salary obligations</span></span><span className="font-bold text-gray-900">{formatMoney(ledgerAssertion.payrollLiabilities)}</span></p></div></div>
-            <div className="rounded-xl border border-gray-100 p-3"><p className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">Revenue ↔ Bills drift</p><p className="mt-2 text-[11px] leading-relaxed text-gray-600">{ledgerAssertion.revenueInLedger === ledgerAssertion.patientInsuranceRevenue ? 'Ledger revenue matches billed revenue — no drift.' : 'Drift is expected for pre-GL legacy records, HMO settlements, and timing differences. It is an audit indicator, not an error.'}</p></div>
+            <div className="rounded-xl border border-gray-100 p-3"><p className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">Revenue ↔ Bills drift</p><p className="mt-2 text-[11px] leading-relaxed text-gray-600">{ledgerAssertion.revenueInLedger === ledgerAssertion.patientInsuranceRevenue ? 'Ledger revenue matches billed revenue, no drift.' : 'Drift is expected for pre-GL legacy records, HMO settlements, and timing differences. It is an audit indicator, not an error.'}</p></div>
           </div>
           {ledgerAssertion.tradePayables > 0 && ledgerAssertion.payrollLiabilities > 0 ? (
             <div className="mt-3 rounded-xl border border-indigo-100 bg-indigo-50/60 p-3">

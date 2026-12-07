@@ -691,17 +691,16 @@ export function MessagingDock() {
     and `bottom: 72px` on phones so it clears that app's bottom dock before
     handing over to `1.5rem` at the width the dock disappears.
     Mounted once by the /demo shell rather than per screen, so it is never
-    absent on one screen and doubled on another. It opens nothing: /demo has no
-    clinician on the other end, so the click is handed the caller's own
-    "outside the preview" navigation rather than a staged conversation. */
-export function MessagingFab({ onOpen }: { onOpen: () => void }) {
+    absent on one screen and doubled on another. It opens the static chatbox;
+    the unread count comes from the same fixture the chatbox reads. */
+export function MessagingFab({ onOpen, unread = 0 }: { onOpen: () => void; unread?: number }) {
   return (
     <button
       type="button"
       data-testid="messaging-fab"
       onClick={onOpen}
-      aria-label="Messaging is outside the interactive preview"
-      title="Messaging is outside the interactive preview"
+      aria-label="Open messaging preview"
+      title="Open messaging preview"
       className="fixed right-6 bottom-[72px] z-[600] flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white py-2 pr-2.5 pl-3 shadow-[0_-10px_30px_rgba(15,23,42,0.14)] transition-transform hover:scale-[1.02] md:bottom-6"
     >
       <span className="relative shrink-0">
@@ -709,9 +708,11 @@ export function MessagingFab({ onOpen }: { onOpen: () => void }) {
           {previewUser.initials}
         </span>
         <span className="absolute right-0 bottom-0 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
-        <span className="absolute -top-1.5 -left-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white ring-2 ring-white shadow-sm">
-          3
-        </span>
+        {unread > 0 ? (
+          <span className="absolute -top-1.5 -left-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold text-white ring-2 ring-white shadow-sm">
+            {unread > 99 ? '99+' : unread}
+          </span>
+        ) : null}
       </span>
       <span className="hidden text-sm font-semibold whitespace-nowrap text-slate-700 sm:block">
         messaging
@@ -728,7 +729,9 @@ export function MessagingFab({ onOpen }: { onOpen: () => void }) {
 export function EncounterFrame({ hideActions = false }: { hideActions?: boolean }) {
   return (
     <div className="relative flex h-full overflow-hidden bg-gray-50 text-left">
-      <AppSidebar />
+      {/* The hero is a picture of the product, not the product: pin the rail
+          icon-only so hovering or clicking cannot resize the marketing mock. */}
+      <AppSidebar staticCollapsed />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar />
         <main className="min-w-0 flex-1 overflow-hidden bg-white">

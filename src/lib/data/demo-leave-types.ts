@@ -1,6 +1,6 @@
 /* Leave-type register for the preview's HR screens. Field names and status
    values follow the shipped Southward Leave Type Management page. Every VALUE
-   is synthetic — no entitlement here belongs to a real facility policy
+   is synthetic; no entitlement here belongs to a real facility policy
    (AGENTS.md rule 8, NDPA 2023). */
 
 export type LeaveTypeRecord = {

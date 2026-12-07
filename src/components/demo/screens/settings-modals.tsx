@@ -58,14 +58,14 @@ export function MdsReportModal({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[44px] rounded-xl border border-slate-200 bg-white px-4 text-xs font-bold text-slate-600 hover:bg-slate-50"
+            className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-bold text-slate-600 hover:bg-slate-50"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="min-h-[44px] rounded-xl bg-[#243062] px-4 text-xs font-bold text-white hover:bg-[#1b254c]"
+            className="rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#1b254c]"
           >
             {mdsReport.confirm}
           </button>

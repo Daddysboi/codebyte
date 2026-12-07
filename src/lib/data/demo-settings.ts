@@ -101,7 +101,7 @@ export const SECURITY_NOTES = [
 export const mdsReport = {
   title: 'MDS Executive Dashboard',
   subtitle: 'Weekly Medical Data Summary',
-  copy: 'Generates the weekly Medical Data Summary for the Medical Director — financial trends, clinical volumes, and facility occupancy for the last 7 days.',
+  copy: 'Generates the weekly Medical Data Summary for the Medical Director: financial trends, clinical volumes, and facility occupancy for the last 7 days.',
   schedule: 'Automated Sundays @ 8PM',
   cta: 'Send Report Now',
   modalTitle: 'Send MDS Report',

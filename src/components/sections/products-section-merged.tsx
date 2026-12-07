@@ -10,23 +10,36 @@ export function ProductsSectionMerged() {
     <section id="products" className="section-y">
       <div className="container-page">
         <div className="max-w-[640px]">
-          <p className="mb-5 font-mono text-label text-accent uppercase">
+          <p
+            data-reveal="pending"
+            className="mb-5 font-mono text-label text-accent uppercase group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+          >
             Products
           </p>
-          <h2 className="text-section font-semibold text-balance text-ink">
+          <h2
+            data-reveal="pending"
+            style={{ animationDelay: '80ms' }}
+            className="text-section font-semibold text-balance text-ink group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+          >
             Two products. One record.
           </h2>
-          <p className="mt-5 max-w-[460px] text-lead text-muted">
+          <p
+            data-reveal="pending"
+            style={{ animationDelay: '160ms' }}
+            className="mt-5 max-w-[460px] text-lead text-muted group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+          >
             Lab, pharmacy, radiology. And the claim that pays for it.
           </p>
         </div>
 
         <div className="mt-14 grid grid-cols-2 gap-5 max-[900px]:grid-cols-1">
-          {products.map((product) => (
+          {products.map((product, index) => (
             <a
               key={product.name}
               href={product.href ?? '/contact'}
-              className="group relative flex flex-col overflow-hidden rounded-xl border border-line bg-surface p-6 shadow-card transition-colors duration-300 hover:border-accent/25"
+              data-reveal="pending"
+              style={{ animationDelay: `${index * 100}ms` }}
+              className="group relative flex flex-col overflow-hidden rounded-xl border border-line bg-surface p-6 shadow-card transition-colors duration-300 hover:border-accent/25 group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-card-rise"
             >
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <h3 className="text-subtitle leading-snug font-semibold text-ink transition-colors duration-300 group-hover:text-accent">
@@ -46,14 +59,6 @@ export function ProductsSectionMerged() {
                 {product.href === '/demo' ? 'Open the demo' : 'Join the waitlist'}
                 <Arrow className="transition-transform duration-300 group-hover:translate-x-0.5" />
               </span>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-16 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                style={{
-                  background:
-                    'radial-gradient(closest-side, color-mix(in srgb, var(--c-amber) 22%, transparent), transparent)',
-                }}
-              />
             </a>
           ))}
         </div>

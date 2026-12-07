@@ -12,7 +12,7 @@ import { ButtonLink } from '@/components/ui/button-link'
  */
 const facts = [
   {
-    value: '₦150,000',
+    value: '₦90,000',
     unit: 'per month',
     label: 'Single site, no setup fee',
     body: 'Charting, billing, claims and offline capture.',
@@ -30,13 +30,24 @@ export function PricingTeaser() {
     <section id="pricing" className="section-y bg-amber-50/20">
       <div className="container-page">
         <div className="max-w-[680px]">
-          <p className="mb-5 font-mono text-label text-accent uppercase">
+          <p
+            data-reveal="pending"
+            className="mb-5 font-mono text-label text-accent uppercase group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+          >
             What it costs
           </p>
-          <h2 className="text-section font-semibold text-balance text-ink">
-            Run the ward paperless for ₦150,000 a month.
+          <h2
+            data-reveal="pending"
+            style={{ animationDelay: '80ms' }}
+            className="text-section font-semibold text-balance text-ink group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+          >
+            Run the ward paperless for ₦90,000 a month.
           </h2>
-          <p className="mt-5 max-w-[520px] text-lead text-muted text-pretty">
+          <p
+            data-reveal="pending"
+            style={{ animationDelay: '160ms' }}
+            className="mt-5 max-w-[520px] text-lead text-muted text-pretty group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+          >
             The invoice is the record the doctor charted in. No setup fee, no
             minimum term.
           </p>
@@ -46,7 +57,9 @@ export function PricingTeaser() {
           {facts.map((fact, index) => (
             <div
               key={fact.label}
-              className="relative flex flex-col overflow-hidden rounded-xl border border-line bg-white p-7 max-[650px]:w-[82%] max-[650px]:shrink-0 max-[650px]:snap-start max-[650px]:p-6"
+              data-reveal="pending"
+              style={{ animationDelay: `${index * 100}ms` }}
+              className="relative flex flex-col overflow-hidden rounded-xl border border-line bg-white p-7 max-[650px]:w-[82%] max-[650px]:shrink-0 max-[650px]:snap-start max-[650px]:p-6 group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-card-rise"
             >
               <span
                 aria-hidden="true"

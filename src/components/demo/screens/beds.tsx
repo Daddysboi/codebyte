@@ -215,7 +215,7 @@ export function BedsScreen() {
     <div className={cn('mx-auto max-w-7xl min-h-[100dvh] space-y-6 px-4 pt-6 pb-24 md:p-6 md:pb-6', prod.font)}>
       {notice ? (
         <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
-          <span>{notice} is outside this preview — nothing was saved and no facility record changed.</span>
+          <span>{notice} is outside this preview. Nothing was saved and no facility record changed.</span>
           <button type="button" onClick={() => setNotice(null)} className="shrink-0 font-semibold text-[#243062]">Dismiss</button>
         </div>
       ) : null}
@@ -245,7 +245,7 @@ export function BedsScreen() {
             title="Toggle filters"
             aria-label={showFilters ? 'Hide filters' : 'Show filters'}
             aria-expanded={showFilters}
-            className="inline-flex h-11 min-h-[44px] w-11 min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white shadow-sm sm:hidden"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white shadow-sm sm:hidden"
           >
             <Settings2 className={cn('h-4 w-4', showFilters ? 'text-blue-600' : 'text-gray-400')} strokeWidth={2} aria-hidden="true" />
           </button>
@@ -376,14 +376,14 @@ export function BedsScreen() {
               Are you sure you want to delete bed "{deleteBed.bedNumber}"? This action cannot be undone.
             </p>
             <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-end">
-              <button type="button" onClick={() => setDeleteId(null)} className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-gray-200 px-4 text-sm font-bold text-gray-600">Cancel</button>
+              <button type="button" onClick={() => setDeleteId(null)} className="inline-flex items-center justify-center rounded-lg border border-gray-200 px-3 py-1.5 text-[11px] font-bold text-gray-600">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
                   setNotice(`Deleting bed ${deleteBed.bedNumber}`)
                   setDeleteId(null)
                 }}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-red-600 px-4 text-sm font-bold text-white hover:bg-red-700"
+                className="inline-flex items-center justify-center rounded-lg bg-red-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-red-700"
               >
                 Delete
               </button>

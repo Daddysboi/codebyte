@@ -73,10 +73,10 @@ export type FooterColumn = FooterGroup[]
  */
 export const navProducts: NavProduct[] = [
   {
-    name: 'Carebyte',
+    name: 'CareByte by CodeByte',
     href: '/demo',
     description:
-      'Hospital system for Nigerian hospitals. Register patients, bill correctly, manage pharmacy and stock — all in one place.',
+      'Hospital system for Nigerian hospitals. Register patients, bill correctly, manage pharmacy and stock, all in one place.',
     icon: 'Stethoscope',
   },
   {
@@ -209,7 +209,7 @@ export const footerColumns: FooterColumn[] = [
     {
       heading: 'Platform',
       links: [
-        { label: 'CodeByte EMR', href: 'https://codebyte.ng/' },
+        { label: 'CareByte by CodeByte', href: 'https://codebyte.ng/' },
         { label: 'ClaimsByte', comingSoon: true },
         { label: 'Watch the walkthrough', href: '/watch' },
         { label: 'Pricing', href: '/pricing' },

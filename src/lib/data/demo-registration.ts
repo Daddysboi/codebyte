@@ -1,7 +1,7 @@
 /* Patient registration roster for the preview. Every value is generated from a
    fixed seed off the arrays below, so the page is byte-stable across builds and
    stable between server and client. No field corresponds to a real person,
-   facility, insurer or government scheme — see AGENTS.md rule 8 and the
+   facility, insurer or government scheme; see AGENTS.md rule 8 and the
    "synthetic records" note in the demo shell. The NIN and MRN shapes are
    realistic so the table reads correctly, but the digits are not issued. */
 

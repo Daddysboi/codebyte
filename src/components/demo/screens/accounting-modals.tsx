@@ -31,7 +31,7 @@ import {
   type ExpenseCode,
 } from '@/lib/data/demo-accounting'
 
-const HELD = 'This is outside this preview — nothing was saved and no accounting record changed.'
+const HELD = 'This is outside this preview. Nothing was saved and no accounting record changed.'
 
 export function AccountingNotice({ text, onDismiss }: { text: string; onDismiss: () => void }) {
   return (
@@ -177,8 +177,8 @@ export function FundAccountModal({
           </label>
         </div>
         <div className="flex shrink-0 flex-col gap-2 border-t border-gray-100 px-5 py-4 sm:flex-row sm:justify-end md:px-6">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Cancel</button>
-          <button type="submit" className="min-h-[44px] rounded-xl bg-[#243062] px-4 text-sm font-bold text-white">Confirm Funding</button>
+          <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Cancel</button>
+          <button type="submit" className="rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white">Confirm Funding</button>
         </div>
       </form>
     </ModalShell>
@@ -237,8 +237,8 @@ export function AddAccountModal({
           </label>
         </div>
         <div className="flex shrink-0 flex-col gap-2 border-t border-gray-100 px-5 py-4 sm:flex-row sm:justify-end md:px-6">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Cancel</button>
-          <button type="submit" className="min-h-[44px] rounded-xl bg-[#243062] px-4 text-sm font-bold text-white">Create Account</button>
+          <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Cancel</button>
+          <button type="submit" className="rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white">Create Account</button>
         </div>
       </form>
     </ModalShell>
@@ -343,10 +343,10 @@ export function CreatePayableModal({
               <option value="">e.g. INT</option>
               {expenseCodes.filter((code) => code.active).map((code) => (
                 <option key={code.id} value={code.code}>
-                  {code.code} — {code.name} — {code.category} (GL {code.glAccountCode})
+                  {code.code}, {code.name}, {code.category} (GL {code.glAccountCode})
                 </option>
               ))}
-              <option value="OTHER">Locked to OTHER (Miscellaneous / Unclassified) — matches exactly to avoid unrecognized codes</option>
+              <option value="OTHER">Locked to OTHER (Miscellaneous / Unclassified), matches exactly to avoid unrecognized codes</option>
             </select>
           </label>
           <label className="flex items-center gap-2 text-xs font-semibold text-gray-700">
@@ -394,8 +394,8 @@ export function CreatePayableModal({
           </div>
         </div>
         <div className="flex shrink-0 flex-col gap-2 border-t border-gray-100 px-5 py-4 sm:flex-row sm:justify-end md:px-6">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Cancel</button>
-          <button type="submit" className="min-h-[44px] rounded-xl bg-[#243062] px-4 text-sm font-bold text-white">Create Payable</button>
+          <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Cancel</button>
+          <button type="submit" className="rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white">Create Payable</button>
         </div>
       </form>
     </ModalShell>
@@ -494,8 +494,8 @@ export function ExpenseCodesModal({
             <label className="flex items-center gap-2 text-xs font-semibold text-gray-700"><input type="checkbox" checked={active} onChange={(event) => setActive(event.target.checked)} className="h-4 w-4" /> Active</label>
           </div>
           <div className="flex gap-2">
-            {editing ? <button type="button" onClick={reset} className="min-h-[44px] rounded-xl border border-gray-200 px-4 text-xs font-bold text-gray-600">Cancel edit</button> : null}
-            <button type="submit" className="min-h-[44px] rounded-xl bg-[#243062] px-4 text-xs font-bold text-white">{editing ? 'Save changes' : 'Create code'}</button>
+            {editing ? <button type="button" onClick={reset} className="rounded-lg border border-gray-200 px-3 py-1.5 text-[11px] font-bold text-gray-600">Cancel edit</button> : null}
+            <button type="submit" className="rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white">{editing ? 'Save changes' : 'Create code'}</button>
           </div>
 
           <div className="border-t border-gray-100 pt-4">
@@ -604,8 +604,8 @@ export function PaymentMethodModal({
           </div>
         </div>
         <div className="flex shrink-0 flex-col gap-2 border-t border-gray-100 px-5 py-4 sm:flex-row sm:justify-end md:px-6">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Cancel</button>
-          <button type="submit" className="min-h-[44px] rounded-xl bg-[#243062] px-4 text-sm font-bold text-white">Confirm</button>
+          <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Cancel</button>
+          <button type="submit" className="rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white">Confirm</button>
         </div>
       </form>
     </ModalShell>
@@ -674,8 +674,8 @@ export function PayrollDisbursementModal({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-[10px] font-bold tracking-wider text-gray-400 uppercase">Employee Allocations</p>
             <div className="flex gap-2">
-              <button type="button" onClick={() => setAllocations(Object.fromEntries(payrollAllocations.map((entry) => [entry.id, String(entry.balance)])))} className="min-h-[44px] rounded-xl border border-gray-200 px-3 text-[10px] font-bold text-gray-600">Full Settlement</button>
-              <button type="button" onClick={() => setAllocations({})} className="min-h-[44px] rounded-xl border border-gray-200 px-3 text-[10px] font-bold text-gray-600">Clear</button>
+              <button type="button" onClick={() => setAllocations(Object.fromEntries(payrollAllocations.map((entry) => [entry.id, String(entry.balance)])))} className="rounded-lg border border-gray-200 px-2.5 py-1 text-[10px] font-bold text-gray-600">Full Settlement</button>
+              <button type="button" onClick={() => setAllocations({})} className="rounded-lg border border-gray-200 px-2.5 py-1 text-[10px] font-bold text-gray-600">Clear</button>
             </div>
           </div>
           <div className="hidden overflow-x-auto rounded-xl border border-gray-200 md:block">
@@ -719,8 +719,8 @@ export function PayrollDisbursementModal({
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100"><div className="h-full bg-[#243062]" style={{ width: `${percent}%` }} /></div>
           </div>
           <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
-            <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Cancel</button>
-            <button type="submit" className="min-h-[44px] rounded-xl bg-[#243062] px-4 text-sm font-bold text-white">Complete Disbursement</button>
+            <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Cancel</button>
+            <button type="submit" className="rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white">Complete Disbursement</button>
           </div>
         </div>
       </form>
@@ -767,8 +767,8 @@ export function CancelPayableModal({
           <p className="font-mono text-[10px] text-gray-400">{payable.identifier}</p>
         </div>
         <div className="flex shrink-0 flex-col gap-2 border-t border-gray-100 px-5 py-4 sm:flex-row sm:justify-end md:px-6">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Go Back</button>
-          <button type="submit" disabled={!reason.trim()} className="min-h-[44px] rounded-xl bg-red-600 px-4 text-sm font-bold text-white disabled:opacity-50">Cancel Payable</button>
+          <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Go Back</button>
+          <button type="submit" disabled={!reason.trim()} className="rounded-lg bg-red-600 px-3 py-1.5 text-[11px] font-bold text-white disabled:opacity-50">Cancel Payable</button>
         </div>
       </form>
     </ModalShell>
@@ -861,7 +861,7 @@ export function NewJournalModal({
               </div>
             ))}
           </div>
-          <button type="button" onClick={() => setLines((prev) => [...prev, { id: Math.max(0, ...prev.map((line) => line.id)) + 1, account: '', drCr: 'Dr', amount: '', memo: '' }])} className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-gray-200 px-3 text-xs font-bold text-gray-600">
+          <button type="button" onClick={() => setLines((prev) => [...prev, { id: Math.max(0, ...prev.map((line) => line.id)) + 1, account: '', drCr: 'Dr', amount: '', memo: '' }])} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-2.5 py-1 text-[11px] font-bold text-gray-600">
             <Plus className="h-3.5 w-3.5" aria-hidden="true" /> Add line
           </button>
           <div className="flex flex-wrap items-center gap-3 rounded-xl bg-gray-50 px-3 py-2 text-xs">
@@ -875,8 +875,8 @@ export function NewJournalModal({
           </div>
         </div>
         <div className="flex shrink-0 flex-col gap-2 border-t border-gray-100 px-5 py-4 sm:flex-row sm:justify-end md:px-6">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Cancel</button>
-          <button type="submit" className="min-h-[44px] rounded-xl bg-[#243062] px-4 text-sm font-bold text-white">Post Entry</button>
+          <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Cancel</button>
+          <button type="submit" className="rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white">Post Entry</button>
         </div>
       </form>
     </ModalShell>

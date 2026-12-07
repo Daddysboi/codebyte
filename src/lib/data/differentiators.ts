@@ -56,7 +56,7 @@ export const differentiators: Differentiator[] = [
     name: 'Claims built on the clinical record',
     summary:
       'Coding, submission and reconciliation derive from the encounter rather than being keyed in afterwards.',
-    edge: 'Claims modules are usually a separate product fed by an export, so the coding and the clinical note can disagree — which is the most common cause of a declined line item.',
+    edge: 'Claims modules are usually a separate product fed by an export, so the coding and the clinical note can disagree, which is the most common cause of a declined line item.',
     demonstrable:
       'Take a rejected claim and show the encounter data that produced it, correct the coding, and re-submit with a tracked state.',
     verified: false,

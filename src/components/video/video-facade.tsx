@@ -42,7 +42,7 @@ export function VideoFacade({
   return (
     <div
       className={cn(
-        'relative aspect-video overflow-hidden rounded-xl border border-line bg-deep shadow-card',
+        'relative aspect-video overflow-hidden rounded-xl bg-deep shadow-lift',
         className,
       )}
     >

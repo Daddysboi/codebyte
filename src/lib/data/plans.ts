@@ -38,7 +38,7 @@ export const plans: Plan[] = [
     slug: 'single-site',
     name: 'Single site',
     audience: 'One clinic, specialist practice or single-department unit',
-    price: '₦150,000',
+    price: '₦90,000',
     priceUnit: 'per month',
     pitch:
       'No setup fee, no lock-in minimum. The whole platform switched on from day one.',

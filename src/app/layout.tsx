@@ -47,17 +47,17 @@ export const metadata: Metadata = {
     // Software for Nigeria", which described CareByte and made CodeByte sound
     // like a single EMR tool — the two are different things, and a tab that
     // says "EMR" is a tab every competitor's can also say.
-    default: 'CodeByte — Hospital care technology, built in Nigeria',
+    default: 'CodeByte | CareByte by CodeByte, built in Nigeria',
     template: '%s | CodeByte',
   },
   description:
-    'CodeByte builds care technology for hospitals: CareByte, the offline-first encounter EMR, and ClaimsByte for HMO claims. HL7 FHIR R4.',
+    'CodeByte builds care technology for hospitals: CareByte by CodeByte, the offline-first encounter EMR, and ClaimsByte for HMO claims. HL7 FHIR R4.',
   applicationName: 'CodeByte',
   keywords: [
     'care technology Nigeria',
     'hospital technology company Nigeria',
     'EMR software Nigeria',
-    'CareByte EMR',
+    'CareByte by CodeByte EMR',
     'ClaimsByte',
     'hospital management system Nigeria',
     'electronic medical records Nigeria',
@@ -76,23 +76,23 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: 'CodeByte',
     locale: 'en_NG',
-    title: 'CodeByte — Hospital care technology, built in Nigeria',
+    title: 'CodeByte | CareByte by CodeByte, built in Nigeria',
     description:
-      'CareByte, the offline-first encounter EMR, and ClaimsByte for HMO claims. Built in Nigeria.',
+      'CareByte by CodeByte, the offline-first encounter EMR, and ClaimsByte for HMO claims. Built in Nigeria.',
     images: [
       {
         url: '/og.png',
         width: 1200,
         height: 630,
-        alt: 'CodeByte — hospital care technology, built in Nigeria',
+        alt: 'CodeByte | CareByte by CodeByte, hospital care technology',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'CodeByte — Hospital care technology, built in Nigeria',
+    title: 'CodeByte | CareByte by CodeByte, built in Nigeria',
     description:
-      'CareByte, the offline-first encounter EMR, and ClaimsByte for HMO claims. Built in Nigeria.',
+      'CareByte by CodeByte, the offline-first encounter EMR, and ClaimsByte for HMO claims. Built in Nigeria.',
     images: ['/og.png'],
   },
   robots: {
@@ -109,12 +109,6 @@ export const metadata: Metadata = {
         sizes: '32x32',
         type: 'image/png',
         media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-codebyte-dark-32.png',
-        sizes: '32x32',
-        type: 'image/png',
-        media: '(prefers-color-scheme: dark)',
       },
       { url: '/icon-codebyte.svg', type: 'image/svg+xml' },
       { url: '/icon-codebyte-192.png', sizes: '192x192', type: 'image/png' },

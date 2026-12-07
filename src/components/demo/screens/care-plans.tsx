@@ -5,7 +5,6 @@ import {
   Building2,
   Download,
   Edit2,
-  ExternalLink,
   FileText,
   Info,
   Percent,
@@ -18,7 +17,6 @@ import {
   X,
   XCircle,
 } from 'lucide-react'
-import type { DemoNav } from '@/components/demo/screens/clinical'
 import { prod } from '@/components/demo/ui'
 import { cn } from '@/lib/utils'
 import {
@@ -37,7 +35,7 @@ import {
   type InsuranceDocument,
 } from '@/lib/data/demo-care-plans'
 
-const HELD = 'This is outside this preview — nothing was saved and no care plan changed.'
+const HELD = 'This is outside this preview. Nothing was saved and no care plan changed.'
 
 const card = 'rounded-2xl border border-slate-200 bg-white shadow-sm'
 const fieldLabel = 'mb-1 block text-[10px] font-bold tracking-wider text-gray-500 uppercase'
@@ -124,10 +122,10 @@ function ClaimsByteSwitch({
       onClick={onToggle}
       title={
         enabled
-          ? 'ClaimsByte enabled — HMO auto-submits pre-auths'
+          ? 'ClaimsByte enabled: HMO auto-submits pre-auths'
           : hasCode
-            ? 'ClaimsByte disabled — click to enable'
-            : 'No ClaimsByte payer code set — ClaimsByte cannot be enabled for this HMO'
+            ? 'ClaimsByte disabled, click to enable'
+            : 'No ClaimsByte payer code set, so ClaimsByte cannot be enabled for this HMO'
       }
       className={cn(
         'relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg',
@@ -290,7 +288,7 @@ function HmoInsuranceTab({
         return row.claimsbytePayerCode ? (
           <span className="font-mono text-[10px] font-bold text-gray-700">{row.claimsbytePayerCode}</span>
         ) : (
-          <span className="text-gray-300" title="No ClaimsByte payer code set — ClaimsByte cannot be enabled for this HMO">—</span>
+          <span className="text-gray-300" title="No ClaimsByte payer code set, so ClaimsByte cannot be enabled for this HMO">—</span>
         )
       }
       if (key === 'documentCount') {
@@ -588,11 +586,11 @@ function HmoInsuranceTab({
             </div>
           </div>
           <div className="flex shrink-0 flex-col gap-2 border-t border-gray-100 px-5 py-4 sm:flex-row sm:justify-end md:px-6">
-            <button type="button" onClick={() => setDeactivate(null)} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Cancel</button>
+            <button type="button" onClick={() => setDeactivate(null)} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Cancel</button>
             <button
               type="button"
               onClick={() => { onNotice('Deactivating HMO'); setDeactivate(null) }}
-              className="min-h-[44px] rounded-xl bg-rose-600 px-4 text-sm font-bold text-white hover:bg-rose-700"
+              className="rounded-lg bg-rose-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-rose-700"
             >
               Deactivate
             </button>
@@ -645,7 +643,7 @@ function DocumentsModal({
         )}
       </div>
       <div className="flex shrink-0 justify-end border-t border-gray-100 px-5 py-4 md:px-6">
-        <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Close</button>
+        <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Close</button>
       </div>
     </ModalShell>
   )
@@ -704,10 +702,10 @@ function ConfigCard({
         {children}
         {editing ? (
           <div className="flex flex-col-reverse gap-2 border-t border-gray-100 pt-4 sm:flex-row sm:justify-end">
-            <button type="button" onClick={onCancel} className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">
+            <button type="button" onClick={onCancel} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">
               <X className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> Cancel
             </button>
-            <button type="button" onClick={onSave} className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700">
+            <button type="button" onClick={onSave} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-blue-700">
               <Save className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> Save Configuration
             </button>
           </div>
@@ -883,7 +881,7 @@ function StaffDiscountTab({ onNotice }: { onNotice: (text: string) => void }) {
   )
 }
 
-export function CarePlansScreen({ nav }: { nav: DemoNav }) {
+export function CarePlansScreen() {
   const [tab, setTab] = useState<CarePlanTabId>('hmo')
   const [search, setSearch] = useState('')
   const [notice, setNotice] = useState('')
@@ -897,16 +895,6 @@ export function CarePlansScreen({ nav }: { nav: DemoNav }) {
   return (
     <div className={cn('p-4 sm:p-6 max-w-[120rem] mx-auto space-y-4 sm:space-y-6 animate-in fade-in duration-700', prod.font)}>
       {notice ? <HeldNotice text={notice} onDismiss={() => setNotice('')} /> : null}
-
-      <div className="flex justify-end">
-        <button
-          type="button"
-          onClick={() => nav('hmo-management')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-indigo-600 px-4 text-[12px] font-semibold text-white hover:bg-indigo-700"
-        >
-          Go to Claims Hub <ExternalLink className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-        </button>
-      </div>
 
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div role="tablist" aria-label="Care plan sections" className="flex w-full gap-1 overflow-x-auto border-b border-gray-200 no-scrollbar lg:w-auto">

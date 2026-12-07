@@ -235,7 +235,7 @@ export function PayrollRunScreen({ id, nav }: { id?: string; nav: DemoNav }) {
         <button
           type="button"
           onClick={() => nav('payroll')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-2xl border border-gray-100/80 bg-white px-4 py-2 text-sm font-semibold text-gray-700 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-gray-100/80 bg-white px-2.5 py-1 text-[11px] font-semibold text-gray-700"
         >
           <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> Back
         </button>
@@ -284,7 +284,7 @@ export function PayrollRunScreen({ id, nav }: { id?: string; nav: DemoNav }) {
             title="Toggle actions"
             aria-label="Toggle actions"
             aria-expanded={showActions}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gray-200 sm:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 sm:hidden"
           >
             <Settings2 className={cn('h-4 w-4', showActions ? 'text-blue-600' : 'text-gray-400')} strokeWidth={2} aria-hidden="true" />
           </button>
@@ -298,8 +298,8 @@ export function PayrollRunScreen({ id, nav }: { id?: string; nav: DemoNav }) {
                 <p className="text-xs font-medium text-gray-400">Net: {detailCurrency(totals.netPay)}</p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <button type="button" onClick={() => setModal('liability')} className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl bg-blue-600 px-5 text-xs font-bold text-white shadow-[0_1px_3px_rgba(0,0,0,0.04)]">Create Account Payable</button>
-                <button type="button" onClick={() => setModal('bank')} className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-gray-200 bg-white px-5 text-xs font-bold text-gray-700"><FileDown className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Download PDF</button>
+                <button type="button" onClick={() => setModal('liability')} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white">Create Account Payable</button>
+                <button type="button" onClick={() => setModal('bank')} className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-bold text-gray-700"><FileDown className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Download PDF</button>
               </div>
             </div>
           ) : null}
@@ -311,16 +311,16 @@ export function PayrollRunScreen({ id, nav }: { id?: string; nav: DemoNav }) {
                 <p className="text-xs font-medium text-gray-400">Outstanding: {detailCurrency(totals.outstanding)}</p>
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">
-                <button type="button" onClick={() => setModal('disbursement')} className="inline-flex min-h-[44px] items-center justify-center rounded-2xl bg-emerald-600 px-5 text-xs font-bold text-white shadow-[0_1px_3px_rgba(0,0,0,0.04)]">Process Disbursement</button>
-                <button type="button" onClick={() => nav('outside-preview', undefined, 'Accounting')} className="inline-flex min-h-[44px] items-center justify-center rounded-2xl bg-gray-900 px-5 text-xs font-bold text-white">Accounting View</button>
-                <button type="button" onClick={() => setModal('bank')} className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-gray-200 bg-white px-5 text-xs font-bold text-gray-700"><FileDown className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Download PDF</button>
+                <button type="button" onClick={() => setModal('disbursement')} className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white">Process Disbursement</button>
+                <button type="button" onClick={() => nav('outside-preview', undefined, 'Accounting')} className="inline-flex items-center justify-center rounded-lg bg-gray-900 px-3 py-1.5 text-[11px] font-bold text-white">Accounting View</button>
+                <button type="button" onClick={() => setModal('bank')} className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-bold text-gray-700"><FileDown className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Download PDF</button>
               </div>
             </div>
           ) : null}
 
           {!canCreateLiability && !canProcessPayments ? (
             <div className="flex justify-end">
-              <button type="button" onClick={() => setModal('bank')} className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-gray-200 bg-white px-5 text-xs font-bold text-gray-700"><FileDown className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Download PDF</button>
+              <button type="button" onClick={() => setModal('bank')} className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-bold text-gray-700"><FileDown className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Download PDF</button>
             </div>
           ) : null}
         </div>
@@ -470,8 +470,8 @@ export function PayrollRunScreen({ id, nav }: { id?: string; nav: DemoNav }) {
                       </label>
                     ))}
                     <div className="flex gap-2">
-                      <button type="button" onClick={saveEdit} className="min-h-[44px] flex-1 rounded-xl bg-green-600 text-[13px] font-bold text-white">Save</button>
-                      <button type="button" onClick={() => cancelEdit(item)} className="min-h-[44px] flex-1 rounded-xl bg-gray-100 text-[13px] font-bold text-gray-600">Cancel</button>
+                      <button type="button" onClick={saveEdit} className="flex-1 rounded-lg bg-green-600 px-2.5 py-1 text-[11px] font-bold text-white">Save</button>
+                      <button type="button" onClick={() => cancelEdit(item)} className="flex-1 rounded-lg bg-gray-100 px-2.5 py-1 text-[11px] font-bold text-gray-600">Cancel</button>
                     </div>
                   </div>
                 ) : (
@@ -485,9 +485,9 @@ export function PayrollRunScreen({ id, nav }: { id?: string; nav: DemoNav }) {
                       ))}
                     </div>
                     <div className="flex gap-2 pt-1">
-                      <button type="button" onClick={() => setNotice('Payslip download requested')} className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-gray-100 text-[13px] font-bold text-gray-700"><FileText className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Payslip</button>
+                      <button type="button" onClick={() => setNotice('Payslip download requested')} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gray-100 px-2.5 py-1 text-[11px] font-bold text-gray-700"><FileText className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Payslip</button>
                       {canEditPayroll ? (
-                        <button type="button" onClick={() => startEdit(item)} className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-50 text-[13px] font-bold text-indigo-600"><Edit3 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Edit</button>
+                        <button type="button" onClick={() => startEdit(item)} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-600"><Edit3 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Edit</button>
                       ) : null}
                     </div>
                   </>
@@ -530,18 +530,18 @@ export function PayrollRunScreen({ id, nav }: { id?: string; nav: DemoNav }) {
             </div>
             <div className="px-4 py-5 sm:px-6">
               <p className="text-sm leading-relaxed text-slate-600">
-                Confirm you want to finalize &quot;{run.runTitle}&quot; ({shortDate(run.payPeriodStart)} — {shortDate(run.payPeriodEnd)}) and create an account payable of <span className="font-bold text-blue-700">{detailCurrency(totals.netPay)}</span>. This locks the run status to FINALIZED and makes it ready for disbursement.
+                Confirm you want to finalize &quot;{run.runTitle}&quot; ({shortDate(run.payPeriodStart)} to {shortDate(run.payPeriodEnd)}) and create an account payable of <span className="font-bold text-blue-700">{detailCurrency(totals.netPay)}</span>. This locks the run status to FINALIZED and makes it ready for disbursement.
               </p>
             </div>
             <div className="flex flex-col gap-3 border-t border-gray-200 p-4 sm:flex-row sm:justify-end sm:p-6">
-              <button type="button" onClick={() => setModal(null)} className="min-h-[44px] rounded-md bg-gray-300 px-4 text-sm font-bold text-gray-700">Cancel</button>
+              <button type="button" onClick={() => setModal(null)} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-700">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
                   setNotice('Payroll liability created. The run is finalized and ready for payment.')
                   setModal(null)
                 }}
-                className="min-h-[44px] rounded-md bg-red-600 px-4 text-sm font-bold text-white"
+                className="rounded-lg bg-red-600 px-3 py-1.5 text-[11px] font-bold text-white"
               >
                 Create Account Payable
               </button>
@@ -646,14 +646,14 @@ export function PayrollRunScreen({ id, nav }: { id?: string; nav: DemoNav }) {
             </div>
           </div>
           <div className="flex flex-col-reverse gap-2 border-t border-gray-50 px-5 py-4 md:flex-row md:justify-end">
-            <button type="button" onClick={() => setModal(null)} className="min-h-[44px] rounded-xl border border-gray-200 px-4 text-[10px] font-black tracking-widest text-gray-600 uppercase">Cancel</button>
+            <button type="button" onClick={() => setModal(null)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-[10px] font-black tracking-widest text-gray-600 uppercase">Cancel</button>
             <button
               type="button"
               onClick={() => {
                 setNotice('Transfer instruction downloaded successfully')
                 setModal(null)
               }}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-5 text-[10px] font-black tracking-widest text-white uppercase shadow-lg shadow-blue-200"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-700 px-3 py-1.5 text-[10px] font-black tracking-widest text-white uppercase"
             >
               <Download className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Download Instruction
             </button>
@@ -689,8 +689,8 @@ export function PayrollRunScreen({ id, nav }: { id?: string; nav: DemoNav }) {
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <h4 className="text-xs font-semibold tracking-wider text-gray-900 uppercase">Employee Allocations</h4>
                 <div className="flex gap-2">
-                  <button type="button" onClick={fullSettlement} className="min-h-[44px] rounded-lg border border-emerald-100 bg-emerald-50 px-4 py-3 text-[9px] font-semibold text-emerald-600 uppercase hover:bg-emerald-100">Full Settlement</button>
-                  <button type="button" onClick={() => { setAllocations({}); setFormNotice(null) }} className="min-h-[44px] rounded-lg border border-gray-100 bg-gray-50 px-4 py-3 text-[9px] font-semibold text-gray-600 uppercase hover:bg-gray-100">Clear</button>
+                  <button type="button" onClick={fullSettlement} className="rounded-lg border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[9px] font-semibold text-emerald-600 uppercase hover:bg-emerald-100">Full Settlement</button>
+                  <button type="button" onClick={() => { setAllocations({}); setFormNotice(null) }} className="rounded-lg border border-gray-100 bg-gray-50 px-2.5 py-1 text-[9px] font-semibold text-gray-600 uppercase hover:bg-gray-100">Clear</button>
                 </div>
               </div>
 
@@ -848,12 +848,12 @@ export function PayrollRunScreen({ id, nav }: { id?: string; nav: DemoNav }) {
                 ) : null}
               </div>
               <div className="flex flex-col gap-2 md:flex-row">
-                <button type="button" onClick={() => setModal(null)} className="min-h-[44px] flex-1 rounded-2xl border border-gray-200 bg-white px-8 py-3 text-[10px] font-semibold text-gray-500 uppercase sm:py-4">Cancel</button>
+                <button type="button" onClick={() => setModal(null)} className="flex-1 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[10px] font-semibold text-gray-500 uppercase">Cancel</button>
                 <button
                   type="button"
                   onClick={completeDisbursement}
                   disabled={paymentAmount <= 0}
-                  className="inline-flex min-h-[44px] flex-[2] items-center justify-center gap-1.5 rounded-2xl bg-indigo-900 px-8 py-3 text-[10px] font-semibold text-white uppercase shadow-xl shadow-indigo-200 disabled:cursor-not-allowed disabled:opacity-50 sm:py-4 sm:px-12"
+                  className="inline-flex flex-[2] items-center justify-center gap-1.5 rounded-lg bg-indigo-900 px-3 py-1.5 text-[10px] font-semibold text-white uppercase disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <CheckCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> Complete Disbursement
                 </button>

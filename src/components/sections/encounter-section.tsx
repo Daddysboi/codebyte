@@ -27,13 +27,24 @@ export function EncounterSection() {
         </div>
 
         <div>
-          <p className="mb-5 font-mono text-label text-accent uppercase">
+          <p
+            data-reveal="pending"
+            className="mb-5 font-mono text-label text-accent uppercase group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+          >
             The encounter
           </p>
-          <h2 className="text-section font-semibold text-balance text-ink">
+          <h2
+            data-reveal="pending"
+            style={{ animationDelay: '80ms' }}
+            className="text-section font-semibold text-balance text-ink group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+          >
             One patient. One encounter. Everything attached to it.
           </h2>
-          <p className="mt-6 max-w-[440px] text-lead text-muted text-pretty">
+          <p
+            data-reveal="pending"
+            style={{ animationDelay: '160ms' }}
+            className="mt-6 max-w-[440px] text-lead text-muted text-pretty group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+          >
             Notes, orders, results, images and the claim for that visit all live
             under the same encounter. Nothing gets re-keyed, and nothing gets
             filed twice.

@@ -98,7 +98,7 @@ const schema = {
 const offerSchema = {
   '@context': 'https://schema.org',
   '@type': 'Product',
-  name: 'CodeByte EMR',
+  name: 'CareByte by CodeByte',
   description:
     'Encounter-centric EMR software for Nigerian hospitals and clinics. Offline-first, HL7 FHIR R4, HMO and NHIA claims.',
   brand: { '@type': 'Brand', name: 'CodeByte' },
@@ -131,7 +131,7 @@ export default function PricingPage() {
         <PageHeader
           eyebrow="Pricing"
           title="What it costs, before you ask."
-          lede="Most Nigerian vendors hide pricing behind a discovery form, which means you cannot compare them. Here is what a CodeByte engagement costs, then how to evaluate anyone else — including us."
+          lede="Most Nigerian vendors hide pricing behind a discovery form, which means you cannot compare them. Here is what a CodeByte engagement costs, then how to evaluate anyone else, including us."
         />
 
         <section id="plans" className="section-y bg-canvas">

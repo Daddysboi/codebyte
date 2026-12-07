@@ -39,7 +39,7 @@ import {
 
 type Notice = (text: string) => void
 
-const HELD = 'This is outside this preview — nothing was saved and no HMO record changed.'
+const HELD = 'This is outside this preview. Nothing was saved and no HMO record changed.'
 
 export function HmoNotice({ text, onDismiss }: { text: string; onDismiss: () => void }) {
   return (
@@ -196,7 +196,7 @@ function PayerCard({
           <button
             type="button"
             onClick={onGenerate}
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#243062] px-3 text-[10px] font-bold tracking-wider text-white uppercase sm:w-auto"
+            className="inline-flex w-full items-center justify-center rounded-lg bg-[#243062] px-2.5 py-1 text-[10px] font-bold tracking-wider text-white uppercase sm:w-auto"
           >
             Generate invoice{selected.length ? ` (${selected.length} selected)` : ''}
           </button>
@@ -212,7 +212,7 @@ function PayerCard({
               type="button"
               onClick={onSelectAll}
               className={cn(
-                'inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 text-[10px] font-bold',
+                'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[10px] font-bold',
                 allSelected ? 'border-blue-200 bg-blue-50 text-blue-700' : 'border-gray-200 bg-white text-gray-600',
               )}
             >
@@ -351,7 +351,7 @@ function InvoiceCard({
 }) {
   const outstanding = invoice.totalAmount - invoice.amountPaid
   const percent = invoice.totalAmount ? Math.min(100, Math.round((invoice.amountPaid / invoice.totalAmount) * 100)) : 0
-  const action = 'inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 text-[10px] font-bold text-gray-600'
+  const action = 'inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-[10px] font-bold text-gray-600'
 
   return (
     <div className={cn(card, 'p-4')}>
@@ -377,7 +377,7 @@ function InvoiceCard({
           <button
             type="button"
             onClick={onSettle}
-            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 text-[10px] font-bold text-white"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1 text-[10px] font-bold text-white"
           >
             <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Settle
           </button>
@@ -476,21 +476,21 @@ function InvoiceDrawer({
             onClick={onDownload}
             title="Download PDF"
             aria-label="Download PDF"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gray-200 text-gray-600"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 text-gray-600"
           >
             <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={onEmail}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl border border-gray-200 text-[10px] font-bold text-gray-700"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-gray-200 px-2.5 py-1 text-[10px] font-bold text-gray-700"
           >
             <Mail className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Send Email
           </button>
           <button
             type="button"
             onClick={onSettle}
-            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 text-[10px] font-bold text-white"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1 text-[10px] font-bold text-white"
           >
             <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Settle
           </button>
@@ -576,8 +576,8 @@ function SendInvoiceModal({
           <p className="mt-2 text-[10px] text-gray-400">{emails.length} recipient(s) · max 50</p>
         </div>
         <div className="flex shrink-0 flex-col gap-2 border-t border-gray-100 px-5 py-4 sm:flex-row sm:justify-end md:px-6">
-          <button type="button" onClick={onClose} disabled={sending} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-xs font-bold text-gray-800 disabled:opacity-50">Cancel</button>
-          <button type="submit" disabled={sending} className="min-h-[44px] rounded-xl bg-blue-600 px-4 text-xs font-bold text-white disabled:opacity-50">
+          <button type="button" onClick={onClose} disabled={sending} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800 disabled:opacity-50">Cancel</button>
+          <button type="submit" disabled={sending} className="rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white disabled:opacity-50">
             {sending ? 'Sending...' : 'Send'}
           </button>
         </div>
@@ -787,7 +787,7 @@ export function ReconciliationModal({
             <div>
               <h4 className="text-[11px] font-bold text-gray-700">Per-Claim Payment Distribution</h4>
               <p className="mt-1 text-[10px] leading-relaxed text-gray-500">
-                Enter the amount the HMO approved and paid. Whatever is approved is treated as paid — the claim clears at that amount.
+                Enter the amount the HMO approved and paid. Whatever is approved is treated as paid. The claim clears at that amount.
               </p>
               <div className="mt-3 space-y-2">
                 {invoice.claims.map((claim, index) => {
@@ -838,7 +838,7 @@ export function ReconciliationModal({
                             />
                           </label>
                           <p className="mt-1 text-[10px] leading-relaxed text-gray-500">
-                            Enter the amount the HMO approved and paid. Whatever is approved is treated as paid — the claim clears at that amount.
+                            Enter the amount the HMO approved and paid. Whatever is approved is treated as paid. The claim clears at that amount.
                           </p>
                         </div>
                       ) : null}
@@ -861,8 +861,8 @@ export function ReconciliationModal({
               <span className="text-sm font-black text-blue-700 tabular-nums">{formatNgn(totalReceiving)}</span>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
-              <button type="button" onClick={onClose} disabled={processing} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-xs font-bold text-gray-800 disabled:opacity-50">Cancel</button>
-              <button type="submit" disabled={processing} className="min-h-[44px] rounded-xl bg-blue-600 px-4 text-xs font-bold text-white disabled:opacity-50">
+              <button type="button" onClick={onClose} disabled={processing} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800 disabled:opacity-50">Cancel</button>
+              <button type="submit" disabled={processing} className="rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white disabled:opacity-50">
                 {processing ? 'Processing...' : 'Confirm & Settle Claims'}
               </button>
             </div>
@@ -1012,7 +1012,7 @@ function HistoryMobileCard({ item, onNotice }: { item: ClaimHistoryItem; onNotic
         <button
           type="button"
           onClick={() => onNotice(`Opening invoice ${item.invoiceNumber}`)}
-          className="min-h-[44px] w-full rounded-xl border border-gray-200 text-[10px] font-bold text-[#243062]"
+          className="w-full rounded-lg border border-gray-200 px-2.5 py-1 text-[10px] font-bold text-[#243062]"
         >
           View Invoice
         </button>
@@ -1075,7 +1075,7 @@ export function ClaimHistoryTab({ onNotice }: { onNotice: Notice }) {
             type="button"
             onClick={() => { setFilter(entry); setPage(1) }}
             className={cn(
-              'inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-3 text-[10px] font-bold uppercase',
+              'inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[10px] font-bold uppercase',
               filter === entry ? 'border-[#243062] bg-[#243062] text-white' : 'border-gray-200 bg-white text-gray-600',
             )}
           >

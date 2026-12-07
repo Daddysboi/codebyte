@@ -14,5 +14,5 @@ export const ogImage = {
   url: '/og.png',
   width: 1200,
   height: 630,
-  alt: 'CodeByte — hospital EMR software for Nigeria',
+  alt: 'CodeByte: hospital EMR software for Nigeria',
 }

@@ -1,6 +1,6 @@
 /* Procurement and supplier book for the preview's supply-chain screens.
    Statuses, field names and section order follow the shipped Southward desk.
-   Every VALUE is synthetic — no supplier, document number or price here belongs
+   Every VALUE is synthetic; no supplier, document number or price here belongs
    to a real facility record (AGENTS.md rule 8, NDPA 2023). */
 
 import { inventoryBook } from '@/lib/data/demo-inventory'

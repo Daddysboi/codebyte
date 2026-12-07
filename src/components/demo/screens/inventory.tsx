@@ -211,7 +211,7 @@ export function InventoryScreen() {
             onClick={() => setShowFilters((open) => !open)}
             aria-label="Toggle filters"
             aria-expanded={showFilters}
-            className="inline-flex h-11 min-h-[44px] w-11 min-w-[44px] shrink-0 items-center justify-center rounded-xl border border-gray-200 transition-colors hover:border-blue-300 sm:hidden"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-gray-200 transition-colors hover:border-blue-300 sm:hidden"
           >
             <Settings2
               className={`h-4 w-4 ${showFilters ? 'text-blue-600' : 'text-gray-400'}`}
@@ -238,7 +238,7 @@ export function InventoryScreen() {
                 </option>
               ))}
             </select>
-            <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-3 hover:bg-gray-50">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1 hover:bg-gray-50">
               <input
                 type="checkbox"
                 checked={hideOutOfStock}

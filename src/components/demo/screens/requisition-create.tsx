@@ -17,7 +17,7 @@ import { prod } from '@/components/demo/ui'
 import { cn } from '@/lib/utils'
 
 /* The create route follows the shipped form — department, plain-language source,
-   purpose and item rows — with local state only. Submitting is held back because
+   purpose and item rows, with local state only. Submitting is held back because
    this preview has no facility record to write. */
 
 type ItemForm = {
@@ -332,7 +332,7 @@ export function RequisitionCreateScreen({
                   },
                 ])
               }
-              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-indigo-700 active:scale-95 sm:w-auto"
+              className="inline-flex w-full items-center justify-center rounded-lg bg-indigo-600 px-3 py-1.5 text-[11px] font-semibold text-white transition-all hover:bg-indigo-700 active:scale-95 sm:w-auto"
             >
               <PlusCircle
                 className="mr-2 h-4 w-4"
@@ -503,7 +503,7 @@ export function RequisitionCreateScreen({
         <div className="flex flex-col justify-end pt-6 sm:flex-row">
           <button
             type="submit"
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-indigo-600 px-8 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:bg-indigo-700 active:scale-[0.98] sm:w-auto"
+            className="inline-flex w-full items-center justify-center rounded-lg bg-indigo-600 px-3 py-1.5 text-[11px] font-semibold text-white transition-all hover:bg-indigo-700 active:scale-[0.98] sm:w-auto"
           >
             Submit Requisition
           </button>

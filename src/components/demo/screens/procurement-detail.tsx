@@ -45,7 +45,7 @@ function MetaField({ label, value }: { label: string; value: string }) {
 function Notice({ text, onDismiss }: { text: string; onDismiss: () => void }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
-      <span>{text} is outside this preview — nothing was saved and no facility record changed.</span>
+      <span>{text} is outside this preview. Nothing was saved and no facility record changed.</span>
       <button
         type="button"
         onClick={onDismiss}
@@ -198,7 +198,7 @@ export function ProcurementDetailScreen({
             <button
               type="button"
               onClick={() => setModal('supplier')}
-              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-purple-600 px-4 py-2 text-sm font-black text-white shadow-md transition-transform active:scale-95 sm:min-h-[44px] hover:bg-purple-700"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-purple-600 px-2.5 py-1 text-[11px] font-black text-white transition-transform active:scale-95 hover:bg-purple-700"
             >
               <AlertTriangle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               Engage Supplier
@@ -208,7 +208,7 @@ export function ProcurementDetailScreen({
             <button
               type="button"
               onClick={() => held('Sending to supplier')}
-              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-black text-white shadow-md transition-transform active:scale-95 sm:min-h-[44px] hover:bg-indigo-700"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-2.5 py-1 text-[11px] font-black text-white transition-transform active:scale-95 hover:bg-indigo-700"
             >
               <AlertTriangle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               Send to Supplier
@@ -218,7 +218,7 @@ export function ProcurementDetailScreen({
             <button
               type="button"
               onClick={() => setModal('receive')}
-              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-black text-white shadow-md transition-transform active:scale-95 sm:min-h-[44px] hover:bg-emerald-700"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-1 text-[11px] font-black text-white transition-transform active:scale-95 hover:bg-emerald-700"
             >
               <PackageCheck className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               Receive Goods
@@ -228,7 +228,7 @@ export function ProcurementDetailScreen({
             <button
               type="button"
               onClick={() => setModal('fulfill')}
-              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-2 text-sm font-black text-white shadow-md transition-transform active:scale-95 sm:min-h-[44px] hover:bg-green-700"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-green-600 px-2.5 py-1 text-[11px] font-black text-white transition-transform active:scale-95 hover:bg-green-700"
             >
               <CheckCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               Fulfill Procurement
@@ -238,7 +238,7 @@ export function ProcurementDetailScreen({
             <button
               type="button"
               onClick={() => setModal('void')}
-              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-black text-white shadow-md transition-transform active:scale-95 sm:min-h-[44px] hover:bg-red-700"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-red-600 px-2.5 py-1 text-[11px] font-black text-white transition-transform active:scale-95 hover:bg-red-700"
             >
               <XCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               Void Procurement
@@ -532,14 +532,14 @@ export function ProcurementDetailScreen({
             <button
               type="button"
               onClick={() => setModal(null)}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gray-100 px-4 text-sm font-bold text-gray-600"
+              className="inline-flex items-center justify-center rounded-lg bg-gray-100 px-3 py-1.5 text-[11px] font-bold text-gray-600"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={() => held('Engaging supplier')}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-purple-600 px-4 text-sm font-bold text-white"
+              className="inline-flex items-center justify-center rounded-lg bg-purple-600 px-3 py-1.5 text-[11px] font-bold text-white"
             >
               Engage Supplier
             </button>
@@ -605,14 +605,14 @@ export function ProcurementDetailScreen({
             <button
               type="button"
               onClick={() => setModal(null)}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gray-100 px-4 text-sm font-bold text-gray-600"
+              className="inline-flex items-center justify-center rounded-lg bg-gray-100 px-3 py-1.5 text-[11px] font-bold text-gray-600"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={() => held('Receiving goods')}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-emerald-600 px-4 text-sm font-bold text-white"
+              className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white"
             >
               Receive Goods
             </button>
@@ -642,7 +642,7 @@ export function ProcurementDetailScreen({
             <button
               type="button"
               onClick={() => setModal(null)}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gray-100 px-4 text-sm font-bold text-gray-600"
+              className="inline-flex items-center justify-center rounded-lg bg-gray-100 px-3 py-1.5 text-[11px] font-bold text-gray-600"
             >
               Cancel
             </button>
@@ -658,7 +658,7 @@ export function ProcurementDetailScreen({
                 )
               }
               className={cn(
-                'inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 text-sm font-bold text-white',
+                'inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-[11px] font-bold text-white',
                 modal === 'void' ? 'bg-red-600' : 'bg-blue-600',
               )}
             >

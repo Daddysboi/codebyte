@@ -8,13 +8,24 @@ export function VideoSection() {
       <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-[640px]">
-            <p className="mb-5 font-mono text-label text-accent uppercase">
+            <p
+              data-reveal="pending"
+              className="mb-5 font-mono text-label text-accent uppercase group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+            >
               See it working
             </p>
-            <h2 className="text-section font-semibold text-balance text-ink">
+            <h2
+              data-reveal="pending"
+              style={{ animationDelay: '80ms' }}
+              className="text-section font-semibold text-balance text-ink group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+            >
               Watch CareByte run a hospital day.
             </h2>
-            <p className="mt-5 max-w-[520px] text-lead text-muted text-pretty">
+            <p
+              data-reveal="pending"
+              style={{ animationDelay: '160ms' }}
+              className="mt-5 max-w-[520px] text-lead text-muted text-pretty group-data-[motion=ready]:data-[reveal=pending]:opacity-0 data-[reveal=done]:animate-section-rise"
+            >
               A short clip from the full walkthrough: register a patient, raise
               the bill, dispense the drug, and follow the claim without leaving
               the record.
@@ -33,7 +44,7 @@ export function VideoSection() {
         <div className="mt-10">
           <VideoFacade
             videoId={walkthrough.videoId}
-            title={`${walkthrough.title} — highlight`}
+            title={`${walkthrough.title}: highlight`}
             poster={walkthrough.poster}
             start={walkthrough.highlight.start}
             end={walkthrough.highlight.end}

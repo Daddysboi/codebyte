@@ -60,7 +60,7 @@ export function EmployeeDetailScreen({ id, nav }: { id?: string; nav: DemoNav })
     return (
       <div className={cn('p-6 text-center', prod.font)}>
         <p className="text-sm font-semibold text-gray-700">Employee not found</p>
-        <button type="button" onClick={() => nav('employees')} className="mt-3 min-h-[44px] rounded-lg bg-[#243062] px-4 text-xs font-bold text-white">Go Back</button>
+        <button type="button" onClick={() => nav('employees')} className="mt-3 rounded-lg bg-[#243062] px-2.5 py-1 text-[11px] font-bold text-white">Go Back</button>
       </div>
     )
   }

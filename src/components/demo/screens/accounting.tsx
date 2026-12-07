@@ -264,7 +264,7 @@ function AccountsOverviewCard({
     <div className="flex h-[220px] flex-col px-4 pt-4 pb-3">
       <div className="mb-2 flex items-center justify-between gap-2">
         <h3 className={sectionTitle}>Accounts Overview</h3>
-        <button type="button" onClick={onAddAccount} className="inline-flex min-h-[28px] items-center gap-1 rounded-full bg-blue-50 px-2.5 text-[10px] font-bold text-blue-600">
+        <button type="button" onClick={onAddAccount} className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2 py-1 text-[10px] font-bold text-blue-600">
           <Plus className="h-3 w-3" strokeWidth={2} aria-hidden="true" /> Add Account
         </button>
       </div>
@@ -373,7 +373,7 @@ export function AccountingScreen() {
             title="Toggle period filters"
             aria-label="Toggle period filters"
             aria-expanded={showMobileFilters}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-slate-200 bg-white"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white"
           >
             <Settings2 className="h-4 w-4 text-slate-500" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -404,7 +404,7 @@ export function AccountingScreen() {
                 type="button"
                 onClick={() => setGroupBy(entry)}
                 className={cn(
-                  'min-h-[36px] flex-1 rounded-full px-3 text-[11px] font-semibold capitalize',
+                  'flex-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold capitalize',
                   groupBy === entry ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800',
                 )}
               >
@@ -425,14 +425,14 @@ export function AccountingScreen() {
           <button
             type="button"
             onClick={() => setFundOpen(true)}
-            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#243062] px-4 text-[11px] font-bold tracking-wider text-white uppercase"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold tracking-wider text-white uppercase"
           >
             <ArrowUpCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> Fund Wallet
           </button>
         </div>
         {accountId ? (
           <p className="mt-2 text-[10px] leading-relaxed text-slate-500">
-            Account scope applies to the Cash Balance card and the Transactions register only — Revenue, Expenses, Net Income and Payables remain ledger-wide.
+            Account scope applies to the Cash Balance card and the Transactions register only. Revenue, Expenses, Net Income and Payables remain ledger-wide.
           </p>
         ) : null}
       </div>
@@ -498,7 +498,7 @@ export function AccountingScreen() {
       <button
         type="button"
         onClick={() => setShowMoreCharts((open) => !open)}
-        className="mx-auto flex min-h-[40px] items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[10px] font-bold tracking-wider text-slate-500 uppercase"
+        className="mx-auto flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold tracking-wider text-slate-500 uppercase"
       >
         {showMoreCharts ? 'Show Less Charts' : 'View More Charts'}
         <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', showMoreCharts && 'rotate-180')} strokeWidth={2} aria-hidden="true" />
@@ -531,7 +531,7 @@ export function AccountingScreen() {
               aria-selected={activeTab === tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                'min-h-[40px] min-w-[76px] flex-1 rounded-lg px-3 py-2 text-[9px] font-semibold tracking-wider uppercase sm:min-w-[100px] sm:px-5 sm:text-[10px]',
+                'min-w-[64px] flex-1 rounded-lg px-2.5 py-1 text-[9px] font-semibold tracking-wider uppercase sm:min-w-[84px] sm:px-3 sm:text-[10px]',
                 activeTab === tab.id ? 'bg-white text-slate-900 shadow-md' : 'text-slate-500 hover:text-slate-800',
               )}
             >

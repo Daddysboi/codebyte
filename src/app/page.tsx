@@ -1,4 +1,5 @@
 import { MarketingShell } from '@/components/layout/marketing-shell'
+import { SectionReveals } from '@/components/layout/section-reveals'
 import { EncounterSection } from '@/components/sections/encounter-section'
 import { FaqSection } from '@/components/sections/faq-section'
 import { FinalCta } from '@/components/sections/final-cta'
@@ -17,7 +18,8 @@ import { VideoSection } from '@/components/sections/video-section'
 export default function HomePage() {
   return (
     <MarketingShell topGlow>
-      <main className="overflow-hidden">
+      <main data-reveal-root className="group overflow-hidden">
+        <SectionReveals />
         <Hero />
         <LogoStrip />
         <EncounterSection />

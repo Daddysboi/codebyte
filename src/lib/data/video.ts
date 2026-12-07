@@ -4,7 +4,7 @@ export type WalkthroughChapter = {
 
 export const walkthrough = {
   videoId: 'Va_8uXpAKus',
-  title: 'CareByte EMR demo',
+  title: 'CareByte by CodeByte demo',
   duration: '28:45',
   poster: '/video/carebyte-demo.jpg',
   highlight: {

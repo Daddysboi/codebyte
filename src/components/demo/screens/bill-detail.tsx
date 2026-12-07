@@ -60,7 +60,7 @@ const ITEM_STATUS_OPTIONS: ItemStatusFilter[] = [
 function HeldNotice({ text, onDismiss }: { text: string; onDismiss: () => void }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
-      <span>{text} This is outside this preview — nothing was saved and no payment or bill item changed.</span>
+      <span>{text} This is outside this preview. Nothing was saved and no payment or bill item changed.</span>
       <button type="button" onClick={onDismiss} className="shrink-0 font-semibold text-[#243062]">Dismiss</button>
     </div>
   )
@@ -145,8 +145,8 @@ function PaymentModal({ amount, description, onClose, onConfirm }: {
             </label>
           </div>
           <div className="flex shrink-0 flex-col gap-2 border-t border-gray-100 p-5 sm:flex-row sm:justify-end md:p-6">
-            <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Cancel</button>
-            <button type="submit" className="min-h-[44px] rounded-xl bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700">Confirm</button>
+            <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Cancel</button>
+            <button type="submit" className="rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-blue-700">Confirm</button>
           </div>
         </div>
       </form>
@@ -177,8 +177,8 @@ function ReasonModal({ modal, onClose, onConfirm }: {
           </label>
         </div>
         <div className="flex flex-col gap-3 border-t border-gray-200 p-4 sm:flex-row sm:justify-end md:p-6">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-md bg-gray-300 px-4 text-sm font-bold text-gray-700">Go Back</button>
-          <button type="submit" disabled={!reason.trim()} className="min-h-[44px] rounded-md bg-red-600 px-4 text-sm font-bold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50">{modal.confirm}</button>
+          <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-700">Go Back</button>
+          <button type="submit" disabled={!reason.trim()} className="rounded-lg bg-red-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50">{modal.confirm}</button>
         </div>
       </form>
     </div>
@@ -208,8 +208,8 @@ function ShareModal({ modal, onClose, onConfirm }: {
           <input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="e.g., patient@example.com" className="h-11 w-full rounded-xl border border-gray-200 px-3 text-sm" aria-label="Recipient Email(s)" />
         </label>
         <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-end">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Cancel</button>
-          <button type="submit" className="min-h-[44px] rounded-xl bg-blue-600 px-4 text-sm font-bold text-white">Share Document</button>
+          <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Cancel</button>
+          <button type="submit" className="rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white">Share Document</button>
         </div>
       </form>
     </div>
@@ -275,8 +275,8 @@ function FundWalletModal({ onClose, onConfirm }: { onClose: () => void; onConfir
           <p className="text-[10px] text-gray-400">Funds will be added to the patient&apos;s wallet and automatically apply to bills.</p>
         </div>
         <div className="flex flex-col gap-3 border-t border-gray-200 p-4 sm:flex-row sm:justify-end md:p-6">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-md bg-gray-300 px-4 text-sm font-bold text-gray-700">Cancel</button>
-          <button type="submit" className="min-h-[44px] rounded-md bg-emerald-600 px-4 text-sm font-bold text-white hover:bg-emerald-700">Fund Wallet</button>
+          <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-700">Cancel</button>
+          <button type="submit" className="rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700">Fund Wallet</button>
         </div>
       </form>
     </div>
@@ -323,7 +323,7 @@ export function BillDetailScreen({ id, nav }: { id?: string; nav: DemoNav }) {
             onClick={() => nav('billing')}
             title="Go Back"
             aria-label="Go Back"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gray-200 bg-white md:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white md:hidden"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -386,7 +386,7 @@ export function BillDetailScreen({ id, nav }: { id?: string; nav: DemoNav }) {
             type="button"
             onClick={() => nav('billing')}
             title="Go Back"
-            className="hidden min-h-[44px] items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 text-xs font-bold text-gray-600 md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-[11px] font-bold text-gray-600 md:inline-flex"
           >
             <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> Back
           </button>
@@ -435,7 +435,7 @@ export function BillDetailScreen({ id, nav }: { id?: string; nav: DemoNav }) {
         <button
           type="button"
           onClick={() => setModal({ kind: 'fund' })}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white hover:bg-emerald-700"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-emerald-700"
         >
           <DollarSign className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> Fund Wallet
         </button>
@@ -451,7 +451,7 @@ export function BillDetailScreen({ id, nav }: { id?: string; nav: DemoNav }) {
             type="button"
             onClick={() => setTab(id)}
             className={cn(
-              'min-h-[36px] rounded-full border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider',
+              'rounded-lg border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider',
               tab === id ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-600',
             )}
           >
@@ -494,7 +494,7 @@ export function BillDetailScreen({ id, nav }: { id?: string; nav: DemoNav }) {
                   disabled={!canReconcile}
                   title={canReconcile ? undefined : 'Reconciliation is only available within 24 hours of settlement'}
                   onClick={() => setNotice('Reconciliation submitted for approval!')}
-                  className="inline-flex min-h-[44px] items-center rounded-xl border border-gray-200 px-3 text-[10px] font-bold uppercase text-gray-700 disabled:opacity-40"
+                  className="inline-flex items-center rounded-lg border border-gray-200 px-2.5 py-1 text-[10px] font-bold uppercase text-gray-700 disabled:opacity-40"
                 >
                   Reconcile
                 </button>
@@ -502,7 +502,7 @@ export function BillDetailScreen({ id, nav }: { id?: string; nav: DemoNav }) {
                   <button
                     type="button"
                     onClick={() => openReason({ kind: 'reason', title: 'Waive All Pending Items', description: 'Waive all pending items on this bill without creating a ledger entry.', confirm: 'Confirm Waive All', reasonLabel: 'Reason for Waiver' })}
-                    className="inline-flex min-h-[44px] items-center rounded-xl border border-orange-200 px-3 text-[10px] font-bold uppercase text-orange-700"
+                    className="inline-flex items-center rounded-lg border border-orange-200 px-2.5 py-1 text-[10px] font-bold uppercase text-orange-700"
                   >
                     Waive All
                   </button>
@@ -511,7 +511,7 @@ export function BillDetailScreen({ id, nav }: { id?: string; nav: DemoNav }) {
                   <button
                     type="button"
                     onClick={() => openPayment(bill.balance, `Settle bill ${bill.identifier} (Balance)`)}
-                    className="inline-flex min-h-[44px] items-center rounded-xl bg-blue-600 px-3 text-[10px] font-bold uppercase text-white"
+                    className="inline-flex items-center rounded-lg bg-blue-600 px-2.5 py-1 text-[10px] font-bold uppercase text-white"
                   >
                     Settle All
                   </button>

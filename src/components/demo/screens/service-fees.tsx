@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   Check,
-  ChevronLeft,
   ChevronRight,
   FileSpreadsheet,
   FileText,
@@ -28,7 +27,7 @@ import {
   type ServiceFeeItem,
 } from '@/lib/data/demo-service-fees'
 
-const HELD = 'This is outside this preview — nothing was saved and no service fee changed.'
+const HELD = 'This is outside this preview. Nothing was saved and no service fee changed.'
 const PAGE_SIZE = 20
 const SECTION = 'text-[10px] font-bold tracking-wider text-slate-400 uppercase'
 const CELL = 'border-b border-[#f1f5f9] px-3 py-2.5 text-[11px]'
@@ -168,46 +167,47 @@ export function ServiceFeesScreen() {
   }
 
   const actionButton =
-    'inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-gray-200 bg-white px-2.5 text-[10px] font-bold text-slate-600 hover:bg-gray-50'
+    'inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2 py-1 text-[10px] font-bold text-slate-600 hover:bg-gray-50'
 
   return (
     <div className={cn('flex h-full min-h-0 flex-col gap-4 p-4 pb-24 md:p-6 md:pb-8', prod.font)}>
       <div className="flex min-h-0 flex-1 flex-col gap-4 md:flex-row">
         <aside
           className={cn(
-            'flex w-full shrink-0 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-[width] duration-200',
-            railCollapsed ? 'md:w-12' : 'md:w-44',
+            'flex w-44 shrink-0 flex-col self-start border-r border-gray-100/80 bg-gray-50/30 transition-[width] duration-300 md:sticky md:top-[64px]',
+            railCollapsed && 'w-12',
           )}
         >
-          <div className="flex min-h-[52px] items-center justify-between gap-1 border-b border-gray-100 px-2">
-            {!railCollapsed ? <span className={cn(SECTION, 'min-w-0 truncate')}>Category</span> : null}
+          <div className="flex items-center justify-between gap-1 border-b border-gray-100/80 bg-white p-3">
+            {!railCollapsed ? <h2 className={cn(SECTION, 'min-w-0 truncate')}>Category</h2> : null}
             <button
               type="button"
               onClick={() => setRailCollapsed((collapsed) => !collapsed)}
               aria-label={railCollapsed ? 'Expand categories' : 'Collapse categories'}
               aria-expanded={!railCollapsed}
               title={railCollapsed ? 'Expand categories' : 'Collapse categories'}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100"
+              className="rounded p-1 text-slate-400 hover:bg-slate-100"
             >
-              {railCollapsed
-                ? <ChevronRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                : <ChevronLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />}
+              <ChevronRight className={cn('h-4 w-4 transition-transform', !railCollapsed && 'rotate-180')} strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
-          <div className="flex gap-1.5 overflow-x-auto p-2 md:flex-col md:overflow-y-auto">
+          <div className="border-b border-gray-100/80 bg-white p-1.5">
             <button
               type="button"
               onClick={() => setCategory('')}
               aria-current={!category ? 'true' : undefined}
+              title="All Categories"
               className={cn(
-                'inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl px-2.5 text-[10px] font-bold whitespace-nowrap',
-                !category ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-gray-100',
-                railCollapsed && 'md:justify-center md:px-0',
+                'flex w-full items-center gap-1.5 rounded-2xl px-2 py-1.5 text-[12px] font-semibold transition-all',
+                !category ? 'bg-gray-900 text-white' : 'text-gray-600 hover:bg-gray-100',
+                railCollapsed && 'justify-center',
               )}
             >
-              <LayoutGrid className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
-              <span>All</span>
+              <LayoutGrid className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+              {!railCollapsed ? <span>All</span> : null}
             </button>
+          </div>
+          <div className="flex-1 space-y-0.5 p-1.5">
             {SERVICE_CATEGORIES.map((entry) => {
               const active = category === entry
               return (
@@ -218,13 +218,14 @@ export function ServiceFeesScreen() {
                   aria-current={active ? 'true' : undefined}
                   title={categoryLabel(entry)}
                   className={cn(
-                    'inline-flex min-h-[44px] shrink-0 items-center rounded-xl px-2.5 text-[10px] font-bold whitespace-nowrap',
-                    active ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-gray-100',
-                    railCollapsed && 'md:justify-center md:px-0',
+                    'flex w-full items-center rounded-2xl px-2 py-1.5 text-[12px] font-medium transition-all',
+                    active ? 'bg-blue-600 text-white shadow-sm' : 'text-gray-600 hover:bg-gray-100',
+                    railCollapsed && 'justify-center',
                   )}
                 >
-                  <span className={cn(railCollapsed ? 'block' : 'hidden')}>{entry.slice(0, 3)}</span>
-                  <span className={cn(railCollapsed ? 'hidden' : 'block')}>{categoryLabel(entry)}</span>
+                  <span className={cn(railCollapsed ? 'text-[10px] font-semibold' : 'truncate pr-1 text-[12px]')}>
+                    {railCollapsed ? entry.slice(0, 3) : categoryLabel(entry)}
+                  </span>
                 </button>
               )
             })}
@@ -249,7 +250,7 @@ export function ServiceFeesScreen() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="inline-flex min-h-[44px] items-center rounded-xl border border-gray-200 bg-white px-3 text-[11px] font-bold text-slate-500"
+                  className="inline-flex items-center rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-500"
                 >
                   Clear filters
                 </button>
@@ -257,7 +258,7 @@ export function ServiceFeesScreen() {
               <button
                 type="button"
                 onClick={() => notify('Exporting service fees as Excel')}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 text-[11px] font-bold text-emerald-700"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-bold text-emerald-700"
                 aria-label="Export as Excel"
               >
                 <FileSpreadsheet className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
@@ -266,7 +267,7 @@ export function ServiceFeesScreen() {
               <button
                 type="button"
                 onClick={() => notify('Exporting service fees as PDF')}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 text-[11px] font-bold text-red-600"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-bold text-red-600"
                 aria-label="Export as PDF"
               >
                 <FileText className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
@@ -367,7 +368,7 @@ export function ServiceFeesScreen() {
                               <button
                                 type="button"
                                 onClick={savePrices}
-                                className="inline-flex min-h-[44px] items-center gap-1 rounded-xl px-2 text-[10px] font-bold text-green-600 hover:bg-green-50"
+                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold text-green-600 hover:bg-green-50"
                                 aria-label={`Save prices for ${item.name}`}
                               >
                                 <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Save
@@ -375,7 +376,7 @@ export function ServiceFeesScreen() {
                               <button
                                 type="button"
                                 onClick={() => setEditingId('')}
-                                className="inline-flex min-h-[44px] items-center gap-1 rounded-xl px-2 text-[10px] font-bold text-gray-500 hover:bg-gray-100"
+                                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-bold text-gray-500 hover:bg-gray-100"
                                 aria-label={`Cancel editing ${item.name}`}
                               >
                                 <X className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Cancel
@@ -472,7 +473,7 @@ export function ServiceFeesScreen() {
                         <button
                           type="button"
                           onClick={savePrices}
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-green-50 px-3 text-[10px] font-bold text-green-700"
+                          className="inline-flex h-8 min-w-0 items-center justify-center gap-1.5 rounded-lg bg-green-50 px-2 py-1 text-[10px] font-bold text-green-700"
                           aria-label={`Save prices for ${item.name}`}
                         >
                           <Check className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Save
@@ -480,7 +481,7 @@ export function ServiceFeesScreen() {
                         <button
                           type="button"
                           onClick={() => setEditingId('')}
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl bg-gray-100 px-3 text-[10px] font-bold text-gray-600"
+                          className="inline-flex h-8 min-w-0 items-center justify-center gap-1.5 rounded-lg bg-gray-100 px-2 py-1 text-[10px] font-bold text-gray-600"
                           aria-label={`Cancel editing ${item.name}`}
                         >
                           <X className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Cancel
@@ -491,7 +492,7 @@ export function ServiceFeesScreen() {
                         <button
                           type="button"
                           onClick={() => setSettingsService(item)}
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-gray-200 px-3 text-[10px] font-bold text-slate-600"
+                          className="inline-flex h-8 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-gray-200 px-2 py-1 text-[10px] font-bold text-slate-600"
                           aria-label={`Advanced settings for ${item.name}`}
                         >
                           <Settings2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Advanced Settings
@@ -499,7 +500,7 @@ export function ServiceFeesScreen() {
                         <button
                           type="button"
                           onClick={() => startEdit(item)}
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-gray-200 px-3 text-[10px] font-bold text-slate-600"
+                          className="inline-flex h-8 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-gray-200 px-2 py-1 text-[10px] font-bold text-slate-600"
                           aria-label={`Edit prices for ${item.name}`}
                         >
                           <Pencil className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Edit Prices

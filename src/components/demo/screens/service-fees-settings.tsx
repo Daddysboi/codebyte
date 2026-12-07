@@ -33,8 +33,8 @@ import {
 } from '@/lib/data/demo-service-fees'
 
 const FIELD = 'h-11 w-full rounded-xl border border-gray-200 bg-white px-3 text-xs outline-none focus:border-blue-500'
-const PILL_ROW = 'inline-flex items-center gap-0.5 rounded-full border border-gray-200 bg-gray-50 p-0.5'
-const PILL_BUTTON = 'inline-flex min-h-[44px] items-center justify-center rounded-full px-2.5 text-[10px] font-bold'
+const PILL_ROW = 'inline-flex items-center gap-0.5 rounded-lg border border-gray-200 bg-gray-50 p-0.5'
+const PILL_BUTTON = 'inline-flex items-center justify-center rounded-md px-2 py-1 text-[10px] font-bold'
 
 const FREE_ITEM_TYPES = [
   { value: 'DRUG', label: 'Drug', tone: 'bg-blue-50 text-blue-700' },
@@ -325,7 +325,7 @@ export function AdvancedSettingsDrawer({
                 {categoryLabel(service.category)}
               </span>
             </div>
-            <p className={cn('mt-2 text-[11px]', prod.body)}>{categoryLabel(service.category)} — one rule per payer</p>
+            <p className={cn('mt-2 text-[11px]', prod.body)}>{categoryLabel(service.category)}, one rule per payer</p>
             <p className={cn('mt-2 rounded-xl border bg-white/80 px-3 py-2 text-[10px] leading-relaxed', prod.line, prod.body)}>
               Rules are resolved for each patient&apos;s payer. Leave a field empty to fall back to the payer default (cash price × coverage). No rule = standard billing.
             </p>
@@ -334,7 +334,7 @@ export function AdvancedSettingsDrawer({
           <div className="mt-5">
             <h3 className={cn('text-[12px] font-bold', prod.ink)}>Coverage Rules</h3>
             <p className={cn('mt-1 text-[11px] leading-relaxed', prod.body)}>
-              NHIS and/or each HMO — every rule carries its own price, coverage, limits &amp; free items.
+              NHIS and/or each HMO, and every rule carries its own price, coverage, limits &amp; free items.
             </p>
           </div>
 
@@ -343,7 +343,7 @@ export function AdvancedSettingsDrawer({
               type="button"
               onClick={() => setAddMenuOpen((value) => !value)}
               aria-expanded={addMenuOpen}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-3 text-[11px] font-bold text-blue-700"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
               Add HMO Rule
@@ -662,7 +662,7 @@ export function AdvancedSettingsDrawer({
                         <button
                           type="button"
                           onClick={() => { setAddingItemFor(rule.id); resetItemForm() }}
-                          className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 text-[10px] font-bold text-slate-600"
+                          className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-600"
                         >
                           <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Add Item
                         </button>
@@ -772,7 +772,7 @@ export function AdvancedSettingsDrawer({
                           <button
                             type="button"
                             onClick={() => setDeleteId(rule.id)}
-                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 text-[10px] font-bold text-rose-600"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-[10px] font-bold text-rose-600"
                           >
                             <Trash2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
                             {rule.seeded ? 'Delete Rule' : 'Remove'}
@@ -788,7 +788,7 @@ export function AdvancedSettingsDrawer({
                         <button
                           type="button"
                           onClick={() => { onNotice('Saving payer rule'); setExpandedId('') }}
-                          className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#243062] px-3 text-[11px] font-bold text-white"
+                          className="inline-flex items-center justify-center rounded-lg bg-[#243062] px-2.5 py-1 text-[11px] font-bold text-white"
                         >
                           {rule.seeded ? 'Update Rule' : 'Save Rule'}
                         </button>
@@ -806,7 +806,7 @@ export function AdvancedSettingsDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#243062] px-4 text-[11px] font-bold text-white"
+            className="inline-flex items-center justify-center rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white"
           >
             Done
           </button>

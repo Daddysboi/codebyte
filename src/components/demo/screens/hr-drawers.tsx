@@ -242,10 +242,10 @@ export function OrganizationDrawer({ open, onClose, onNotice }: DrawerProps) {
                 </label>
               ) : null}
               <div className="flex gap-2">
-                <button type="button" onClick={() => { onNotice(tab === 'departments' ? 'Creating department' : 'Creating role'); setForm(null) }} className="min-h-[44px] flex-1 rounded-xl bg-[#243062] px-4 text-xs font-bold text-white">
+                <button type="button" onClick={() => { onNotice(tab === 'departments' ? 'Creating department' : 'Creating role'); setForm(null) }} className="flex-1 rounded-lg bg-[#243062] px-2.5 py-1 text-[11px] font-bold text-white">
                   Create
                 </button>
-                <button type="button" onClick={() => setForm(null)} className="min-h-[44px] rounded-xl border border-gray-200 px-4 text-xs font-bold text-gray-600">Cancel</button>
+                <button type="button" onClick={() => setForm(null)} className="rounded-lg border border-gray-200 px-3 py-1.5 text-[11px] font-bold text-gray-600">Cancel</button>
               </div>
             </div>
           ) : null}
@@ -262,7 +262,7 @@ export function OrganizationDrawer({ open, onClose, onNotice }: DrawerProps) {
                 className="h-10 w-full rounded-xl border border-gray-200 pr-3 pl-9 text-xs outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
-            <button type="button" onClick={() => setForm({ name: '', description: '', departmentId: DEPARTMENTS[0].id })} className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-gray-900 px-3 text-xs font-bold text-white">
+            <button type="button" onClick={() => setForm({ name: '', description: '', departmentId: DEPARTMENTS[0].id })} className="inline-flex items-center gap-1 rounded-lg bg-gray-900 px-2.5 py-1 text-[11px] font-bold text-white">
               <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Add
             </button>
           </div>
@@ -460,7 +460,7 @@ export function RecognitionDrawer({
                   type="button"
                   onClick={() => setAward(entry)}
                   aria-pressed={award === entry}
-                  className={cn('min-h-[44px] rounded-xl border px-2 text-[10px] font-bold', award === entry ? 'border-amber-400 bg-amber-50 text-amber-800' : 'border-gray-200 text-gray-600 hover:border-amber-200')}
+                  className={cn('rounded-lg border px-2 py-1 text-[10px] font-bold', award === entry ? 'border-amber-400 bg-amber-50 text-amber-800' : 'border-gray-200 text-gray-600 hover:border-amber-200')}
                 >
                   {AWARD_LABEL[entry]}
                 </button>
@@ -470,7 +470,7 @@ export function RecognitionDrawer({
 
           <label className="block">
             <span className="mb-1 block text-[11px] font-bold text-gray-600">Title *</span>
-            <input type="text" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="e.g. Employee of the Week — NICU" className="h-11 w-full rounded-xl border border-gray-200 px-3 text-xs outline-none focus:border-amber-500" />
+            <input type="text" value={title} onChange={(event) => setTitle(event.target.value)} placeholder="e.g. Employee of the Week, NICU" className="h-11 w-full rounded-xl border border-gray-200 px-3 text-xs outline-none focus:border-amber-500" />
           </label>
           <label className="block">
             <span className="mb-1 block text-[11px] font-bold text-gray-600">Caption</span>
@@ -486,7 +486,7 @@ export function RecognitionDrawer({
           </label>
 
           <div className="rounded-xl border border-dashed border-gray-200 p-3">
-            <p className="text-[11px] font-bold text-gray-600">Recognition Photo (optional — falls back to profile pic)</p>
+            <p className="text-[11px] font-bold text-gray-600">Recognition Photo (optional; falls back to profile pic)</p>
             <button type="button" onClick={() => onNotice('Uploading recognition photo')} className="mt-2 inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-gray-200 px-3 text-[11px] font-bold text-gray-600">
               <Upload className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Upload photo
             </button>
@@ -496,7 +496,7 @@ export function RecognitionDrawer({
             <label className="block">
               <span className="mb-1 block text-[11px] font-bold text-gray-600">Birthday Date</span>
               <input type="date" className="h-11 w-full rounded-xl border border-gray-200 px-3 text-xs" />
-              <span className="mt-1 block text-[10px] text-gray-400">A birthday runs for the single day you pick — no end date needed.</span>
+              <span className="mt-1 block text-[10px] text-gray-400">A birthday runs for the single day you pick, with no end date needed.</span>
             </label>
           ) : (
             <div className="grid grid-cols-2 gap-3">
@@ -516,7 +516,7 @@ export function RecognitionDrawer({
               if (!title.trim()) { onNotice('Give the recognition a title.'); return }
               onNotice('Publishing recognition')
             }}
-            className="min-h-[44px] w-full rounded-xl bg-amber-600 text-xs font-bold text-white hover:bg-amber-700"
+            className="w-full rounded-lg bg-amber-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-amber-700"
           >
             Publish Recognition
           </button>
@@ -526,7 +526,7 @@ export function RecognitionDrawer({
           <div className="rounded-xl border border-amber-200 bg-amber-50/50 p-4">
             <div className="flex items-center justify-between gap-2">
               <p className="text-[11px] font-bold tracking-wider text-amber-800 uppercase">Currently active</p>
-              <button type="button" onClick={() => setTab('give')} className="rounded-full border border-amber-200 bg-white px-3 py-1 text-[10px] font-bold text-amber-700">Give</button>
+              <button type="button" onClick={() => setTab('give')} className="rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-[10px] font-bold text-amber-700">Give</button>
             </div>
             {activeRecognitions.length ? activeRecognitions.slice(0, 2).map((recognition) => (
               <p key={recognition.id} className="mt-2 text-xs font-semibold text-gray-800">{recognition.title}</p>

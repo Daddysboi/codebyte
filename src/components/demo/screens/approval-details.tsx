@@ -79,7 +79,7 @@ function ApprovalChainView({ request }: { request: ApprovalRequest }) {
         <div className="min-w-0">
           <h4 className={cn('text-[13px] font-bold', prod.ink)}>Approval Chain</h4>
           <p className={cn('mt-0.5 text-[10px] leading-relaxed', prod.body)}>
-            {request.workflowName} — {request.workflowDescription}
+            {request.workflowName}, {request.workflowDescription}
           </p>
         </div>
         <span className="shrink-0 rounded-full bg-indigo-50 px-2 py-0.5 text-[9px] font-bold text-indigo-700">
@@ -180,14 +180,14 @@ export function RejectionModal({ onClose, onConfirm }: { onClose: () => void; on
           </label>
         </div>
         <div className={cn('flex shrink-0 flex-col gap-2 border-t px-5 py-4 sm:flex-row sm:justify-end', prod.line)}>
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-slate-200 px-4 text-xs font-bold text-slate-800">
+          <button type="button" onClick={onClose} className="rounded-lg bg-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-800">
             Cancel
           </button>
           <button
             type="button"
             disabled={!reason.trim()}
             onClick={onConfirm}
-            className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-rose-600 px-4 text-xs font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-[11px] font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             <XCircle className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Confirm Rejection
           </button>
@@ -304,7 +304,7 @@ export function ApprovalDetailsModal({
                   type="button"
                   disabled={approving}
                   onClick={() => setRejectOpen(true)}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-rose-200 bg-white px-4 text-xs font-bold text-rose-600 disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-[11px] font-bold text-rose-600 disabled:opacity-50"
                 >
                   <XCircle className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Reject
                 </button>
@@ -312,7 +312,7 @@ export function ApprovalDetailsModal({
                   type="button"
                   disabled={approving}
                   onClick={approve}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white disabled:opacity-70"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-bold text-white disabled:opacity-70"
                 >
                   {approving ? <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={2} aria-hidden="true" /> : <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />}
                   {approving ? 'Approving...' : approvalActionLabel(request.entityType)}
@@ -321,15 +321,15 @@ export function ApprovalDetailsModal({
             ) : pending ? (
               <p className={cn('flex items-center gap-1.5 text-[11px] font-semibold', prod.body)}>
                 <Clock className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-                Awaiting the assigned approver — action not available to you
+                Awaiting the assigned approver. This action is not available to you
               </p>
             ) : (
               <p className={cn('flex items-center gap-1.5 text-[11px] font-semibold', prod.body)}>
                 {request.status === 'APPROVED' ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" strokeWidth={2} aria-hidden="true" /> : <AlertTriangle className="h-3.5 w-3.5 text-rose-600" strokeWidth={2} aria-hidden="true" />}
-                This request is {statusLabel(request.status).toLowerCase()} — the audit record is read-only.
+                This request is {statusLabel(request.status).toLowerCase()}. The audit record is read-only.
               </p>
             )}
-            <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-slate-200 px-4 text-xs font-bold text-slate-800">
+            <button type="button" onClick={onClose} className="rounded-lg bg-slate-200 px-3 py-1.5 text-[11px] font-bold text-slate-800">
               Close
             </button>
           </div>

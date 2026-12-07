@@ -126,7 +126,7 @@ export function ProcurementsScreen({ nav }: { nav: DemoNav }) {
             aria-label={showFilters ? 'Hide filters' : 'Show filters'}
             aria-expanded={showFilters}
             className={cn(
-              'inline-flex h-10 min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-xl border transition-colors md:hidden',
+              'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors md:hidden',
               showFilters
                 ? 'border-slate-900 bg-slate-900 text-white'
                 : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50',
@@ -165,7 +165,7 @@ export function ProcurementsScreen({ nav }: { nav: DemoNav }) {
                   }}
                   aria-pressed={active}
                   className={cn(
-                    'inline-flex min-h-[32px] shrink-0 items-center rounded-full border px-2 py-1 text-[10px] font-semibold whitespace-nowrap transition-all sm:min-h-[44px] sm:px-4 sm:py-2 sm:text-xs',
+                    'inline-flex shrink-0 items-center rounded-lg border px-2 py-1 text-[10px] font-semibold whitespace-nowrap transition-all sm:text-[11px]',
                     active
                       ? 'border-slate-900 bg-slate-900 text-white'
                       : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300',
@@ -179,7 +179,7 @@ export function ProcurementsScreen({ nav }: { nav: DemoNav }) {
           <button
             type="button"
             onClick={() => nav('procurement-create')}
-            className="flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#243062] px-4 text-[10px] font-bold tracking-wider text-white uppercase transition-colors hover:bg-[#1b2450] md:w-auto"
+            className="flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#243062] px-2.5 py-1 text-[10px] font-bold tracking-wider text-white uppercase transition-colors hover:bg-[#1b2450] md:w-auto"
           >
             <Plus className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             New Procurement

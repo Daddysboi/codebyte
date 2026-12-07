@@ -106,8 +106,9 @@ canonicals, OG images and the sitemap all point at the real domain.
 
 ### Interaction
 
-`SiteHeader` (mobile menu) and `Hero` (mount-triggered progress animation) are
-the client components. Everything else is a server component.
+`SiteHeader` (header state), `Hero` (mount-triggered progress animation) and
+`SectionReveals` (a null-rendering leaf observer) are the client components.
+Everything else is a server component.
 
 ### Theme
 
@@ -175,8 +176,11 @@ Tailwind CSS v4 is configured CSS-first in `src/app/globals.css`:
   non-typographic metrics — spacing, radii, tracking on a specific run of text.
 - The design is responsive via Tailwind breakpoints (`max-[900px]`,
   `max-[650px]`, `max-[420px]`) that mirror the original breakpoints.
-- Motion is CSS-only and disabled under `prefers-reduced-motion` in the base
-  layer.
+- Motion is CSS-driven and disabled under `prefers-reduced-motion` in the base
+  layer. Home-page sections reveal once through `SectionReveals`: markup is
+  visible by default and is only hidden after the leaf observer confirms the
+  visitor can animate. Smooth scrolling is opted into by
+  `[data-surface='marketing']`, so non-marketing surfaces keep native jumps.
 
 ## How the codebase grows
 

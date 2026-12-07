@@ -115,7 +115,7 @@ export function WardsScreen() {
     <div className={cn('mx-auto max-w-7xl min-h-[100dvh] space-y-6 px-4 pt-6 pb-24 md:p-6 md:pb-6', prod.font)}>
       {notice ? (
         <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
-          <span>{notice} is outside this preview — nothing was saved and no facility record changed.</span>
+          <span>{notice} is outside this preview. Nothing was saved and no facility record changed.</span>
           <button type="button" onClick={() => setNotice(null)} className="shrink-0 font-semibold text-[#243062]">Dismiss</button>
         </div>
       ) : null}
@@ -351,8 +351,8 @@ export function WardsScreen() {
                       </>
                     ) : (
                       <>
-                        <button type="button" onClick={() => beginEdit(ward)} aria-label={`Edit ${ward.name}`} className="rounded-full p-3 text-blue-600 hover:bg-blue-50"><Pencil className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
-                        <button type="button" onClick={() => setDeleteId(ward.id)} aria-label={`Delete ${ward.name}`} className="rounded-full p-3 text-red-600 hover:bg-red-50"><Trash2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
+                        <button type="button" onClick={() => beginEdit(ward)} aria-label={`Edit ${ward.name}`} className="h-8 w-8 rounded-lg text-blue-600 hover:bg-blue-50"><Pencil className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
+                        <button type="button" onClick={() => setDeleteId(ward.id)} aria-label={`Delete ${ward.name}`} className="h-8 w-8 rounded-lg text-red-600 hover:bg-red-50"><Trash2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
                       </>
                     )}
                   </div>
@@ -385,14 +385,14 @@ export function WardsScreen() {
               Are you sure you want to delete "{deleteWard.name}"? This action cannot be undone.
             </p>
             <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-end">
-              <button type="button" onClick={() => setDeleteId(null)} className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-gray-200 px-4 text-sm font-bold text-gray-600">Cancel</button>
+              <button type="button" onClick={() => setDeleteId(null)} className="inline-flex items-center justify-center rounded-lg border border-gray-200 px-3 py-1.5 text-[11px] font-bold text-gray-600">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
                   setNotice(`Deleting ward ${deleteWard.name}`)
                   setDeleteId(null)
                 }}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-red-600 px-4 text-sm font-bold text-white hover:bg-red-700"
+                className="inline-flex items-center justify-center rounded-lg bg-red-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-red-700"
               >
                 Delete
               </button>

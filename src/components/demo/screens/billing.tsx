@@ -61,7 +61,7 @@ const STAT_CARDS = [
 function HeldNotice({ text, onDismiss }: { text: string; onDismiss: () => void }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
-      <span>{text} This is outside this preview — nothing was saved and no bill changed.</span>
+      <span>{text} This is outside this preview. Nothing was saved and no bill changed.</span>
       <button type="button" onClick={onDismiss} className="shrink-0 font-semibold text-[#243062]">Dismiss</button>
     </div>
   )
@@ -200,8 +200,8 @@ function CancelBillModal({ bill, onClose, onConfirm }: { bill: Bill; onClose: ()
           </p>
         </div>
         <div className="flex flex-col gap-3 border-t border-gray-200 p-4 sm:flex-row sm:justify-end md:p-6">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-md bg-gray-300 px-4 text-sm font-bold text-gray-700">Cancel</button>
-          <button type="button" onClick={onConfirm} className="min-h-[44px] rounded-md bg-red-600 px-4 text-sm font-bold text-white hover:bg-red-700">Cancel Bill</button>
+          <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-700">Cancel</button>
+          <button type="button" onClick={onConfirm} className="rounded-lg bg-red-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-red-700">Cancel Bill</button>
         </div>
       </div>
     </div>
@@ -295,8 +295,8 @@ function ReconciliationModal({
             {error ? <p className="text-xs font-semibold text-red-600" role="alert">{error}</p> : null}
           </div>
           <div className="flex shrink-0 flex-col gap-2 border-t border-gray-100 bg-white px-5 py-4 sm:flex-row sm:justify-end md:px-6">
-            <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Cancel</button>
-            <button type="submit" className="min-h-[44px] rounded-xl bg-blue-600 px-4 text-sm font-bold text-white hover:bg-blue-700">Submit Request</button>
+            <button type="button" onClick={onClose} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Cancel</button>
+            <button type="submit" className="rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-blue-700">Submit Request</button>
           </div>
         </form>
       </div>
@@ -326,7 +326,7 @@ function DischargeRequestsView({ onProcess }: { onProcess: (request: typeof disc
           <button
             type="button"
             onClick={() => onProcess(request)}
-            className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-xs font-bold text-white hover:bg-blue-700"
+            className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-blue-700"
           >
             Process Bills <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -395,7 +395,7 @@ function WalletBoard({ notice, setNotice }: { notice: string | null; setNotice: 
             type="button"
             onClick={() => changeKind(entry)}
             className={cn(
-              'min-h-[44px] rounded-full border px-4 text-[11px] font-bold uppercase tracking-wider',
+              'rounded-lg border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider',
               kind === entry ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-600',
             )}
           >
@@ -425,7 +425,7 @@ function WalletBoard({ notice, setNotice }: { notice: string | null; setNotice: 
                 type="button"
                 onClick={() => { setSelectedId(owner.id); setAccount('') }}
                 className={cn(
-                  'flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left text-xs',
+                  'flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[11px]',
                   selectedId === owner.id
                     ? kind === 'PATIENT' ? 'border-teal-200 bg-teal-50' : 'border-blue-200 bg-blue-50'
                     : 'border-gray-100 bg-white hover:bg-gray-50',
@@ -457,7 +457,7 @@ function WalletBoard({ notice, setNotice }: { notice: string | null; setNotice: 
                   <button
                     type="button"
                     onClick={() => setRefundOpen(true)}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-50 px-3 text-[10px] font-bold text-amber-700 uppercase hover:bg-amber-100"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-2.5 py-1 text-[10px] font-bold text-amber-700 uppercase hover:bg-amber-100"
                   >
                     <Undo2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> Refund
                   </button>
@@ -466,7 +466,7 @@ function WalletBoard({ notice, setNotice }: { notice: string | null; setNotice: 
                     onClick={() => setNotice('Wallet balance refreshed.')}
                     title="Refresh"
                     aria-label="Refresh"
-                    className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gray-200"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200"
                   >
                     <RefreshCw className="h-4 w-4 text-gray-500" strokeWidth={2} aria-hidden="true" />
                   </button>
@@ -532,7 +532,7 @@ function WalletBoard({ notice, setNotice }: { notice: string | null; setNotice: 
                 {method === 'Cash' ? 'Funds are credited to the selected cash vault.' : 'Crediting the selected account for tracking. The wallet balance updates immediately.'}
               </p>
             </div>
-            <button type="submit" className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl bg-blue-600 px-4 text-[11px] font-bold tracking-wider text-white uppercase active:scale-[0.99] sm:w-auto">
+            <button type="submit" className="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold tracking-wider text-white uppercase active:scale-[0.99] sm:w-auto">
               Fund Wallet
             </button>
           </form>
@@ -590,8 +590,8 @@ function WalletBoard({ notice, setNotice }: { notice: string | null; setNotice: 
               <textarea rows={3} value={refundReason} onChange={(event) => setRefundReason(event.target.value)} placeholder="Optional reason for the refund" className="w-full rounded-xl border border-gray-200 px-3 py-2 text-sm" aria-label="Reason" />
             </label>
             <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-end">
-              <button type="button" onClick={() => setRefundOpen(false)} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800">Cancel</button>
-              <button type="submit" className="min-h-[44px] rounded-xl bg-amber-600 px-4 text-sm font-bold text-white hover:bg-amber-700">Submit Refund Request</button>
+              <button type="button" onClick={() => setRefundOpen(false)} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800">Cancel</button>
+              <button type="submit" className="rounded-lg bg-amber-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-amber-700">Submit Refund Request</button>
             </div>
           </form>
         </div>
@@ -723,7 +723,7 @@ export function BillingScreen({
             type="button"
             onClick={() => switchTab(entry.id)}
             className={cn(
-              'inline-flex min-h-[36px] items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider',
+              'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider',
               tab === entry.id ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300',
             )}
           >
@@ -771,7 +771,7 @@ export function BillingScreen({
               title="Toggle filters"
               aria-label={showFilters ? 'Hide filters' : 'Show filters'}
               aria-expanded={showFilters}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-gray-200 bg-white lg:hidden"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white lg:hidden"
             >
               <Settings2 className="h-4 w-4 text-gray-500" strokeWidth={2} aria-hidden="true" />
             </button>

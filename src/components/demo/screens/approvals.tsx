@@ -108,13 +108,13 @@ function ActionButtons({
 }) {
   const actionable = request.status === 'PENDING' && request.awaitingMyAction
   return (
-    <div className="flex flex-wrap items-center justify-end gap-1">
+    <div className="flex items-center justify-end gap-1">
       <button
         type="button"
         onClick={onAudit}
         title="Audit Record"
         aria-label="Audit Record"
-        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-400 hover:bg-blue-50 hover:text-blue-600"
       >
         <Eye className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
       </button>
@@ -123,21 +123,25 @@ function ActionButtons({
           <>
             <button
               type="button"
-              onClick={onDecline}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-rose-200 bg-white px-2.5 text-[10px] font-bold text-rose-600"
+              onClick={onApprove}
+              title="Quick Approve"
+              aria-label="Quick Approve"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100"
             >
-              <XCircle className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Decline
+              <CheckCircle2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </button>
             <button
               type="button"
-              onClick={onApprove}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-emerald-600 px-2.5 text-[10px] font-bold text-white"
+              onClick={onDecline}
+              title="Decline"
+              aria-label="Decline"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100"
             >
-              <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Quick Approve
+              <XCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             </button>
           </>
         ) : (
-          <span className="px-2 text-[9px] font-bold tracking-wide text-slate-400 uppercase">Not yours</span>
+          <span className="px-2 text-[9px] font-bold tracking-wide text-slate-300 uppercase">Not yours</span>
         )
       ) : null}
     </div>
@@ -265,33 +269,43 @@ export function ApprovalsScreen() {
       {notice ? <HeldNotice text={notice} onDismiss={() => setNotice('')} /> : null}
 
       <div className="flex flex-col gap-4 md:flex-row">
-        <aside className={cn(card, 'shrink-0 transition-all', collapsed ? 'w-12' : 'w-44')}>
-          <div className="flex min-h-[44px] items-center justify-between gap-1 border-b border-slate-100 px-2">
-            {!collapsed ? <span className={sectionLabel}>Entity Type</span> : null}
+        <aside
+          className={cn(
+            'flex w-44 shrink-0 flex-col self-start border-r border-slate-200 bg-slate-50/50 transition-all duration-300 md:sticky md:top-[64px]',
+            collapsed && 'w-12',
+          )}
+        >
+          <div className="flex items-center justify-between gap-1 border-b border-slate-200 bg-white p-3">
+            {!collapsed ? (
+              <h2 className="text-[11px] font-bold tracking-widest text-slate-400 uppercase">Entity Type</h2>
+            ) : null}
             <button
               type="button"
               onClick={() => setCollapsed((open) => !open)}
               title="Toggle entity type filter"
               aria-label="Toggle entity type filter"
               aria-expanded={!collapsed}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-500 hover:bg-slate-50"
+              className="rounded p-1 text-slate-400 hover:bg-slate-100"
             >
-              <ChevronRight className={cn('h-4 w-4 transition-transform', !collapsed && 'rotate-90')} strokeWidth={2} aria-hidden="true" />
+              <ChevronRight className={cn('h-4 w-4 transition-transform', !collapsed && 'rotate-180')} strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
-          <nav className="space-y-0.5 p-1.5" aria-label="Entity types">
+          <div className="border-b border-slate-200 bg-white p-1.5">
             <button
               type="button"
               onClick={() => chooseEntity('ALL')}
-              title="All"
+              title="All Types"
               className={cn(
-                'flex min-h-[44px] w-full items-center gap-2 rounded-lg px-2 text-[11px] font-semibold',
-                entity === 'ALL' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-50',
+                'flex w-full items-center gap-1.5 rounded px-2 py-1.5 text-[12px] font-semibold transition-all',
+                entity === 'ALL' ? 'bg-slate-800 text-white' : 'text-slate-600 hover:bg-slate-200',
+                collapsed && 'justify-center',
               )}
             >
-              {!collapsed ? <LayoutGrid className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" /> : null}
-              {collapsed ? 'AL' : 'All'}
+              <LayoutGrid className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
+              {!collapsed ? <span>All</span> : null}
             </button>
+          </div>
+          <nav className="flex-1 space-y-0.5 p-1.5" aria-label="Entity types">
             {approvalEntityTypes.map((type) => (
               <button
                 key={type}
@@ -299,55 +313,61 @@ export function ApprovalsScreen() {
                 onClick={() => chooseEntity(type)}
                 title={entityLabel(type)}
                 className={cn(
-                  'flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-2 text-[11px] font-semibold',
-                  !collapsed && 'justify-start',
-                  entity === type ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-50',
-                  collapsed && 'font-mono text-[10px]',
+                  'flex w-full items-center justify-between rounded px-2 py-1.5 text-[12px] font-medium transition-all',
+                  entity === type ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-200',
+                  collapsed && 'justify-center',
                 )}
               >
-                {collapsed ? abbreviation(type) : entityLabel(type)}
+                {collapsed ? (
+                  <span className="text-[10px] font-bold text-slate-700">{abbreviation(type)}</span>
+                ) : (
+                  <span className="truncate pr-1 text-[12px]">{entityLabel(type)}</span>
+                )}
               </button>
             ))}
           </nav>
         </aside>
 
         <div className="min-w-0 flex-1 space-y-4">
-          <div className={cn(card, 'flex flex-wrap items-center justify-between gap-2 p-2')}>
-            <div className="-mx-1 flex flex-wrap items-center gap-1 overflow-x-auto px-1">
-              <button
-                type="button"
-                onClick={chooseAwaiting}
-                className={cn(
-                  'inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-3 text-[10px] font-bold whitespace-nowrap',
-                  awaiting ? 'bg-slate-900 text-white' : 'text-slate-500 hover:bg-slate-50',
-                )}
-              >
-                <UserCheck className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Awaiting your action
-              </button>
-              <span className="mx-1 hidden h-5 w-px bg-slate-200 sm:block" aria-hidden="true" />
-              {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as StatusFilter[]).map((entry) => (
-                <button
-                  key={entry}
-                  type="button"
-                  onClick={() => chooseStatus(entry)}
-                  className={cn(
-                    'inline-flex min-h-[44px] shrink-0 items-center rounded-full px-3 text-[10px] font-bold capitalize whitespace-nowrap',
-                    !awaiting && status === entry ? 'bg-slate-900 text-white' : 'text-slate-500 hover:bg-slate-50',
-                  )}
-                >
-                  {entry === 'ALL' ? 'All' : entry.charAt(0) + entry.slice(1).toLowerCase()}
-                </button>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-slate-100 px-2 py-1 text-[9px] font-semibold text-slate-500">Configure approval chains</span>
+          <div className="flex flex-col gap-2 border-b border-slate-200 bg-white px-4 py-3 md:flex-row md:items-center md:justify-between">
+            <div className="flex justify-start">
               <button
                 type="button"
                 onClick={() => setWorkflowsOpen(true)}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-[10px] font-bold text-[#243062]"
+                title="Configure approval chains"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-[#243062] hover:bg-slate-50"
               >
                 <ListTree className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Workflows
               </button>
+            </div>
+            <div className="flex items-center justify-end gap-2 overflow-x-auto">
+              <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 p-1">
+                <button
+                  type="button"
+                  onClick={chooseAwaiting}
+                  title="Only requests whose current approval step is yours"
+                  className={cn(
+                    'inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1 text-[10px] font-bold whitespace-nowrap',
+                    awaiting ? 'bg-slate-900 text-white' : 'text-slate-500 hover:bg-slate-200',
+                  )}
+                >
+                  <UserCheck className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> Awaiting your action
+                </button>
+                <span className="mx-1 hidden h-5 w-px bg-slate-200 sm:block" aria-hidden="true" />
+                {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as StatusFilter[]).map((entry) => (
+                  <button
+                    key={entry}
+                    type="button"
+                    onClick={() => chooseStatus(entry)}
+                    className={cn(
+                      'inline-flex shrink-0 items-center rounded-lg px-2.5 py-1 text-[10px] font-bold capitalize whitespace-nowrap',
+                      !awaiting && status === entry ? 'bg-slate-900 text-white' : 'text-slate-500 hover:bg-slate-200',
+                    )}
+                  >
+                    {entry === 'ALL' ? 'All' : entry.charAt(0) + entry.slice(1).toLowerCase()}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 

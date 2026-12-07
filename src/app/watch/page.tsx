@@ -9,14 +9,14 @@ import { ogImage } from '@/lib/seo'
 import { walkthrough, walkthroughChapters } from '@/lib/data/video'
 
 export const metadata: Metadata = {
-  title: 'The CareByte walkthrough',
+  title: 'The CareByte by CodeByte walkthrough',
   description:
-    'Watch the full CareByte EMR walkthrough: patient registration, the clinical record, consultations, billing, pharmacy and stock, and radiology with DICOM.',
+    'Watch the full CareByte by CodeByte walkthrough: patient registration, the clinical record, consultations, billing, pharmacy and stock, and radiology with DICOM.',
   alternates: { canonical: '/watch' },
   openGraph: {
-    title: 'The CareByte walkthrough | CodeByte',
+    title: 'The CareByte by CodeByte walkthrough | CodeByte',
     description:
-      'The full CareByte EMR walkthrough, from patient registration to billing, pharmacy and radiology.',
+      'The full CareByte by CodeByte walkthrough, from patient registration to billing, pharmacy and radiology.',
     url: '/watch',
     type: 'website',
     images: [ogImage],
@@ -30,7 +30,7 @@ export default function WatchPage() {
         <PageHeader
           eyebrow="Walkthrough"
           title="See the whole system, not a slide deck."
-          lede={`The full CareByte walkthrough runs ${walkthrough.duration}. It follows one patient from registration through the clinical record, billing, pharmacy and radiology. Start at the beginning, or go straight to the part your team is deciding on.`}
+          lede={`The full CareByte by CodeByte walkthrough runs ${walkthrough.duration}. It follows one patient from registration through the clinical record, billing, pharmacy and radiology. Start at the beginning, or go straight to the part your team is deciding on.`}
         />
 
         <section className="section-y bg-canvas">
@@ -43,7 +43,7 @@ export default function WatchPage() {
                 duration={walkthrough.duration}
               />
               <p className="mt-5 max-w-[560px] text-caption text-faint">
-                Recorded in CareByte. The player loads only after you press
+                Recorded in CareByte by CodeByte. The player loads only after you press
                 play, so the page stays light on mobile data.
               </p>
             </div>

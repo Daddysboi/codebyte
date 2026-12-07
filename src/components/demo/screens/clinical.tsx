@@ -525,7 +525,7 @@ function Dot() {
    a desk scans a queue on before reading a word of it. An idle out-patient visit
    is the backlog, so it leads; a pending discharge is ready to hand back; a
    closed visit is spent; anything else is live work. Resolved in that order, so
-   priority is not consulted — the shipped rail keys off status and staleness
+   priority is not consulted: the shipped rail keys off status and staleness
    only, and an EMERGENCY row stays blue while it is still being seen to. */
 function rowAccent(row: DemoEncounter) {
   if (row.stale) return 'bg-red-500'
@@ -862,7 +862,7 @@ export function EncountersScreen({ nav }: { nav: DemoNav }) {
   return (
     <div className="flex">
       {/* Wards: the shipped page's sub-side-nav. A narrow column to the left of
-          the workspace at every width — never a strip stacked above it, because
+          the workspace at every width, never a strip stacked above it, because
           a rail you have to scroll back up to reach the queue is not a rail. */}
       {railHidden ? null : (
       <aside
@@ -997,7 +997,7 @@ export function EncountersScreen({ nav }: { nav: DemoNav }) {
                     reset()
                   }}
                   aria-pressed={active}
-                  className={`flex min-h-[32px] items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap transition-all sm:min-h-[40px] sm:px-4 sm:py-2 sm:text-xs ${
+                  className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap transition-all sm:text-[11px] ${
                     active
                       ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/60'
                       : 'text-slate-500 hover:text-slate-700'

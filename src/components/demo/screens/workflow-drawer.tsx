@@ -223,7 +223,7 @@ export function WorkflowDrawer({
                 type="button"
                 onClick={() => { setEntity(type); setEditing(false); setDraft(blankDraft(type)) }}
                 className={cn(
-                  'inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-3 text-[10px] font-bold whitespace-nowrap',
+                  'inline-flex shrink-0 items-center rounded-lg border px-2.5 py-1 text-[10px] font-bold whitespace-nowrap',
                   entity === type
                     ? 'border-slate-900 bg-slate-900 text-white'
                     : cn('bg-white', prod.line, prod.body),
@@ -238,7 +238,7 @@ export function WorkflowDrawer({
             <div className={cn('mt-4 rounded-2xl border p-4', prod.line, prod.surface)}>
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <h3 className={cn('text-sm font-bold', prod.ink)}>
-                  {draft.id ? `Edit: ${draft.name}` : `New Workflow — ${entityLabel(draft.entityType)}`}
+                  {draft.id ? `Edit: ${draft.name}` : `New Workflow: ${entityLabel(draft.entityType)}`}
                 </h3>
                 <button type="button" onClick={cancelEdit} className="min-h-[44px] text-[10px] font-bold text-[#243062]">
                   Cancel edit
@@ -251,7 +251,7 @@ export function WorkflowDrawer({
                   <input
                     value={draft.name}
                     onChange={(event) => patchDraft({ name: event.target.value })}
-                    placeholder="e.g. Requisition Approval — HOD + Admin"
+                    placeholder="e.g. Requisition Approval, HOD + Admin"
                     aria-label="Workflow name"
                     className={fieldClass}
                   />
@@ -273,8 +273,8 @@ export function WorkflowDrawer({
                   <p className={cn('text-[11px] font-bold', prod.ink)}>Active</p>
                   <p className={cn('mt-0.5 text-[10px] leading-relaxed', prod.faint)}>
                     {draft.active
-                      ? 'Active — new requests follow this chain.'
-                      : 'Inactive — requests use the single-step approval path.'}
+                      ? 'Active: new requests follow this chain.'
+                      : 'Inactive: requests use the single-step approval path.'}
                   </p>
                 </div>
                 <button
@@ -366,7 +366,7 @@ export function WorkflowDrawer({
                               type="button"
                               onClick={() => patchLevel(level.id, { approverType: kind })}
                               className={cn(
-                                'min-h-[44px] rounded-full px-3 text-[10px] font-bold capitalize',
+                                'rounded-lg px-2.5 py-1 text-[10px] font-bold capitalize',
                                 level.approverType === kind ? 'bg-slate-900 text-white' : 'text-slate-500',
                               )}
                             >
@@ -425,7 +425,7 @@ export function WorkflowDrawer({
                 </div>
               ) : (
                 <p className={cn('mt-2 rounded-xl border border-dashed px-3 py-6 text-center text-[11px]', prod.line, prod.faint)}>
-                  No levels yet — click &quot;Add Level&quot;.
+                  No levels yet. Click &quot;Add Level&quot;.
                 </p>
               )}
 
@@ -434,7 +434,7 @@ export function WorkflowDrawer({
                 <button
                   type="button"
                   onClick={save}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#243062] px-4 text-[11px] font-bold text-white"
+                  className="inline-flex items-center justify-center rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white"
                 >
                   {draft.id ? 'Save Changes' : 'Create Workflow'}
                 </button>
@@ -516,7 +516,7 @@ export function WorkflowDrawer({
                   <button
                     type="button"
                     onClick={startNew}
-                    className="mt-3 inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-blue-200 bg-blue-50 px-3 text-[10px] font-bold text-blue-700"
+                    className="mt-3 inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1 text-[10px] font-bold text-blue-700"
                   >
                     <Plus className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" /> + New Workflow
                   </button>
@@ -531,7 +531,7 @@ export function WorkflowDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#243062] px-4 text-[11px] font-bold text-white"
+            className="inline-flex items-center justify-center rounded-lg bg-[#243062] px-3 py-1.5 text-[11px] font-bold text-white"
           >
             Done
           </button>

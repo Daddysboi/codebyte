@@ -83,7 +83,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'A mature workflow checks eligibility and benefit limits before the patient is treated, captures the encounter coding needed for adjudication, submits the claim, tracks it through approval, query or rejection, and reconciles the settled amount against the original bill. The operationally decisive part is the query loop — getting the reason for a rejection back to the clinician who can actually fix it. Without that loop, automation just moves the backlog somewhere else.',
+        text: 'A mature workflow checks eligibility and benefit limits before the patient is treated, captures the encounter coding needed for adjudication, submits the claim, tracks it through approval, query or rejection, and reconciles the settled amount against the original bill. The operationally decisive part is the query loop: getting the reason for a rejection back to the clinician who can actually fix it. Without that loop, automation just moves the backlog somewhere else.',
       },
       {
         type: 'h3',
@@ -137,7 +137,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Ask for a contractual response time and a named escalation path. Then check whether maintenance and support are included in the monthly fee or quietly billed as a separate recurring line — some vendors quote a headline monthly price and treat support as an annual add-on, which changes the real total considerably over a term.',
+        text: 'Ask for a contractual response time and a named escalation path. Then check whether maintenance and support are included in the monthly fee or quietly billed as a separate recurring line. Some vendors quote a headline monthly price and treat support as an annual add-on, which changes the real total considerably over a term.',
       },
       {
         type: 'h2',
@@ -157,7 +157,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'This is genuinely attractive if you want finance, HR and procurement in the same system as the chart, and in-house ERP does avoid a class of integration work. The trade-off is the pattern from criterion three — breadth usually means you license the whole suite to fix one department. The question to ask is how much of it you would actually be licensed to use, and what the licence looks like if you later want to drop a module.',
+        text: 'This is genuinely attractive if you want finance, HR and procurement in the same system as the chart, and in-house ERP does avoid a class of integration work. The trade-off is the pattern from criterion three: breadth usually means you license the whole suite to fix one department. The question to ask is how much of it you would actually be licensed to use, and what the licence looks like if you later want to drop a module.',
       },
       {
         type: 'h3',
@@ -169,7 +169,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Two things to interrogate here. First, this category competes on certifications and national integrations, so ask which are certified and by whom, and ask for proof of a national payer or health-exchange connection actually live in production rather than on a roadmap — the vendors in this category are unusually clear about the difference, which makes it easy to check. Second, confirm the size band you are being sold into. A system built for 200 beds is rarely the right answer for a 30-bed facility, however good the demo looks.',
+        text: 'Two things to interrogate here. First, this category competes on certifications and national integrations, so ask which are certified and by whom, and ask for proof of a national payer or health-exchange connection actually live in production rather than on a roadmap. The vendors in this category are unusually clear about the difference, which makes it easy to check. Second, confirm the size band you are being sold into. A system built for 200 beds is rarely the right answer for a 30-bed facility, however good the demo looks.',
       },
       {
         type: 'h3',
@@ -229,7 +229,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'CodeByte is built for the provider who needs the clinical record and the revenue cycle in the same place, at a published price rather than a quote you have to negotiate. The record is organised around the encounter, so one visit — history, observations, orders, results, prescriptions and consent — is a single object rather than pieces scattered across department screens.',
+        text: 'CodeByte is built for the provider who needs the clinical record and the revenue cycle in the same place, at a published price rather than a quote you have to negotiate. The record is organised around the encounter, so one visit (history, observations, orders, results, prescriptions and consent) is a single object rather than pieces scattered across department screens.',
       },
       {
         type: 'table',
@@ -266,7 +266,7 @@ export const posts: Post[] = [
           'The disconnect test. Disable the network mid-consultation. Complete and close the encounter with orders and prescriptions. Restore it and ask to see the reconciliation and conflict handling.',
           'The rejected-claim test. Take a real declined claim from your own history. Ask the system to show the encounter data that produced it, correct the coding and re-submit with a tracked state.',
           'The interoperability test. Request an HL7 FHIR R4 read against a record during the demo, not in a slide.',
-          'The single-department test. Ask them to scope and demonstrate one module — laboratory, pharmacy or radiology — against the shared patient identity, without the rest of the suite.',
+          'The single-department test. Ask them to scope and demonstrate one module (laboratory, pharmacy or radiology) against the shared patient identity, without the rest of the suite.',
           'The imaging test. If radiology is in scope, open a study from the order and read it with priors alongside, without leaving the encounter or opening a second application.',
           'The audit test. Have an ordinary staff role attempt to open a record they should not see, and check what the audit trail recorded about that attempt.',
           'The training test. Give a nurse or a cashier the system with no briefing and watch what happens. That is your real go-live curve.',
@@ -276,7 +276,7 @@ export const posts: Post[] = [
       {
         type: 'callout',
         title: 'Where CodeByte fits',
-        text: 'If CodeByte is on your shortlist, run test two and test five first — the rejected-claim test and the imaging test — because they are the two we are prepared to be judged on. Send us your facility count, the modules you need and the systems you already run, and we will come back with a scoped proposal and the commercial terms. There is no cost to that conversation.',
+        text: 'If CodeByte is on your shortlist, run test two and test five first (the rejected-claim test and the imaging test) because they are the two we are prepared to be judged on. Send us your facility count, the modules you need and the systems you already run, and we will come back with a scoped proposal and the commercial terms. There is no cost to that conversation.',
         links: [{ phrase: 'our pricing page', href: '/pricing' }],
       },
       {
@@ -305,7 +305,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'The honest constraint is usually data migration and training rather than software configuration. Ask any vendor what is on their critical path and what happens to your go-live date if migration slips — the answer reveals how much of the delivery is actually theirs.',
+        text: 'The honest constraint is usually data migration and training rather than software configuration. Ask any vendor what is on their critical path and what happens to your go-live date if migration slips. The answer reveals how much of the delivery is actually theirs.',
       },
       {
         type: 'h2',
@@ -341,7 +341,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Most Nigerian hospitals end up needing both — a clinical record and the operational layer for registration, appointments, billing, inventory and reporting. Buying them as one platform avoids integration work. Read our explainer on the difference between EMR, EHR and HMS before you decide which scope you are actually buying.',
+        text: 'Most Nigerian hospitals end up needing both: a clinical record and the operational layer for registration, appointments, billing, inventory and reporting. Buying them as one platform avoids integration work. Read our explainer on the difference between EMR, EHR and HMS before you decide which scope you are actually buying.',
         links: [{ phrase: 'the difference between EMR, EHR and HMS', href: '/blog/emr-ehr-or-hms-nigeria' }],
       },
       {
@@ -372,7 +372,7 @@ export const posts: Post[] = [
     body: [
       {
         type: 'p',
-        text: 'Ask three Nigerian hospitals what system they use and you will get EMR, EHR and HMS used as if they mean the same thing. They are three different scopes, and the confusion costs buyers money — usually by purchasing a clinical record and discovering it does not do billing, or buying a management suite and discovering it cannot hold an encounter.',
+        text: 'Ask three Nigerian hospitals what system they use and you will get EMR, EHR and HMS used as if they mean the same thing. They are three different scopes, and the confusion costs buyers money, usually by purchasing a clinical record and discovering it does not do billing, or buying a management suite and discovering it cannot hold an encounter.',
       },
       {
         type: 'h2',
@@ -380,7 +380,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'An Electronic Medical Record is the clinical documentation of a patient encounter — history, observations, diagnoses, orders, results and prescriptions. It is what a clinician uses during and after a consultation, and the unit that matters is the encounter: one visit, documented once, with everything belonging to it attached.',
+        text: 'An Electronic Medical Record is the clinical documentation of a patient encounter: history, observations, diagnoses, orders, results and prescriptions. It is what a clinician uses during and after a consultation, and the unit that matters is the encounter: one visit, documented once, with everything belonging to it attached.',
       },
       {
         type: 'h2',
@@ -450,7 +450,7 @@ export const posts: Post[] = [
     body: [
       {
         type: 'p',
-        text: 'A rejected claim is money a hospital earned but did not collect. In the Nigerian HMO market, rejection rates routinely run above 20%, and the same five causes appear repeatedly. The fix is not better negotiation — it is a workflow that catches the problem before the claim leaves your system.',
+        text: 'A rejected claim is money a hospital earned but did not collect. In the Nigerian HMO market, rejection rates routinely run above 20%, and the same five causes appear repeatedly. The fix is not better negotiation. It is a workflow that catches the problem before the claim leaves your system.',
       },
       {
         type: 'h2',
@@ -466,7 +466,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'This is entirely preventable. An eligibility check before the encounter — in real time, against the payer system — tells you whether the patient is covered, what their benefit limits are, and whether the proposed service is within scope.',
+        text: 'This is entirely preventable. An eligibility check before the encounter, in real time and against the payer system, tells you whether the patient is covered, what their benefit limits are, and whether the proposed service is within scope.',
       },
       {
         type: 'h3',
@@ -498,7 +498,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Most Nigerian HMOs have strict submission windows — often 30 to 90 days from the date of service. Claims submitted outside the window are rejected regardless of merit.',
+        text: 'Most Nigerian HMOs have strict submission windows, often 30 to 90 days from the date of service. Claims submitted outside the window are rejected regardless of merit.',
       },
       {
         type: 'p',
@@ -514,7 +514,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'The only defence is keeping your coding rules in sync with payer requirements. When a payer publishes an update, your system should reflect it — not six months later, when the rejections start accumulating.',
+        text: 'The only defence is keeping your coding rules in sync with payer requirements. When a payer publishes an update, your system should reflect it, not six months later, when the rejections start accumulating.',
       },
       {
         type: 'h2',
@@ -527,12 +527,12 @@ export const posts: Post[] = [
       {
         type: 'ol',
         items: [
-          'Eligibility check before treatment — real-time, against the payer system.',
-          'Encounter documentation with coding embedded — the diagnosis and procedure are recorded once, by the clinician.',
-          'Required documentation enforced at order time — prior auth, reports, results.',
-          'Claim generation from encounter data — no re-keying, no export-import loop.',
-          'Submission with tracked state — pending, approved, queried, rejected.',
-          'Rejection handling with a loop back to the clinician — the person who can fix the problem sees the reason.',
+          'Eligibility check before treatment: real time, against the payer system.',
+          'Encounter documentation with coding embedded: the diagnosis and procedure are recorded once, by the clinician.',
+          'Required documentation enforced at order time: prior auth, reports, results.',
+          'Claim generation from encounter data, with no re-keying and no export-import loop.',
+          'Submission with tracked state: pending, approved, queried, rejected.',
+          'Rejection handling with a loop back to the clinician, so the person who can fix the problem sees the reason.',
         ],
       },
       {
@@ -541,7 +541,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Most systems stop at submission. A mature system continues through adjudication. When a claim is queried or rejected, the reason must route to the clinician who can correct it — not to a claims officer who cannot change the clinical record.',
+        text: 'Most systems stop at submission. A mature system continues through adjudication. When a claim is queried or rejected, the reason must route to the clinician who can correct it, not to a claims officer who cannot change the clinical record.',
       },
       {
         type: 'p',
@@ -562,7 +562,7 @@ export const posts: Post[] = [
         items: [
           'Does eligibility check happen before treatment or after?',
           'Is claim coding derived from the encounter or entered separately?',
-          'How are rejections handled — who sees the reason and can they fix it?',
+          'How are rejections handled, who sees the reason, and can they fix it?',
           'Does the system track claim age and flag expiring submissions?',
           'When a payer updates their rules, how does your system reflect the change?',
         ],
@@ -583,7 +583,7 @@ export const posts: Post[] = [
     body: [
       {
         type: 'p',
-        text: 'Nigerian hospitals run on unstable power and intermittent internet. A clinical system that locks when the ISP has an afternoon outage is not an inconvenience — it is a patient-safety problem. Offline-first is not a feature; it is the baseline requirement.',
+        text: 'Nigerian hospitals run on unstable power and intermittent internet. A clinical system that locks when the ISP has an afternoon outage is not an inconvenience. It is a patient-safety problem. Offline-first is not a feature; it is the baseline requirement.',
       },
       {
         type: 'h2',
@@ -603,7 +603,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Only the third is offline-first. The clinician completes the entire encounter — history, observations, orders, prescriptions — with the network disconnected. When connectivity returns, the system reconciles the local record with the server, detecting conflicts if two clinicians edited the same record.',
+        text: 'Only the third is offline-first. The clinician completes the entire encounter, from history and observations to orders and prescriptions, with the network disconnected. When connectivity returns, the system reconciles the local record with the server, detecting conflicts if two clinicians edited the same record.',
       },
       {
         type: 'h2',
@@ -615,7 +615,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'The operational cost is not just the outage itself. It is the backlog that follows — encounters reconstructed from memory, orders re-entered, prescriptions rewritten. That is where errors enter the record.',
+        text: 'The operational cost is not just the outage itself. It is the backlog that follows: encounters reconstructed from memory, orders re-entered, prescriptions rewritten. That is where errors enter the record.',
       },
       {
         type: 'h2',
@@ -718,7 +718,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'You buy a LIMS from one vendor and an EMR from another. A third party — sometimes one of the two vendors, sometimes a consultant — builds the bridge between them.',
+        text: 'You buy a LIMS from one vendor and an EMR from another. A third party, sometimes one of the two vendors and sometimes a consultant, builds the bridge between them.',
       },
       {
         type: 'p',
@@ -746,7 +746,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Reconciling these disagreements is manual work. It is also clinical risk — a missing result is a missing diagnosis.',
+        text: 'Reconciling these disagreements is manual work. It is also clinical risk: a missing result is a missing diagnosis.',
       },
       {
         type: 'h2',
@@ -817,7 +817,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'FHIR defines resources — Patient, Encounter, Observation, MedicationRequest, DiagnosticReport — with a standard structure and a standard API. A FHIR-compliant system exposes these resources over HTTP, so any other system that speaks FHIR can read and write them.',
+        text: 'FHIR defines resources such as Patient, Encounter, Observation, MedicationRequest and DiagnosticReport, with a standard structure and a standard API. A FHIR-compliant system exposes these resources over HTTP, so any other system that speaks FHIR can read and write them.',
       },
       {
         type: 'h2',
@@ -825,7 +825,7 @@ export const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'Integration is the single most common cause of delayed EMR rollouts in Nigeria. Hospitals have existing systems — laboratory instruments, radiology PACS, payer portals — that must talk to the EMR.',
+        text: 'Integration is the single most common cause of delayed EMR rollouts in Nigeria. Hospitals have existing systems, including laboratory instruments, radiology PACS and payer portals, that must talk to the EMR.',
       },
       {
         type: 'p',
@@ -897,12 +897,12 @@ export const posts: Post[] = [
       {
         type: 'ul',
         items: [
-          'Patient — patient demographics and identifiers.',
-          'Encounter — the visit or admission.',
-          'Observation — lab results, vitals, clinical measurements.',
-          'MedicationRequest — prescriptions and orders.',
-          'DiagnosticReport — lab and radiology reports.',
-          'Condition — diagnoses and problems.',
+          'Patient: patient demographics and identifiers.',
+          'Encounter: the visit or admission.',
+          'Observation: lab results, vitals and clinical measurements.',
+          'MedicationRequest: prescriptions and orders.',
+          'DiagnosticReport: lab and radiology reports.',
+          'Condition: diagnoses and problems.',
         ],
       },
       {
@@ -960,7 +960,7 @@ export const posts: Post[] = [
         items: [
           'Explicit consent is required for processing, with the purpose clearly stated.',
           'Data must only be used for the purpose it was collected for (purpose limitation).',
-          'Retention periods must be defined and enforced — data cannot be kept indefinitely.',
+          'Retention periods must be defined and enforced: data cannot be kept indefinitely.',
           'Cross-border transfer requires adequate protection in the destination country.',
           'Data subjects have the right to access, correct and delete their records.',
           'Breach notification must happen within 72 hours of discovery.',
@@ -1024,7 +1024,7 @@ export const posts: Post[] = [
           'Encryption at rest and in transit.',
           'Access control with role-based permissions and audit trails.',
           'Authentication controls (MFA where appropriate).',
-          'Retention and deletion controls — data must be deletable on request.',
+          'Retention and deletion controls: data must be deletable on request.',
           'Backup and recovery controls.',
           'Breach detection and notification capability.',
         ],

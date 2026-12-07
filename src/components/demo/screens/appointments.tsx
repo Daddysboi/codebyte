@@ -102,9 +102,9 @@ function RowActions({
             title={labelled ? undefined : `${action.label} ${row.reference}`}
             aria-label={labelled ? undefined : `${action.label} ${row.reference}`}
             onClick={() => onAction({ action: action.label, reference: row.reference })}
-            className={`rounded-xl transition-all ${action.className} ${
+            className={`rounded-lg transition-all ${action.className} ${
               labelled
-                ? 'flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 px-4'
+                ? 'flex h-8 min-w-0 items-center justify-center gap-1.5 px-2.5'
                 : 'p-2'
             }`}
           >
@@ -167,7 +167,7 @@ export function AppointmentsScreen() {
                 setPage(1)
               }}
               aria-pressed={active}
-              className={`flex min-h-[32px] items-center rounded-full px-2 py-0.5 text-[10px] font-bold tracking-wider whitespace-nowrap uppercase transition-all sm:min-h-[44px] sm:px-4 sm:py-2 sm:text-xs ${
+              className={`flex items-center rounded-lg px-2 py-1 text-[10px] font-bold tracking-wider whitespace-nowrap uppercase transition-all sm:text-[11px] ${
                 active
                   ? 'bg-slate-900 text-white shadow-md'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'

@@ -48,7 +48,7 @@ export async function submitLead(
     // the server log where it can be recovered. It is not discarded and it is
     // not reported as sent.
     console.error(
-      '[contact] No delivery channel configured — submission logged, not sent. Set RESEND_API_KEY, CONTACT_EMAIL_TO and CONTACT_EMAIL_FROM (or LEAD_WEBHOOK_URL).',
+      '[contact] No delivery channel configured. Submission logged, not sent. Set RESEND_API_KEY, CONTACT_EMAIL_TO and CONTACT_EMAIL_FROM (or LEAD_WEBHOOK_URL).',
       { receivedAt: new Date().toISOString(), ...input },
     )
 

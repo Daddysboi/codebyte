@@ -1,10 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowLeft, ClipboardList, History, LayoutDashboard, type LucideIcon } from 'lucide-react'
+import { ClipboardList, History, LayoutDashboard, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { prod } from '@/components/demo/ui'
-import type { DemoNav } from '@/components/demo/screens/clinical'
 import {
   ClaimableClaimsTab,
   ClaimHistoryTab,
@@ -20,22 +19,12 @@ const TABS: { id: HmoTab; label: string; icon: LucideIcon }[] = [
   { id: 'history', label: 'History', icon: History },
 ]
 
-export function HmoManagementScreen({ nav }: { nav: DemoNav }) {
+export function HmoManagementScreen() {
   const [tab, setTab] = useState<HmoTab>('claimable')
   const [notice, setNotice] = useState('')
 
   return (
     <div className={cn('mx-auto max-w-7xl space-y-6 px-4 pt-5 pb-24 md:p-6 md:pb-12', prod.font)}>
-      <div className="flex justify-end">
-        <button
-          type="button"
-          onClick={() => nav('billing')}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#243062] bg-white px-4 text-[11px] font-bold tracking-wider text-[#243062] uppercase hover:bg-[#eef0f8]"
-        >
-          <ArrowLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" /> Back to Billing
-        </button>
-      </div>
-
       {notice ? <HmoNotice text={notice} onDismiss={() => setNotice('')} /> : null}
 
       <div role="tablist" aria-label="Claims and revenue sections" className="flex gap-1 overflow-x-auto border-b border-gray-200">
@@ -49,7 +38,7 @@ export function HmoManagementScreen({ nav }: { nav: DemoNav }) {
               aria-selected={tab === entry.id}
               onClick={() => setTab(entry.id)}
               className={cn(
-                'inline-flex min-h-[44px] shrink-0 items-center gap-2 border-b-2 px-4 text-[11px] font-bold tracking-wider whitespace-nowrap uppercase transition-colors',
+                'inline-flex shrink-0 items-center gap-1.5 border-b-2 px-2.5 py-1 text-[11px] font-bold tracking-wider whitespace-nowrap uppercase transition-colors',
                 tab === entry.id ? 'border-[#243062] text-[#243062]' : 'border-transparent text-gray-500 hover:text-gray-800',
               )}
             >

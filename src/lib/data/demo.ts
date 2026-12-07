@@ -53,6 +53,8 @@ export type ScreenId =
   | 'care-plans'
   | 'settings'
   | 'approvals'
+  | 'my-profile'
+  | 'ai-agent'
   | 'outside-preview'
 
 export type Vital = {

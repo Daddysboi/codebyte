@@ -100,7 +100,7 @@ function batchTone(status: SupplyBatch['status']) {
 function HeldNotice({ text, onDismiss }: { text: string; onDismiss: () => void }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
-      <span>{text} is outside this preview — nothing was saved and no facility record changed.</span>
+      <span>{text} is outside this preview. Nothing was saved and no facility record changed.</span>
       <button
         type="button"
         onClick={onDismiss}
@@ -448,8 +448,8 @@ export function SuppliersScreen() {
                         </>
                       ) : (
                         <>
-                          <button type="button" onClick={() => beginEdit(supplier)} aria-label={`Edit ${supplier.companyName}`} className="flex h-11 w-11 items-center justify-center rounded-full bg-blue-50 text-blue-600"><Pencil className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
-                          <button type="button" onClick={() => setModal('delete')} aria-label={`Delete ${supplier.companyName}`} className="flex h-11 w-11 items-center justify-center rounded-full bg-red-50 text-red-600"><Trash2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
+                          <button type="button" onClick={() => beginEdit(supplier)} aria-label={`Edit ${supplier.companyName}`} className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 text-blue-600"><Pencil className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
+                          <button type="button" onClick={() => setModal('delete')} aria-label={`Delete ${supplier.companyName}`} className="flex h-8 w-8 items-center justify-center rounded-lg bg-red-50 text-red-600"><Trash2 className="h-4 w-4" strokeWidth={2} aria-hidden="true" /></button>
                           {supplier.isExternal && supplier.isVerified ? (
                             <button type="button" onClick={() => setModal('token')} className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-lg bg-blue-50 p-3 text-[12px] font-bold text-blue-600"><Send className="h-4 w-4" strokeWidth={2} aria-hidden="true" />Send Access Token</button>
                           ) : null}
@@ -572,8 +572,8 @@ export function SuppliersScreen() {
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row">
-            <button type="button" onClick={() => setNotice('Downloading template')} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 text-xs font-bold text-gray-600"><Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />Download Template</button>
-            <button type="button" onClick={() => setNotice('Uploading filled file')} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-dashed border-gray-300 bg-white px-4 text-xs font-bold text-gray-600"><Upload className="h-4 w-4" strokeWidth={2} aria-hidden="true" />Upload Filled File</button>
+            <button type="button" onClick={() => setNotice('Downloading template')} className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-bold text-gray-600"><Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />Download Template</button>
+            <button type="button" onClick={() => setNotice('Uploading filled file')} className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-gray-300 bg-white px-3 py-1.5 text-[11px] font-bold text-gray-600"><Upload className="h-4 w-4" strokeWidth={2} aria-hidden="true" />Upload Filled File</button>
           </div>
 
           {stagedRows.length > 0 ? (
@@ -592,14 +592,14 @@ export function SuppliersScreen() {
                       setStagedRows([])
                       setNotice('Discarding shipment')
                     }}
-                    className="inline-flex min-h-[44px] items-center rounded-lg border border-gray-200 px-4 text-xs font-bold text-gray-600"
+                    className="inline-flex items-center rounded-lg border border-gray-200 px-2.5 py-1 text-[11px] font-bold text-gray-600"
                   >
                     Discard
                   </button>
                   <button
                     type="button"
                     onClick={() => setNotice('Submitting consignment to audit')}
-                    className="inline-flex min-h-[44px] items-center rounded-lg bg-blue-600 px-4 text-xs font-bold text-white"
+                    className="inline-flex items-center rounded-lg bg-blue-600 px-2.5 py-1 text-[11px] font-bold text-white"
                   >
                     Submit to Audit
                   </button>
@@ -804,7 +804,7 @@ export function SuppliersScreen() {
                   <button type="button" onClick={() => setUploadRows([])} className="text-xs font-semibold text-gray-500 hover:text-red-600">Clear</button>
                 ) : null}
               </div>
-              <button type="button" onClick={stageConsignment} className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 text-xs font-bold text-white">
+              <button type="button" onClick={stageConsignment} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-[11px] font-bold text-white">
                 Stage &amp; Review
               </button>
             </div>
@@ -831,14 +831,14 @@ export function SuppliersScreen() {
                 : 'Are you sure you want to send an access token to this supplier?'}
             </p>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-              <button type="button" onClick={() => setModal(null)} className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-gray-100 px-4 text-sm font-bold text-gray-600">Cancel</button>
+              <button type="button" onClick={() => setModal(null)} className="inline-flex items-center justify-center rounded-lg bg-gray-100 px-3 py-1.5 text-[11px] font-bold text-gray-600">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
                   setNotice(modal === 'delete' ? 'Deleting supplier' : 'Sending access token')
                   setModal(null)
                 }}
-                className={cn('inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 text-sm font-bold text-white', modal === 'delete' ? 'bg-red-600' : 'bg-green-600')}
+                className={cn('inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-[11px] font-bold text-white', modal === 'delete' ? 'bg-red-600' : 'bg-green-600')}
               >
                 {modal === 'delete' ? 'Delete' : 'Send Token'}
               </button>

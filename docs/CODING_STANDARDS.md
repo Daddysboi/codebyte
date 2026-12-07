@@ -16,7 +16,7 @@ Conventions used throughout this repository.
 
 - **Server components by default.** Add `'use client'` only when a component
   needs state, effects, browser APIs or event handlers — and push it to the leaf.
-  `SiteHeader` is the only client component today.
+  `SiteHeader`, `Hero` and the leaf `SectionReveals` are the client components.
 - **One component per concern.** Sections live in `components/sections`;
   structural chrome in `components/layout`; primitives in `components/ui`.
 - **Props are explicit.** Use inline prop types for small components; export a
@@ -67,8 +67,9 @@ Conventions used throughout this repository.
 - **Responsive breakpoints** mirror the source design: `max-[900px]`,
   `max-[650px]`, `max-[420px]`. Keep them consistent.
 - **Conditional classes** go through `cn()` from `@/lib/utils`.
-- **Motion** is CSS-only and must respect `prefers-reduced-motion` (handled in
-  the base layer).
+- **Motion** is CSS-driven and must respect `prefers-reduced-motion` (handled in
+  the base layer). Section reveals are armed by one leaf observer; no-JS,
+  crawler and missing-`IntersectionObserver` renders stay fully visible.
 
 ## Forms and integrations
 

@@ -1,6 +1,6 @@
 /* Store cupboard book for the preview's store screen.
    Columns, status tabs and stock thresholds follow the shipped store page.
-   Every VALUE is synthetic — no barcode, item or price here belongs to a real
+   Every VALUE is synthetic; no barcode, item or price here belongs to a real
    facility record (AGENTS.md rule 8, NDPA 2023). */
 
 export type StoreStatus = 'ACTIVE' | 'INACTIVE' | 'DISCONTINUED'

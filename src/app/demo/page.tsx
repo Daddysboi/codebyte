@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/demo' },
   robots: { index: true, follow: true },
   openGraph: {
-    title: 'Click through the CodeByte EMR',
+    title: 'Click through CareByte by CodeByte',
     description: demoPreview.seoDescription,
     url: '/demo',
     type: 'website',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'CodeByte EMR',
+  name: 'CareByte by CodeByte',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
   inLanguage: 'en-NG',

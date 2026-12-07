@@ -41,7 +41,7 @@ const truncatedValue = (value: string, fallback = 'N/A') => {
 function HeldNotice({ text, onDismiss }: { text: string; onDismiss: () => void }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
-      <span>{text} This is outside this preview — nothing was saved and no job listing changed.</span>
+      <span>{text} This is outside this preview. Nothing was saved and no job listing changed.</span>
       <button type="button" onClick={onDismiss} className="shrink-0 font-semibold text-[#243062]">Dismiss</button>
     </div>
   )
@@ -90,7 +90,7 @@ export function RecruitmentScreen() {
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex w-full min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-blue-700 to-blue-500 px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg sm:w-auto"
+            className="inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-blue-700 to-blue-500 px-3 py-1.5 text-[11px] font-bold text-white transition hover:-translate-y-0.5 sm:w-auto"
           >
             <PlusCircle className="mr-2 h-4 w-4" strokeWidth={2} aria-hidden="true" /> Add Job
           </button>
@@ -212,7 +212,7 @@ export function RecruitmentScreen() {
                   {editing ? `Editing "${editing.title}"` : 'Post new job openings for various departments.'}
                 </p>
               </div>
-              <button type="button" onClick={() => { setForm(null); setEditing(null) }} aria-label="Close" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-gray-500 hover:bg-gray-100 hover:text-gray-900">
+              <button type="button" onClick={() => { setForm(null); setEditing(null) }} aria-label="Close" className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900">
                 <X className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
               </button>
             </div>
@@ -313,8 +313,8 @@ export function RecruitmentScreen() {
               </div>
 
               <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-gray-100 bg-white px-5 pt-4 pb-[env(safe-area-inset-bottom,16px)] md:flex-row md:justify-end md:px-8 md:pb-6">
-                <button type="button" onClick={() => { setForm(null); setEditing(null) }} className="min-h-[44px] rounded-xl bg-gray-300 px-4 text-sm font-bold text-gray-800 hover:bg-gray-400 md:w-auto">Cancel</button>
-                <button type="submit" className="min-h-[44px] rounded-xl bg-gradient-to-r from-blue-700 to-blue-500 px-4 text-sm font-bold text-white shadow-md hover:-translate-y-0.5 hover:shadow-lg md:w-auto">
+                <button type="button" onClick={() => { setForm(null); setEditing(null) }} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-800 hover:bg-gray-400 md:w-auto">Cancel</button>
+                <button type="submit" className="rounded-lg bg-gradient-to-r from-blue-700 to-blue-500 px-3 py-1.5 text-[11px] font-bold text-white hover:-translate-y-0.5 md:w-auto">
                   {editing ? 'Update Job Listing' : 'Save Job Listing'}
                 </button>
               </div>
@@ -334,14 +334,14 @@ export function RecruitmentScreen() {
               <p className="text-sm leading-relaxed text-slate-600">Are you sure you want to delete the job listing &quot;{deleting.title}&quot;? This action cannot be undone.</p>
             </div>
             <div className="flex flex-col gap-3 border-t border-gray-200 p-4 sm:flex-row sm:justify-end md:p-6">
-              <button type="button" onClick={() => setDeleting(null)} className="min-h-[44px] rounded-md bg-gray-300 px-4 text-sm font-bold text-gray-700">Cancel</button>
+              <button type="button" onClick={() => setDeleting(null)} className="rounded-lg bg-gray-300 px-3 py-1.5 text-[11px] font-bold text-gray-700">Cancel</button>
               <button
                 type="button"
                 onClick={() => {
                   setNotice('Job listing deleted successfully!')
                   setDeleting(null)
                 }}
-                className="min-h-[44px] rounded-md bg-red-600 px-4 text-sm font-bold text-white hover:bg-red-700"
+                className="rounded-lg bg-red-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-red-700"
               >
                 Delete
               </button>

@@ -1,6 +1,6 @@
 /* Payroll fixture for the preview's HR screens. Field names, statuses and
    wording follow the shipped Southward payroll pages. Every VALUE is synthetic
-   — no run, salary or account belongs to a real facility (AGENTS.md rule 8,
+  , no run, salary or account belongs to a real facility (AGENTS.md rule 8,
    NDPA 2023). */
 
 import { DEPARTMENTS, employees } from '@/lib/data/demo-employees'

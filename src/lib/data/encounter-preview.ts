@@ -157,8 +157,8 @@ export const previewNav: PreviewNavItem[] = [
       { label: 'Audit Trail', icon: 'FileText', screen: 'audit' },
     ],
   },
-  { label: 'My Profile', icon: 'User', screen: 'outside-preview' },
-  { label: 'AI Agent', icon: 'Sparkles', screen: 'outside-preview' },
+  { label: 'My Profile', icon: 'User', screen: 'my-profile' },
+  { label: 'AI Agent', icon: 'Sparkles', screen: 'ai-agent' },
 ]
 
 export const previewPatient = {

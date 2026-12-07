@@ -109,7 +109,7 @@ export default function ContactPage() {
                 </h2>
                 <p className="mt-3 max-w-[480px] text-[15px] leading-[1.65] text-muted">
                   All optional. Add whichever of these you know, and skip the
-                  rest — we will ask for whatever is missing.
+                  rest. We will ask for whatever is missing.
                 </p>
                 <ul className="mt-6 space-y-3.5">
                   {contactChecklist.map((item) => (

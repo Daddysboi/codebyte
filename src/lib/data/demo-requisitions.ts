@@ -1,6 +1,6 @@
 /* Requisition book for the preview's requisitions screen.
    Statuses, types and line-item fields follow the shipped supply-chain desk.
-   Every VALUE is synthetic — no requisition, staff member or item here belongs
+   Every VALUE is synthetic; no requisition, staff member or item here belongs
    to a real facility record (AGENTS.md rule 8, NDPA 2023). */
 
 import { inventoryBook } from '@/lib/data/demo-inventory'
